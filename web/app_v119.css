@@ -1,0 +1,2 @@
+/* v119: mode selection and its contextual help stay together on narrow screens. */
+.v72BlockHead>.v119ChartView{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none;margin-left:auto;max-width:100%}.v119ChartView>.help{flex:none}

@@ -1,0 +1,36 @@
+/* v37 - consistent Processing toolbar, single-row sample card headers, compact editable masks */
+#processQuickActions{padding:7px!important}
+#processQuickActions .v37Creation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;}
+#processQuickActions .v37Creation button{min-width:0;white-space:nowrap;font-size:10px;padding:7px 3px;height:34px;font-weight:650}
+#processQuickActions .v37Selection{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:7px;padding:3px 4px;font-size:10px;color:#536677;border:1px solid #d6e1ea;background:#f8fbfd;border-radius:6px}
+#photoList .v19SampleHeader .sampleHeader.v37SampleHeader{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:3px!important;width:100%;min-width:0;padding:6px 5px!important}
+#photoList .v19SampleHeader .v37SampleHeader .v35EditableSampleName{display:block;flex:1 1 0!important;min-width:0!important;max-width:100%;line-height:1.25;overflow:hidden;text-overflow:ellipsis;cursor:text;text-decoration:underline dotted transparent;white-space:normal;overflow-wrap:break-word}
+#photoList .v19SampleHeader .v37SampleHeader .v35EditableSampleName:hover{ text-decoration-color:#4181af }
+#photoList .v19SampleHeader .v37SampleHeader .v35MacroLoupe{flex:0 0 28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:26px!important;display:inline-flex!important;align-items:center;justify-content:center; padding:3px!important}
+#photoList .v19SampleHeader .v37SampleHeader .v37More,#photoList .v19SampleHeader .v37SampleHeader .v10SampleMore{flex:0 0 22px!important;width:22px!important;min-width:22px!important;height:25px!important;padding:1px!important;order:10;margin:0!important}
+#photoList .v19SampleHeader .v37SampleHeader .v19SampleCount{flex:0 0 auto;max-width:45px;font-size:9px;white-space:nowrap}
+#sideContents .v36CropDims .v36DimsButtons{display:none!important}
+#sideContents .v37Exclusions{display:flex;flex-direction:column;gap:9px;}
+#sideContents .v37StageHeading{display:flex;align-items:center;gap:8px;margin:0;line-height:1.35;min-height:30px}
+#sideContents .v37StageHeading .help{margin-left:auto;flex-shrink:0}
+#sideContents .v37ModeButtons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#sideContents .v37ModeButtons button{height:33px;min-width:0;font-weight:600}
+#sideContents .v37FillControls{display:flex;flex-direction:column;gap:5px}
+#sideContents .v37Actions{display:flex;gap:6px;flex-wrap:wrap}
+#sideContents .v37Actions button{flex:1 1 40%;min-width:0}
+#helpPanel{width:min(600px,calc(100vw - 24px))!important;max-width:min(600px,calc(100vw - 24px))!important;max-height:calc(100vh - 90px);padding:18px 32px 18px 18px}
+#helpPanel .v37HelpContent{display:flex;flex-direction:column;gap:12px}
+#helpPanel .v37Diagram{width:100%;max-width:100%;aspect-ratio:720/340;height:auto;display:block;background:#f1f5f7;border:1px solid #c7d9e4;border-radius:7px}
+#helpPanel .v37HelpContent>p{font-size:12px;line-height:1.65;color:#3e5364;text-align:justify;margin:0}
+#helpPanel .v37HelpKeys{display:flex;flex-direction:column;gap:6px;margin-top:5px}
+#helpPanel .v37HelpKey{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:start;text-align:left}
+#helpPanel .v37HelpKey>span{font-size:11px;white-space:normal;justify-self:start;border-radius:4px;border:1px solid #c7d1dc;padding:3px 6px;background:#eef4f8;color:#2f4b60}
+#helpPanel .v37HelpKey p{margin:0;color:#3a5061;text-align:justify;font-size:11.5px;line-height:1.45}
+@media(max-width:680px){#helpPanel .v37HelpKey{grid-template-columns:90px minmax(0,1fr)}}
+/* Four preparation stages need readable names at the narrow 303px sidebar width. */
+#sideContents .v13PrepSwitch{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+#sideContents .v13PrepSwitch .v13PrepTab{min-height:34px!important;font-size:11px!important;white-space:normal!important;line-height:1.22!important;overflow-wrap:break-word!important;padding:7px 5px!important}
+
+/* v38: adjacent mode selectors, overriding max-content rules from older UI. */
+#sideContents .v37ModeButtons{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%;margin:0!important;}
+#sideContents .v37ModeButtons>button{flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:85px!important;height:34px!important;margin:0!important;}

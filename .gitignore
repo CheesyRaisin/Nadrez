@@ -1,0 +1,18 @@
+# Private engineering history and local test fixtures.
+/Engineering/
+/AGENTS.md
+/WORK_STATE.md
+/*.patch
+# Local builds and test dependencies.
+/*.exe
+/node_modules/
+__pycache__/
+*.pyc
+# Do not commit laboratory project files by accident.
+*.ccproj
+*.ccbank
+# Local environment settings.
+/.env
+/.env.*
+/SPLIT_REPORT.md
+/ORIGINAL_SHA256.json

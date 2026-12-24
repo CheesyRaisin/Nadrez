@@ -1,0 +1,18 @@
+#bankView .bankLayout{grid-template-columns:minmax(245px,27%) minmax(360px,1fr)}
+#bankView .tableWrap[hidden],#bankView #exportCSV[hidden]{display:none!important}
+#bankView .v68TreeRow{display:flex;align-items:center;gap:4px;padding:4px 5px;margin:2px 0;min-width:0}
+#bankView .v68TreeToggle,#bankView .v68TreeName,#bankView .v68More{border:0;background:transparent;padding:3px 4px;box-shadow:none;text-align:left;color:inherit}
+#bankView .v68TreeToggle{flex:0 0 19px;text-align:center;padding:2px}
+#bankView .v68TreeName{flex:1;min-width:0;overflow-wrap:anywhere;white-space:normal;font-weight:inherit;justify-content:flex-start;text-align:left}
+#bankView .v68Count{font-size:11px;color:#63707c;flex-shrink:0}
+#bankView .v68More{font-size:17px;line-height:1;flex:0 0 24px;text-align:center}
+#bankView .v68SampleList{padding-left:12px}
+#bankView .v68SampleRow{font-weight:600;color:#37485a;border-bottom:1px solid #e6ecf1}
+#bankView .v68PhotoRow{display:flex;align-items:center;gap:7px;min-width:0;width:calc(100% - 18px);margin:2px 0 2px 18px;text-align:left;background:#fff;border:1px solid transparent;padding:5px 6px;font-size:12px}
+#bankView .v68PhotoRow:hover,#bankView .v68PhotoRow.selected{background:#e8f2f9;border-color:#9bbbd5}
+#bankView .v68PhotoType{font-size:10px;font-weight:600;color:#52748f;flex-shrink:0}
+#bankView .v68PhotoName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bankView .v68PreviewTitle{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;overflow-wrap:anywhere}
+#bankView .v68Preview{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 260px);object-fit:contain;margin:0 auto;border-radius:4px}
+#bankView .v68PreviewMeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:#63707c;font-size:12px}
+#bankView .v68Empty{margin:12px 8px;color:#63707c;line-height:1.5}

@@ -1,0 +1,18 @@
+/* v80: stable metric identities and readable numeric ranges */
+.v80ADAZKey{display:inline-flex;align-items:center;gap:12px;margin-left:6px;color:#40576a;font-size:11px}
+.v80KeyItem{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.v80KeyItem i{display:inline-block;width:10px;height:10px;background:#627b90}
+.v80KeyAD{border-radius:50%}.v80KeyAZ{border-radius:1px}
+.v80KeyMissing{opacity:.45}
+.v74Matrix.v77All .v80Total-ad{border-left:3px solid #8b9eae}
+.v74Matrix.v77All .v80Total-az{border-left:2px solid #c0ccd5}
+.v74Matrix.v77All thead .v80Total-ad{background:#dce7ef;color:#25445b}
+.v74Matrix.v77All thead .v80Total-az{background:#d3dfe9;color:#25445b}
+.v74Matrix.v77All .v80Total-ad,.v74Matrix.v77All .v80Total-az{font-weight:750}
+.v74Matrix .v74HeatCell{white-space:normal;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+.v74Matrix.v77All .v74HeatCell{overflow-wrap:normal;word-break:normal;white-space:normal;line-height:1.2}
+.v74Matrix .v80NumberPart{white-space:nowrap;display:inline-block;max-width:100%}
+.v74Matrix.v77All .v74MetricLabel{overflow-wrap:normal;word-break:normal;hyphens:auto}
+/* When a narrow block cannot contain both numeric values, keep each number intact and stack the subcolumns. */
+@container (max-width:1020px){.v74Matrix.v77Full .v74CellGrid{grid-template-columns:minmax(0,1fr)}}
+.v74Matrix .v74HeatCell{display:block;text-align:center!important}

@@ -1,0 +1,14 @@
+/* v17 - unobtrusive grouping, professional callouts, and macro panning */
+#macroPreview,#deskMacroPreview{cursor:grab!important;user-select:none;-webkit-user-select:none}
+#macroPreview[data-v17-dragging="1"],#deskMacroPreview[data-v17-dragging="1"]{cursor:grabbing!important}
+#macroPreview img,#deskMacroPreview img{user-select:none;-webkit-user-drag:none;pointer-events:none}
+#macroDesk .v17DefectMacroGroup{border:2px solid #8fb7c9;background:#edf5fa;border-radius:7px;padding:5px;margin:5px 1px}
+#macroDesk .v17DefectMacroGroup .v16MacroGroupHead{min-height:27px}
+#macroDesk .v17DefectMacroGroup .v16MacroGroupHead:before{content:'▣';color:#2a6a88;margin-right:3px}
+#macroDesk .deskMacroList .deskMacroTile{flex-shrink:0}
+#sideContents .v17StandardRefs{display:flex;flex-direction:column;gap:5px;padding:7px;background:#f4f7fa;border:1px solid #d5e4ed;border-radius:5px;text-align:left;font-size:11px}
+#sideContents .v17StandardRefs a{color:#20668e;text-decoration:underline;font-weight:600}
+#sideContents .v17StandardRefs small{font-size:10px;color:#687888;line-height:1.4}
+#sideContents .v16SchematicGrid{display:block}
+
+#sideContents .v16SchematicGrid>div:not(.v17StandardRefs){display:none!important}

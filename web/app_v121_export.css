@@ -1,0 +1,149 @@
+/* v121: visual acceptance corrections, scoped to export and selected bank rows. */
+#bankView .treeRow.sel:not(.dropInside):not(.dropBefore):not(.dropAfter),#bankView .treeRow[data-color].sel:not(.dropInside):not(.dropBefore):not(.dropAfter){border-color:transparent!important;box-shadow:none!important}
+#bankView .treeRow.sel:not(.dropInside):not(.dropBefore):not(.dropAfter):after{content:'';position:absolute;inset:0 0 0 var(--v121SelectionStart,calc(26px + var(--tree-depth,0)*20px));border:1.5px solid #78a9cc;border-radius:4px;pointer-events:none;z-index:2;box-sizing:border-box}
+.v120Export .v120Controls{display:flex!important;flex-direction:column;overflow:hidden!important;padding:8px 8px 0!important;min-height:0;gap:0;box-sizing:border-box}
+.v120Export .v98Tabs{flex:none;margin:0 0 8px;position:static!important;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.v120Export .v98Tabs button{width:100%;min-width:0;margin:0}
+.v120Export .v120Panel{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 1px 8px;gap:7px;scrollbar-gutter:stable;box-sizing:border-box}
+.v120Export .v120Panel>*{flex-shrink:0;max-width:100%;box-sizing:border-box}
+.v120Export .v120EditFoot{flex:none;position:static!important;bottom:auto;z-index:auto;display:flex;align-items:center;gap:5px;padding:7px 0 8px;margin:0;background:#f7f9fa;box-sizing:border-box;border-top:1px solid #cbd6df;min-height:40px}
+.v120Export .v120EditFoot button{flex:1 1 0;min-width:0;min-height:25px;padding:3px 4px;white-space:nowrap;font-size:11px}
+.v121SelectedCount{flex:none;font-size:10px;color:#405768;white-space:nowrap}
+.v120Export .v120Field.v121FullField{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:3px 0 7px}
+.v120Export .v121FullField>input{width:100%!important;max-width:none!important;text-align:left!important;box-sizing:border-box}
+.v120Export .v120Field>input[type=text],.v120Export .v120Field>input[type=number]{border:1px solid #bac9d3;border-radius:3px}
+.v120Export .v120Field>span{min-width:0;overflow-wrap:normal}
+.v120Export .v120Section{padding:5px 7px;border-radius:4px;overflow:visible}
+.v120Export .v120Section>summary{line-height:20px;font-size:11px;list-style-position:inside;margin:0;min-width:0}
+.v120Export .v120Section[open]>summary{margin-bottom:4px}
+.v120Export .v120Section .v120Section{margin:4px 0 0}
+.v120Export .v120Panel .v69Check{display:flex;margin:3px 0;line-height:1.25;min-height:18px;gap:6px;max-width:100%;justify-content:flex-start!important;align-items:center;box-sizing:border-box;padding:0;white-space:normal}
+.v120Export .v120Panel .v69Check>input{margin:0;flex:none}
+.v120Export .v121ChoiceGroup{background:#fff;border:1px solid #c3cdd5;padding:6px 8px;margin:0}
+.v120Export .v121ChoiceGroup>summary{font-size:11.5px;line-height:22px;font-weight:650;color:#344b5c}
+.v120Export .v121ChoiceGroup .v121CompactCheck{margin:1px 0 1px 11px;min-height:20px;gap:7px}
+.v120Export .v121CategoryTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:5px}
+.v120Export .v121CategoryTabs button{white-space:nowrap;font-weight:500;min-height:28px;border-color:#bbc9d3;font-size:10.5px}
+.v120Export .v121CategoryTabs button.active,.v120Export .v121PlotCards button.active,.v120Export .v121PageTiles button.active{background:#e2eef6!important;color:#285d84!important;border-color:#7ba7c7!important;box-shadow:inset 0 0 0 1px #b4cfe2}
+.v120Export .v121PlotCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:3px 0 6px}
+.v120Export .v121PlotCards button{display:flex;align-items:center;justify-content:center;gap:3px;padding:3px 2px;min-height:38px;white-space:normal;font-size:9.5px;line-height:1.05;min-width:0;background:#fff}
+.v120Export .v121PlotCards button svg{width:23px;height:22px;flex:none}
+.v120Export .v121PlotCards button span{min-width:0;overflow-wrap:normal}
+.v120Export .v121PlotCards button.chosen{border-color:#6b9fc2}
+.v120Export .v121ADChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.v120Export .v121ADChoices .v69Check{border:1px solid #c3cdd5;border-radius:4px;justify-content:center!important;min-height:26px;margin:0 0 5px;padding:2px 3px;white-space:nowrap;font-size:10px}
+.v120Export .v121ADChoices .chosen{background:#e1edf6;border-color:#7fa8c6}
+.v120Export .v121ChosenSettings{border:1px solid #c3cdd5;border-radius:4px;min-width:0;background:#fff;overflow:hidden}
+.v120Export .v121SettingsHead{display:flex;align-items:center;gap:6px;min-width:0;padding:5px 7px;background:#dce8f1;color:#344b5c;font-size:11px}
+.v120Export .v121SettingsHead strong{flex:none}
+.v120Export .v121SettingsHead select{flex:1;min-width:0;max-width:100%;height:25px;background:#f5f9fc;color:#216da5;border:1px solid #b5c7d4;text-overflow:ellipsis;font-size:10.5px}
+.v120Export .v121SettingsBody{padding:6px 7px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.v120Export .v121SettingsBody>.v120Section{margin:0}
+.v120Export .v121ExcelGroup{margin:5px 0 1px;padding:5px 0 0;border-top:1px solid #d6dfe5}
+.v120Export .v121ExcelGroup>strong{font-size:11px;margin:2px 0 3px;display:block}
+.v120Export .v121ExcelChoice{display:flex;align-items:center;min-height:25px;gap:3px;margin:1px 0}
+.v120Export .v121ExcelGroup .v121ExcelChoice{margin-left:7px}
+.v120Export .v121ExcelChoice>.v69Check{flex:1;min-width:0}
+.v120Export .v121InheritedField{display:grid;grid-template-columns:minmax(0,1fr) 21px;align-items:end;gap:3px;min-width:0;margin:1px 0}
+.v120Export .v121InheritedContent{min-width:0}
+.v120Export .v121InheritedContent .v120Segments{margin-bottom:3px}
+.v120Export .v121InheritedContent .v120Field{margin:2px 0}
+.v120Export button.v121Reset{width:21px;min-width:21px;min-height:22px;padding:0;align-self:end;color:#527e9e;line-height:1;margin-bottom:3px}
+.v120Export button.v121Reset:disabled{opacity:.3}
+.v120Export .v121PageTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 6px}
+.v120Export .v121PageTiles button{display:flex;flex-direction:column;align-items:center;gap:4px;background:white;padding:5px 2px;font-size:10px}
+.v121PageIcon{position:relative;width:28px;height:39px;border:1px solid #aebdc8;background:#fff;display:block;box-shadow:1px 1px 2px #aab9c833;box-sizing:border-box}
+.v121PageIcon i{position:absolute;inset:4px 3px 4px 6px;border:1px dashed #91aabe;background:#edf3f7}
+.v121PageIcon[data-profile=photo] i{inset:4px 2px}
+.v121PageIcon[data-profile=custom] i{inset:7px 5px 3px 4px}
+.v121MarginGrid{display:grid;grid-template-columns:1fr 1fr;gap:3px 7px}
+.v120Export .v121MarginGrid .v120Field{display:grid;grid-template-columns:1fr;gap:2px;margin:2px 0}
+.v120Export .v121MarginGrid .v120Field input{width:100%;max-width:none;text-align:center}
+.v121ActionIcon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.v120Export .v120Gear{color:#52728a}
+.v120Export .v120CardHead strong{overflow-wrap:normal;word-break:normal;min-width:0;flex:1}
+/* The page preview is a document, not a sticky-header data grid. */
+.v120Export .v98Paper table thead,.v120Export .v98Paper table thead tr,.v120Export .v98Paper table th,.v120Export .v98Paper table td{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:auto!important;box-shadow:none!important}
+.v120Export .v98Paper table thead{display:table-header-group}
+/* Archive viewport: keep the file list and photo independent. Fit at the default zoom. */
+.v120Export .v103ArchivePreview{height:100%;min-height:0;min-width:0;width:100%;grid-template-columns:minmax(190px,32%) minmax(0,1fr);overflow:hidden}
+.v120Export .v103ArchiveList{min-width:0;overflow:auto;max-height:100%}
+.v120Export .v103ArchiveDetail{overflow:auto;min-width:0;min-height:0;max-width:100%;padding:8px 12px 12px;box-sizing:border-box;cursor:grab;overscroll-behavior:contain}
+.v120Export .v103ArchiveImage{display:table;min-width:0;max-width:none!important;width:max-content;margin:6px auto 10px;overflow:visible;position:relative}
+.v120Export .v103ArchiveImage>canvas:not([hidden]){display:block;max-width:none!important;max-height:none!important;height:auto!important;zoom:1!important;box-sizing:border-box}
+.v120Export .v103ArchiveImage>.v120LocalStage{max-width:none!important;margin:0;box-sizing:border-box;zoom:1!important;flex:none}
+.v120Export .v103ArchiveImage>.v121CaptionStrip{width:100%!important;margin:0;box-shadow:none}
+.v120Export .v120LocalStage{margin:0;max-width:none;box-sizing:border-box;touch-action:none}
+.v120Export .v120LocalStage>img{width:100%;height:100%;position:absolute;inset:0;object-fit:fill;pointer-events:none;user-select:none}
+.v120Export .v120LocalSvg{display:block}
+.v120Export .v120LocalSvg [data-label-key] g{cursor:move}
+.v120Export .v121Panning{cursor:grabbing!important;user-select:none}
+.v120Export .v98PhotoFig>.v120LocalStage,.v120Export .v102ExcelPicture>.v120LocalStage{flex:none}
+.v121Confirm{width:min(430px,90vw)!important;height:auto!important;max-height:90vh;padding:0!important;border:1px solid #b8c7d2;border-radius:8px;background:#fff;box-shadow:0 8px 35px #20304044;color:#344b5c}
+.v121Confirm::backdrop{background:#25354355}
+.v121Confirm .v69DialogHead{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #d4dfe6;min-height:42px;box-sizing:border-box}
+.v121Confirm .v69DialogHead strong{flex:1;font-size:13px}
+.v121Confirm .v69DialogHead button{flex:none;position:static!important}
+.v121Confirm>p{margin:16px 14px;font-size:13px;line-height:1.4}
+.v121ConfirmFoot{display:flex;justify-content:flex-end;gap:6px;padding:8px 12px 12px}
+.v121ConfirmFoot button{min-width:96px}
+.v120Export .v121EditorHead{display:flex;align-items:center;gap:7px;min-height:44px;background:white;border:1px solid #c3cdd5;border-radius:4px;padding:5px 7px;box-sizing:border-box}
+.v120Export .v121EditorHead .v121EditorBack{width:24px;min-width:24px;flex:none;font-size:19px;line-height:1;padding:0;border-color:transparent;background:white;color:#216da5}
+.v121EditorHeading{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.v121EditorHeading small{font-size:10px;overflow-wrap:anywhere;line-height:1.15}
+.v120Export .v121ChoiceGroup>summary{white-space:normal;overflow-wrap:normal}
+.v121GroupCount{float:right;color:#216da5;font-size:10px;font-weight:400;margin-left:3px}
+.v120Export .v121PlotCards button{font-size:9px;min-height:37px;gap:2px;white-space:nowrap;overflow:hidden;padding:3px 1px}
+.v120Export .v121PlotCards button svg{width:18px;height:20px;flex:none}
+.v120Export .v121PlotCards button span{font-size:9px;white-space:nowrap;min-width:0}
+.v120Export .v121ChoiceGroup .v121ChosenSettings{margin-top:5px}
+.v120Export .v121Tree{max-height:210px;overflow:auto;overscroll-behavior:contain;border:1px solid #d5dfe6;background:#f8fafb;border-radius:4px;padding:3px 2px;box-sizing:border-box}
+.v120Export .v121TreeSection{padding:4px}
+.v120Export .v121Tree .v120TreeRow{display:flex;align-items:center;gap:2px;padding:0;margin:1px 0;min-height:22px;border-radius:3px;white-space:nowrap;position:relative;min-width:max-content}
+.v120Export .v121TreeContent{display:flex;flex:1;min-width:0;gap:4px;align-items:center;padding:2px 3px;border:1px solid transparent;border-radius:3px;box-sizing:border-box;cursor:pointer;min-height:22px;white-space:nowrap}
+.v120Export .v121TreeContent>input{margin:0 1px 0 0;flex:none}
+.v120Export .v121TreeSelected:not(.v121TreeMaster) .v121TreeContent{border-color:#82a9c5;box-shadow:inset 0 0 0 .4px #82a9c5}
+.v120Export .v121TreeMaster{background:white;border-bottom:1px solid #dce5eb}
+.v120Export .v121TreeName{font-size:10.5px;flex:none;min-width:0;color:#253b4c}
+.v120Export .v121TreeGroup .v121TreeName{font-weight:650}
+.v121TreeCount{font-size:9px;color:#61778a;white-space:nowrap;margin-left:auto}
+.v120Export .v121Tree .v120Grades{max-width:none;flex:none;display:inline-flex;flex-wrap:nowrap;gap:2px;justify-content:flex-start}
+.v120Export .v121Tree .v120Grades small{font-size:9px;padding:1px 2px;line-height:1.15}
+.v121GradeDivider{font-size:9px;color:#718391}
+.v120Export button.v121TreeToggle{flex:none;width:15px;min-width:15px;min-height:20px;height:20px;font-size:10px;padding:0;background:transparent;border:0;color:#526b7e;line-height:1}
+.v121TreeBullet{width:15px;text-align:center;font-size:9px;flex:none;color:#718391}
+.v121TreeBranch{margin-left:7px;padding-left:4px;border-left:1px solid #bdcdd9;position:relative}
+.v121TreeBranch[hidden]{display:none!important}
+.v121TreeBranch>.v120TreeRow:before{content:'';position:absolute;left:-5px;width:7px;top:50%;border-top:1px solid #bdcdd9;pointer-events:none}
+.v121PageGuide{position:absolute;border:1px dashed #c0cbd2;pointer-events:none;z-index:0;opacity:.8}
+.v121PaperFormat{position:absolute;right:5mm;top:4mm;font:10px Arial,sans-serif;color:#8798a4;pointer-events:none}
+.v121SelectedGraph{position:relative;outline:1px dashed #8ca9bd;outline-offset:3px}
+.v121GraphWidth,.v121GraphHeight{position:absolute;display:block;font:10px Arial,sans-serif;color:#718897;pointer-events:none;background:#fff;white-space:nowrap;z-index:3}
+.v121GraphWidth{top:-13px;left:50%;transform:translateX(-50%);padding:0 4px}
+.v121GraphHeight{right:-15px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);padding:4px 0}
+.v121LayerRow{display:flex;align-items:center;gap:6px;min-height:25px;font-size:10.5px}
+.v121LayerRow>span{flex:1;min-width:0}
+.v121LayerChoices{display:flex;gap:3px;flex:none}
+.v120Export .v121LayerChoices button{width:29px;min-width:29px;height:23px;min-height:23px;padding:2px;display:grid;place-items:center;background:white;border:1px solid #c5d0d9;color:#52728a}
+.v120Export .v121LayerChoices button.active{background:#e2eef6!important;border-color:#7ba7c7!important;color:#285d84!important}
+.v120Export .v121PhotoLayouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0 6px}
+.v120Export .v121PhotoLayouts button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;background:#fff;min-height:51px;line-height:1.1;font-size:10px}
+.v120Export .v121PhotoLayouts button.active{background:#e2eef6!important;color:#285d84!important;border-color:#7ba7c7!important}
+.v121LayoutIcon{width:53px;height:29px;position:relative;display:block}
+.v121LayoutIcon i{position:absolute;background:#d0dce3;border:1px solid #7f99ac;box-sizing:border-box;display:block}
+.v121LayoutIcon i:first-child{background:#b5c4cc}
+.v121LayoutIcon[data-layout=side] i:nth-child(1){left:3px;top:0;width:20px;height:28px}.v121LayoutIcon[data-layout=side] i:nth-child(2){left:27px;top:0;width:20px;height:13px}.v121LayoutIcon[data-layout=side] i:nth-child(3){left:27px;top:15px;width:20px;height:13px}
+.v121LayoutIcon[data-layout=below] i:nth-child(1){left:18px;top:0;width:17px;height:16px}.v121LayoutIcon[data-layout=below] i:nth-child(2){left:8px;top:19px;width:17px;height:10px}.v121LayoutIcon[data-layout=below] i:nth-child(3){left:28px;top:19px;width:17px;height:10px}
+.v121LayoutIcon[data-layout=separate] i:nth-child(1){left:5px;top:0;width:19px;height:28px;box-shadow:0 0 0 2px white}.v121LayoutIcon[data-layout=separate] i:nth-child(2){left:31px;top:3px;width:15px;height:10px}.v121LayoutIcon[data-layout=separate] i:nth-child(3){left:31px;top:15px;width:15px;height:10px}.v121LayoutIcon[data-layout=separate]:after{content:'';position:absolute;left:28px;top:0;width:21px;height:28px;border:1px solid #7f99ac}
+.v120Export .v121PhotoSize{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,106px) 48px 15px 20px;align-items:center;gap:3px;margin:4px 0;min-width:0}
+.v120Export .v121PhotoSize strong{font-size:10px;font-weight:500;overflow-wrap:normal}
+.v120Export .v121PhotoSize input{width:100%;min-width:0;text-align:right;font-size:11px;padding:3px;border:1px solid #becbd4;border-radius:3px;box-sizing:border-box;height:25px}
+.v120Export .v121PhotoSize .v120Segments{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:0}
+.v120Export .v121PhotoSize .v120Segments button{min-width:0;min-height:25px;padding:1px 2px;font-size:9px;white-space:nowrap;line-height:1}
+.v120Export .v121PhotoSize .v121Reset{margin:0}
+.v120Export .v121SectionCheck{float:right;margin:4px 0 0 5px;width:13px;height:13px;accent-color:#216da5;cursor:pointer}
+.v120Export .v121Tree .v120TreeRow>.v121TreeBullet{flex:0 0 15px!important;min-width:15px!important;max-width:15px}
+.v120Export .v121Tree .v121TreeContent{justify-content:flex-start!important;flex:1 0 auto;min-width:0}
+.v120Export .v121Tree .v121TreeName{flex:0 0 auto!important}
+.v120Export .v121Tree .v121TreeMaster .v121TreeContent{flex:1 1 auto}
+.v121SelectedGraph{outline-offset:1px}

@@ -1,0 +1,14 @@
+
+/* v31 - compact sample-series form and directly editable macro preview. */
+#v30BulkSamples .v31BatchFields{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr)}
+#v30BulkSamples .v31BatchFields select{min-height:32px;width:100%;box-sizing:border-box;font-size:11px}
+#macroPreview[data-v31-pinned="1"]{z-index:320;cursor:default}
+#macroPreview .v31PopupHead{display:flex;align-items:center;flex-direction:row;gap:6px;margin:0;padding:3px 4px 7px;background:#fff;position:relative;z-index:4}
+#macroPreview .v31PopupHead strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#macroPreview .v31PopupHead span{font-size:10px;color:#658198;white-space:nowrap}
+#macroPreview .v31PopupClose{width:23px;height:23px;flex:none;border:1px solid #c2d2df;border-radius:4px;background:#fff;cursor:pointer;font-size:16px}
+#macroPreview .v31PreviewImage{position:relative;display:block;overflow:hidden;background:#e4ebed;padding:0;isolation:isolate}
+#macroPreview .v31PreviewImage img{width:100%;height:min(420px,55vh);object-fit:contain;display:block;position:relative;z-index:1;transform-origin:center}
+#macroPreview .v31PreviewImage .v31MacroMarkup{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:crosshair;border:0;outline:0}
+#macroPreview .v31PreviewImage .v31MacroMarkup:focus-visible{outline:1px solid #2d80b4;outline-offset:-1px}
+#sideContents .v30SourcePanel{display:none!important}

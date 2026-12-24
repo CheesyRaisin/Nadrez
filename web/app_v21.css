@@ -1,0 +1,27 @@
+/* v21: one photograph per row in narrow grouping sidebar. */
+#arrangeView .batchLibrary .batchTileGrid{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+#arrangeView .batchLibrary .batchTile{width:100%!important;min-width:0!important;display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:4px;min-height:70px}
+#arrangeView .batchLibrary .batchThumb{grid-column:1;grid-row:1 / span 3;width:66px!important;height:58px!important;min-width:0}
+#arrangeView .batchLibrary .batchTop,#arrangeView .batchLibrary .batchTitle,#arrangeView .batchLibrary .batchMeta{grid-column:2;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#arrangeView .batchLibrary .batchTile .batchCheck{z-index:5}
+/* Whole-row macro regions, separate wrapping line for ungrouped macros. */
+#arrangeView .v19ArrangeMacro{display:flex!important;flex-wrap:wrap!important;align-content:flex-start;gap:6px!important}
+#arrangeView .v19ArrangeMacro>.v19ArrangeMacroGroup{flex:0 0 100%!important;width:100%!important;max-width:100%!important;margin:0!important;min-width:0}
+#arrangeView .v21MacroUngrouped{display:flex;flex-wrap:wrap;gap:6px;align-items:start;flex:1 1 100%;width:100%;min-width:0}
+#arrangeView .v21FreeMacro{display:flex;align-items:center;justify-content:center;border:1px dashed #bacdd9;border-radius:6px;height:29px;min-width:74px;flex:1 1 100%;background:#f7fafc;color:#6990a8;cursor:copy}
+#arrangeView .v21FreeMacro span{font-size:17px;line-height:20px;font-weight:600}
+#arrangeView .v21MacroUngrouped:has(>.batchTile) .v21FreeMacro{flex:0 0 44px;min-width:44px;align-self:stretch;height:auto;min-height:70px}
+#arrangeView .v21FreeMacro.v21DropHover{background:#e2f2ff;border-color:#398ab7;outline:2px solid #77afd2}
+/* Small macro disclosure in Analysis; all organization still belongs to preparation. */
+#photoList .v21CollapsedMacro{min-height:0!important;padding-bottom:3px!important;gap:0!important}
+#photoList .v21CollapsedMacro>*:not(.v19LaneTitle){display:none!important}
+#photoList .v21MacroExpand{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;border:1px solid #b8cbd9;border-radius:4px;padding:0;background:#edf5fb;color:#316381;font-size:15px;cursor:pointer}
+#photoList .v19MacroSection .v19LaneTitle{justify-content:space-between}
+/* Original GOST references adjacent to grade values; no extra gallery. */
+#sideContents .v21NormSelect{cursor:pointer;border-color:#9fbad0}
+.v21NormMenu{position:fixed;z-index:10020;display:grid;gap:2px;padding:6px;border:1px solid #adc3d6;border-radius:7px;background:#fff;box-shadow:0 8px 24px #21354d44;min-width:170px;max-height:215px;overflow:auto}
+.v21NormMenu button{padding:6px 9px;font-size:11px;text-align:left;border:0;border-radius:4px;background:transparent;color:#295775;cursor:pointer}
+.v21NormMenu button:hover,.v21NormMenu button:focus{background:#e9f4fc;outline:1px solid #8fbbd7}
+.v21NormHeading{font-size:10px;font-weight:700;color:#50758f;padding:4px 6px;border-bottom:1px solid #d9e4eb}
+#v21NormPreview{position:fixed;z-index:10021;width:318px;max-width:calc(100vw - 16px);background:#fff;border:1px solid #a5c2d8;box-shadow:0 7px 20px #172f4640;border-radius:7px;padding:9px;pointer-events:none;color:#315b74;font-size:11px}
+#v21NormPreview[hidden]{display:none!important}#v21NormPreview img{display:block;width:100%;height:232px;object-fit:contain;margin:5px 0}#v21NormPreview small{color:#6b879b;font-size:10px}

@@ -1,0 +1,9 @@
+/* v78: full defect headings, soft group tint and cooperative matrix calculation */
+.v74Matrix.v77All .v77DefectHead{font-size:10px;font-weight:650;line-height:1.18;overflow-wrap:normal;word-break:normal;hyphens:auto;padding:3px 2px}
+.v74Matrix .v78Tint>th,.v74Matrix .v78Tint>td{background:color-mix(in srgb,var(--v78RowColor) 9%,white)}
+.v74Matrix .v78Tint .v74HeatCell.v74Missing{background:color-mix(in srgb,var(--v78RowColor) 5%,#f0f3f5)}
+.v74Matrix .v78Tint .v77TotalCell{background:color-mix(in srgb,var(--v78RowColor) 12%,#f4f6f8)}
+.v78MatrixLoading{min-height:90px;display:flex;align-items:center;justify-content:center;gap:12px;color:#405b70;font-size:12px;border:1px solid #e0e6eb;border-radius:4px;background:#f8fafc}
+.v78MatrixLoading progress{width:min(180px,30%);height:8px;accent-color:#216ca5}
+@container (max-width:950px){.v74Matrix.v77All .v77DefectHead{font-size:9px;overflow-wrap:anywhere}}
+.v74Matrix.v77All .v78Tint>.v77Name,.v74Matrix.v75Vertical .v78Tint>.v75Sample{background:color-mix(in srgb,var(--v78RowColor) 12%,white)}

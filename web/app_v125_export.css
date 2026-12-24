@@ -1,0 +1,11 @@
+.v120Export .v125TablePicker{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px;padding:8px;margin-bottom:8px;border:1px solid #c5d5e1;border-radius:4px;background:#fff}
+.v120Export .v125TableType{display:grid;min-width:0;gap:4px;color:#344b5c;font-size:11px}
+.v120Export .v125TableType select,.v120Export .v125SelectedTable select{width:100%;min-width:0;height:27px;border:1px solid #afc4d5;border-radius:4px;background:#f8fbfd;color:#245878;text-overflow:ellipsis;font:inherit}
+.v120Export .v125TableActions button{height:27px;padding:0 10px;color:#21628f;border-color:#a9c2d6;background:#edf5fa;font-size:11px}
+.v120Export .v125TableActions button:hover{background:#dcebf6}
+.v120Export .v125SelectedTable{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding:6px 7px 0}
+.v120Export .v125SelectedTable button{display:grid;place-items:center;width:27px;height:27px;color:#8a3237}
+.v120Export .v125SelectedTable button:hover{background:#fff0ef;border-color:#d6a5a8}
+.v120Export .v125EmptyTables{margin:8px;font-size:11px}
+.v120Export .v125PhotoReset{display:flex;margin:0 0 7px}
+.v120Export .v125PhotoReset button{width:100%;min-height:26px;padding:3px 7px;text-align:center;line-height:1.2}.v120Export .v125TablePicker .v125TableType{margin:0}.v120Export .v125TableActions{display:flex;align-items:center}

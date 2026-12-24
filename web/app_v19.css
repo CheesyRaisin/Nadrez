@@ -1,0 +1,54 @@
+/* v19 - quiet sample hierarchy. Sample > two lanes > weak macro subgroup. */
+#photoList .v19Sample{border:2px solid #8eabc0;border-radius:9px;background:#eef4f8;margin:8px 3px 12px;padding:5px;box-shadow:0 1px 2px #223c5014}
+#photoList .v19SampleHeader{background:#dce8f1;border-radius:6px;padding:2px 4px;margin-bottom:7px}
+#photoList .v19SampleHeader .sampleHeader{border:0!important;background:transparent!important;margin:0!important;padding:5px 3px!important;font-weight:700;color:#183f5b}
+#photoList .v19SampleCount{margin-left:auto;font-weight:500;color:#556e80;font-size:10px}
+#photoList .v19SampleSections{display:grid;gap:7px}
+#photoList .v19PhotoSection{border:1px solid #d6e0e9;border-radius:6px;padding:5px;background:#fbfdff;display:flex;gap:5px;flex-wrap:wrap;align-content:flex-start;min-height:62px}
+#photoList .v19LaneTitle{flex:0 0 100%;display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:10px;color:#43637a;padding:0 2px}
+#photoList .v19LaneTitle small{font-weight:400;color:#8194a2;font-size:9px}
+#photoList .v19PhotoSection>.photoCard{flex:1 1 94px;min-width:90px;max-width:220px;margin:0!important}
+#photoList .v19MacroSubgroup{flex:1 1 100%!important;border:1px solid #c0d0df!important;border-left:3px solid #a5c0d2!important;background:#f5f9fc!important;padding:5px!important;margin:2px 0!important;border-radius:6px!important;box-shadow:none!important}
+#photoList .v19MacroSubgroup .v16PhotoGroupHeader{border:0!important;color:#31566e!important;font-weight:600}
+#photoList .v19MacroSubgroup .photoCard{display:inline-flex;vertical-align:top;margin:4px 2px!important;max-width:170px}
+#photoList .v19DropHover{outline:2px dashed #357cae!important;outline-offset:-3px;background:#edf8ff!important}
+#macroDesk .v19DropHover{outline:2px dashed #357cae!important;background:#edf8ff!important}
+#macroPreview .v19PreviewThumbs,#deskMacroPreview .v19PreviewThumbs{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;max-height:110px;overflow:auto;padding:5px 3px}
+.v19PreviewThumb{padding:2px;border:2px solid #c6d4e0;border-radius:5px;background:#fff;width:54px;height:54px;cursor:pointer}
+.v19PreviewThumb.active{border-color:#1979b9;background:#eaf6fe}
+.v19PreviewThumb img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+#sideContents .v19RefBrowser,#sideContents .v19GridPanel{border:1px solid #cadbe8;background:#f8fbfd;border-radius:7px;margin:7px 0;padding:9px;display:grid;gap:8px;font-size:11px}
+#sideContents .v19RefBrowser summary{cursor:pointer;font-weight:700;color:#234e6b;list-style:revert}
+#sideContents .v19RefBrowser summary span{font-size:10px;font-weight:400;color:#59778b;display:block;margin:3px 0}
+#sideContents .v19RefControls,#sideContents .v19GridControls{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#sideContents .v19RefControls label,#sideContents .v19GridControls label{min-width:0;display:grid;gap:4px;color:#56758c}
+#sideContents .v19RefControls select,#sideContents .v19GridControls select{width:100%;max-width:100%}
+#sideContents .v19RefTiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.v19RefTile{display:grid;gap:3px;border:1px solid #b9cddd;background:white;border-radius:6px;padding:4px;cursor:zoom-in;font-size:11px}
+.v19RefTile img{width:100%;height:115px;object-fit:contain}
+.v19RefTile span{text-align:center;font-weight:600;color:#22516b}
+#sideContents .v19RefNote,#sideContents .v19GridPanel>small{font-size:10px;color:#617d91;line-height:1.4}
+.v19ReferenceZoom{display:grid;justify-content:center;gap:9px}.v19ReferenceZoom img{max-width:95%;max-height:70vh;object-fit:contain;margin:auto}
+.v19GridHead{display:grid;gap:3px}.v19GridHead strong{color:#234e6b}.v19GridHead small{color:#698194}
+.v19GridToggle{display:flex;align-items:start;gap:6px;line-height:1.4}.v19GridResults{border-radius:5px;padding:8px;background:#e8f3f9;color:#165876;font-weight:700}
+
+.v19GroupAssist{display:flex;flex-wrap:wrap;gap:5px;align-items:center;border-top:1px solid #d8e5ed;padding-top:6px}.v19GroupAssist button{font-size:10px;white-space:normal;text-align:left}.v19GroupAssist small{flex-basis:100%;color:#527187;font-size:10px}
+
+/* Dedicated Grouping workspace */
+#arrangeView .v19ArrangeSample{border:2px solid #87abc1!important;background:#eef4f8!important;border-radius:10px!important;padding:4px!important;margin-bottom:12px!important}
+#arrangeView .v19ArrangeSample>.batchSampleHead{background:#dce9f2;color:#1b475f;border-radius:6px}
+#arrangeView .v19ArrangeSample .batchSampleBody{display:grid!important;grid-template-columns:1fr;gap:8px;min-width:0}
+#arrangeView .v19ArrangeLane{border:1px solid #d6e1e9;background:#fcfdff;border-radius:6px;padding:5px;min-height:62px;display:flex;gap:5px;flex-wrap:wrap;align-items:flex-start}
+#arrangeView .v19ArrangeLane>.batchTile{flex:0 0 auto}
+#arrangeView .v19ArrangeMacroGroup{display:flex;gap:5px;flex-wrap:wrap;align-items:flex-start;flex:1 1 100%;border:1px solid #b8ccdc;border-left:3px solid #9bbacb;background:#f3f8fc;border-radius:6px;padding:5px}
+#arrangeView .v19GroupTitle{width:100%;display:flex;justify-content:space-between;color:#335a72;font-size:11px}
+#arrangeView .v19GroupTitle small{font-size:10px;color:#748b9d}
+#arrangeView .v19DropHover{outline:2px dashed #2b83b0!important;background:#e8f6ff!important}
+
+#arrangeView .v19ArrangeLane{justify-content:flex-start!important}
+#arrangeView .v19LaneTitle{flex:0 0 100%;width:100%;display:flex;gap:8px;justify-content:space-between;align-items:center;white-space:normal!important;min-height:17px}
+#arrangeView .v19LaneTitle strong{font-weight:700;color:#3f667e;font-size:11px}
+#arrangeView .v19LaneTitle small{font-size:9px;color:#7995a5;text-align:right;line-height:1.2}
+#arrangeView .v19GroupTitle{gap:6px;align-items:center}
+#arrangeView .v19GroupTitle strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#arrangeView .v19ArrangeGroupMenu{border:1px solid #c9dae6;border-radius:5px;background:#fff;padding:2px 7px;color:#396781}

@@ -1,0 +1,69 @@
+/* v40: all assistance popovers share one left-aligned help layout. */
+#helpPanel,#helpBody{ text-align:left!important; }
+#helpPanel h3,#helpBody h3{ text-align:left!important; }
+#helpPanel.v15Help .prepHelpRows,#helpPanel .prepHelpRows{
+  display:grid!important;
+  grid-template-columns:minmax(95px,128px) minmax(0,1fr)!important;
+  column-gap:12px!important;
+  row-gap:9px!important;
+  align-items:start!important;
+  margin:9px 0!important;
+  text-align:left!important;
+}
+#helpPanel.v15Help .prepHelpRows>b,#helpPanel .prepHelpRows>b{
+  justify-self:start!important;
+  text-align:left!important;
+  width:max-content!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  margin:0!important;
+}
+#helpPanel.v15Help .prepHelpRows>span,#helpPanel .prepHelpRows>span{
+  display:block;
+  justify-self:stretch!important;
+  text-align:justify!important;
+  text-align-last:left;
+  min-width:0;
+  line-height:1.5;
+}
+#helpPanel .v37HelpKey{grid-template-columns:minmax(90px,110px) minmax(0,1fr)!important;gap:10px!important;text-align:left!important}
+#helpPanel .v37HelpKey>span{justify-self:start!important;text-align:left!important}
+#helpPanel .v37HelpKey p{min-width:0;text-align:justify!important;text-align-last:left}
+#helpPanel .v35HelpStory p,#helpPanel .v36HelpStory p,#helpPanel .v37HelpContent>p{
+  text-align:justify!important;text-align-last:left;
+}
+/* One continuous container, but each preparation mode has a visible border. */
+#sideContents .v14UnifiedSwitcher,#sideContents .v13PrepSwitch.v14UnifiedSwitcher{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:6px!important;padding:5px!important;
+  border:1px solid #c6d6e5!important;
+  border-radius:8px!important;background:#edf3f8!important;
+}
+#sideContents .v14UnifiedSwitcher .v14Step,#sideContents .v14UnifiedSwitcher .v13PrepTab{
+  border:1px solid #b3c7d8!important;
+  background:#ffffff!important;
+  border-radius:5px!important;
+  box-shadow:0 1px 1px #16364d0b!important;
+  color:#2e526d!important;
+  padding:7px 4px!important;
+  min-height:35px!important;
+  text-align:center!important;
+}
+#sideContents .v14UnifiedSwitcher .v14Step.selected,#sideContents .v14UnifiedSwitcher .v13PrepTab.selected{
+  background:#e1f0ff!important;
+  border-color:#377cb6!important;
+  box-shadow:inset 0 0 0 1px #377cb622!important;
+  color:#115c91!important;
+  font-weight:700!important;
+}
+/* The master checkbox belongs to the unassigned-photo heading, not the toolbar. */
+#arrangeView .batchLibrary .batchTitleRow{justify-content:flex-start!important;gap:9px!important;}
+#arrangeView .batchLibrary .batchTitleRow strong{margin-right:auto!important;}
+#arrangeView .v40MasterCheckbox{
+  flex:0 0 17px;width:17px;height:17px;margin:0;cursor:pointer;
+  accent-color:#1769aa;
+}
+#arrangeView .v40MasterCheckbox:disabled{cursor:default;opacity:.45;}
+#arrangeView .batchActions{gap:7px!important;}
+#arrangeView .batchActions #v30BulkCreate,#arrangeView .batchActions #v30AssignPhotos{white-space:nowrap;}
+@media(max-width:480px){#helpPanel.v15Help .prepHelpRows,#helpPanel .prepHelpRows{grid-template-columns:minmax(78px,102px) minmax(0,1fr)!important;column-gap:8px!important;}}

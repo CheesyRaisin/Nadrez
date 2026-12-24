@@ -1,0 +1,9 @@
+#v44Refs .v58RefTop{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}
+#v44Refs .v58RefTop>label.v58OverlayToggle{display:flex;align-items:center;justify-content:flex-start;flex-direction:row;gap:6px;white-space:nowrap;min-height:28px;padding:0;align-self:end}
+#v44Refs .v58OverlayToggle input{margin:0;flex:none;width:14px;height:14px}
+#v44Refs .v58OverlayNote:empty{display:none}
+#v44Refs .v44RefGrid button.active small{color:#eaf4fb}
+#v44Refs.v48CompactRefs .v58RefTop{grid-template-columns:repeat(2,minmax(0,1fr))}
+#v44Refs.v48CompactRefs .v58OverlayToggle{grid-column:1/-1}
+
+#v44Refs .v61BackgroundToggle{display:flex;flex-direction:row;align-items:center;gap:6px;min-height:20px}#v44Refs .v61BackgroundToggle[hidden],#v44Refs .v61BackgroundNote[hidden]{display:none!important}#v44Refs .v61BackgroundToggle input{width:14px;height:14px;flex:none;margin:0}#v44Refs .v61BackgroundNote{font-size:10px;color:#617788;line-height:1.3}#v44Refs .v58OverlayNote{flex-shrink:0}

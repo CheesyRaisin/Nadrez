@@ -1,0 +1,37 @@
+/* v28 - focused analysis: grid and individual defects are exclusive routes. */
+#sideContents .v28ModeSwitch,#sideContents .v28EditBar{display:flex;min-width:0;gap:0;overflow:hidden;border:1px solid #b6cad9;border-radius:7px;background:#fff}
+#sideContents .v28ModeSwitch button,#sideContents .v28EditBar button{flex:1 1 0;min-width:0;border:0;border-radius:0;padding:8px 5px;background:transparent;color:#235575;font-size:11px;cursor:pointer;white-space:normal;line-height:1.2}
+#sideContents .v28ModeSwitch button+button,#sideContents .v28EditBar button+button{border-left:1px solid #d4e0e9}
+#sideContents .v28ModeSwitch button.active,#sideContents .v28EditBar button.active{background:#176ca9;color:#fff;font-weight:700}
+#sideContents .v28EditBar{margin:0 0 1px}
+#sideContents .v28Hint{color:#667f90;font-size:10px;line-height:1.4}
+#sideContents .v28GridView .v26Drawing[hidden],#sideContents .v28ObjectView .v26GridHolder[hidden],#sideContents .v28GridView .v26Marks[hidden],#sideContents .v28GridView .v26MarksTitle[hidden]{display:none!important}
+#sideContents .v28AttachedEditor{border-color:#a9c7de;background:#fff;margin-top:0;padding:8px 6px;gap:4px}
+#sideContents .v28AttachedEditor .v26QuickMeasure{margin:3px 0}
+#sideContents .v28AttachedEditor .v26Heading strong{font-size:11px}
+#sideContents .v28MultiEditor{border-top:1px solid #e1ebf1;padding:5px 0;margin:0}
+#sideContents .v28MultiEditor summary{font-size:10px;color:#2b5d7d;cursor:pointer}
+#sideContents .v28MultiTypes{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}
+#sideContents .v28MultiTypes button{font-size:10px;padding:5px 6px;background:white;border:1px solid #ccdae4;border-radius:5px}
+#sideContents .v28MultiEditor select{width:100%;font-size:10px;padding:5px}
+#sideContents .v28Rename{border:0;background:transparent;color:#66899f;font-size:12px;cursor:pointer;padding:2px 3px}
+#sideContents .v28Rename:hover{color:#145c86}
+#sideContents .v28MultiMark{display:flex;align-items:center;gap:2px;margin-left:auto}
+#sideContents .v28MultiMark i{display:block;width:7px;height:10px;border-radius:2px}
+#sideContents .v26MarkSelect{justify-content:flex-start;text-align:left!important}
+#sideContents .v26MarkSelect b{text-align:left!important;min-width:27px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sideContents .v28Orphans{border:1px solid #d5e4eb;padding:7px;border-radius:6px}
+#sideContents .v28Orphans summary{font-size:11px;color:#345f78;cursor:pointer}
+#sideContents .v28OrphanRow{display:flex;gap:5px;align-items:center;padding:5px 0;border-top:1px solid #e8f0f5;font-size:10px}
+#sideContents .v28OrphanRow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#sideContents .v28OrphanRow select{width:110px;font-size:10px;min-width:0}
+#sideContents .v28DisplayControls{border:1px solid #d8e6ec;border-radius:5px;margin:4px 0}
+#sideContents .v28DisplayControls summary{font-size:10px;padding:6px;color:#527a92;cursor:pointer}
+#sideContents .v28DisplayControls .v22Opacity{margin:3px;padding:5px}
+#sideContents .v28GridView .v26GridHolder{display:block!important}
+#sideContents .v28GridView .v26GridHolder .v22IntegratedGrid>summary{font-size:10px;color:#3a6884}
+#sideContents .v28GridView .v26Step{gap:5px}
+#arrangeView .v28MacroAction{margin-left:auto!important;font-size:10px!important;min-height:22px!important;border:1px solid #d0dfe9;background:#fff;color:#3e7392}
+#sideContents .v28GridMeasure{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:5px 0;border-top:1px solid #dfe9ee}
+#sideContents .v28GridMeasure>button{font-size:10px;padding:6px 8px;background:#fff;color:#175f87;border:1px solid #bbd0df;border-radius:5px}
+#sideContents .v28GridMeasure span,#sideContents .v28GridMeasure small{font-size:10px;color:#627c8d;line-height:1.35}

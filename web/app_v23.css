@@ -1,0 +1,44 @@
+/* v23: targeted regression fixes. No Bank changes. */
+/* In v22 a vertical flex layout inherited `flex-basis:100%` from a horizontal
+   lane header. The header consumed the entire panel and hid its photographs. */
+#photoList .v19PhotoSection>.v19LaneTitle {
+  flex:0 0 auto!important; height:auto!important; min-height:17px!important;
+  align-self:stretch!important; padding:2px 1px!important; line-height:1.25!important;
+}
+#photoList .v19PhotoSection{height:auto!important;min-height:0!important;align-content:start!important}
+#photoList .v19SampleSections {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important}
+#photoList .v19SampleSections>* {flex:0 0 auto!important;min-height:0!important}
+#photoList .v19Sample{height:auto!important;max-width:calc(100% - 8px)!important;box-sizing:border-box!important}
+#photoList .v19SampleHeader,#photoList .v19SampleSections,#photoList .v19PhotoSection{box-sizing:border-box!important}
+#photoList .photoCard {height:auto!important;min-height:59px!important;max-height:88px!important;box-sizing:border-box!important;flex-shrink:0!important}
+#photoList .v19MacroSubgroup {height:auto!important;min-height:0!important;box-sizing:border-box!important}
+#photoList .v19MacroSubgroup>.v16PhotoGroupHeader {flex:0 0 auto!important;height:auto!important}
+#photoList .v21CollapsedMacro>.v19LaneTitle {min-height:20px!important}
+#photoList{overflow-x:hidden!important;overflow-y:auto!important}
+/* The free macro row always follows every spatial group. */
+#arrangeView .v19ArrangeMacro {display:flex!important;flex-wrap:wrap!important;flex-direction:row!important}
+#arrangeView .v19ArrangeMacro >.v19ArrangeMacroGroup {order:0!important;flex-basis:100%!important;min-width:0!important}
+#arrangeView .v19ArrangeMacro >.v21MacroUngrouped {order:10!important;flex-basis:100%!important}
+#arrangeView .v19ArrangeMacro >.v19LaneTitle {order:-10!important}
+/* Thumbnails remain centered in grouped hover previews. */
+#macroPreview .v19PreviewThumbs,#deskMacroPreview .v19PreviewThumbs,
+#macroPreview .v18PreviewTabs.v19PreviewThumbs,#deskMacroPreview .v18PreviewTabs.v19PreviewThumbs {
+  display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;width:max-content!important;max-width:100%!important;
+  margin:5px auto!important;padding:4px!important;box-sizing:border-box!important;
+}
+#macroPreview .v19PreviewThumb,#deskMacroPreview .v19PreviewThumb {flex:0 0 54px!important;margin:0!important}
+/* Distinguishable disclosure controls for grid and the defect panel. */
+#sideContents .v22IntegratedGrid {border:1px solid #d5e2ea!important;border-radius:6px!important;padding:0!important;background:#f6fafc!important;margin-top:7px!important}
+#sideContents .v22IntegratedGrid>summary {padding:8px!important;font-size:11px!important;list-style:none!important}
+#sideContents .v22IntegratedGrid>summary::before {content:'▸';font-size:12px;margin-right:5px;color:#326b8a}
+#sideContents .v22IntegratedGrid[open]>summary::before {content:'▾'}
+#sideContents .v23DefectHint {font-size:10px;color:#637f90;line-height:1.35;padding:6px 2px}
+
+#sideContents .v11FoldHeader[hidden]{display:none!important}
+#sideContents .v11FoldBody:has(.v13GroupedDefects .minor) {padding-top:2px}
+/* Empty list has no useful disclosure action; drawing mode and grid remain. */
+#sideContents .sideGroup:has(.v13GroupedDefects > .minor) > .v11FoldHeader{display:none!important}
+#sideContents .sideGroup:has(.v13GroupedDefects > .minor) > .v11FoldBody{display:block!important}
+#sideContents .sideGroup:has(.v13GroupedDefects .minor) .v11FoldHeader{display:none!important}
+#sideContents .sideGroup:has(.v13GroupedDefects .minor) .v11FoldBody{display:block!important}

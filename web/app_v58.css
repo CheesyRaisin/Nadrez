@@ -1,0 +1,24 @@
+/* v58: reference browser layout refinements. */
+#v44Refs{min-width:340px}
+#v44Refs .v58RefTop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;align-items:end}
+#v44Refs .v58RefTop>label{display:grid;gap:3px;white-space:normal;flex:none}
+#v44Refs .v58RefTop select{width:100%;min-width:0}
+#v44Refs .v58OverlayToggle{display:flex;align-items:center;gap:6px;padding-top:18px}
+#v44Refs .v58OverlayNote{font-size:10px;color:#617788;padding:0 3px 2px;line-height:1.35}
+#v44Refs .v44RefGrid{width:43%;grid-template-columns:repeat(2,minmax(0,1fr))}
+#v44Refs .v44RefGrid button{align-items:stretch;text-align:left;gap:4px}
+#v44Refs .v44RefGrid img{height:72px;background:#f4f6f8;border-radius:3px}
+#v44Refs .v44RefGrid span{font-size:11px;line-height:1.2;font-weight:600}
+#v44Refs .v44RefGrid small{font-size:9px;color:#667b8b;line-height:1.25}
+#v44Refs .v44RefImage{gap:0}
+#v44Refs .v44RefImage strong{font-size:12px;padding:6px 8px 2px;text-align:center}
+#v44Refs .v58RefCaption{font-size:10px;color:#5f7384;padding:0 8px 8px;text-align:center;line-height:1.35}
+#v44Refs .v58RefEmpty{display:grid;place-items:center;min-height:90px;padding:10px;text-align:center;font-size:12px;color:#667b8b;border:1px dashed #c7d6e0;border-radius:6px;background:#f8fbfd}
+#v44Refs.v48CompactRefs .v44RefGrid{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+#v44Refs.v48CompactRefs .v44RefGrid img{height:46px}
+#v44Refs.v48CompactRefs .v44RefGrid small{display:none}
+#v44Refs.v48CompactRefs .v58OverlayNote{padding-right:18px}
+@media (max-width:900px){
+  #v44Refs .v58RefTop{grid-template-columns:1fr}
+  #v44Refs .v58OverlayToggle{padding-top:0}
+}

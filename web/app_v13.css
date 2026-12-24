@@ -1,0 +1,75 @@
+/* v13 on recovered v12: focused controls, restrained color, no stretched buttons */
+#newProject{display:none!important}
+#sideContents{display:flex;flex-direction:column;gap:6px;padding:8px!important}
+#sideContents>.sideGroup{flex:0 0 auto;margin:0!important;padding:9px 10px!important;min-height:0!important}
+#sideContents button{width:auto;max-width:max-content;flex:0 0 auto;white-space:normal}
+#sideContents .toolGroup button{white-space:nowrap}
+#sideContents .row{align-items:center;justify-content:flex-start;gap:5px;flex-wrap:wrap}
+#sideContents .field{margin-bottom:5px}
+#sideContents label select,#sideContents label input:not([type=range]):not([type=checkbox]){max-width:100%;box-sizing:border-box}
+#sideContents #applyCrop{width:auto!important;min-width:0!important;align-self:flex-start}
+#sideContents .v13PrepSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 3px;padding:0}
+.v13PrepSwitch .v13PrepTab{font-size:11px!important;padding:9px 3px!important;min-width:0!important;max-width:none!important;white-space:nowrap!important;font-weight:600;border-radius:6px;border:1px solid #d7e0eb;background:#f5f8fb;color:#2b4359}
+.v13PrepTab.photo.selected{background:#e1efff;border-color:#80b5ee;color:#164f88}
+.v13PrepTab.scale.selected{background:#e8f5ed;border-color:#8ccfac;color:#256a43}
+.v13PrepTab.boundary.selected{background:#fff0e1;border-color:#e4ae72;color:#865620}
+#sideContents .v13StagePanel{border-width:1px;border-style:solid;transition:background .12s;box-sizing:border-box}
+#sideContents .v13-photo{border-color:#d3e5fc;background:#f4f9ff}
+#sideContents .v13-scale{border-color:#cfecda;background:#f4fbf7}
+#sideContents .v13-boundary{border-color:#f1debf;background:#fffbf4}
+#sideContents .v13StageHeading{margin:0 0 7px;font-size:12px}
+#sideContents .v13StagePanel[hidden],#sideContents .v13Additional[hidden]{display:none!important}
+#sideContents .v13TypeField{width:auto;display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px}
+#sideContents .v13TypeField select{width:auto;max-width:100%}
+#sideContents .v13StagePanel .toolGroup{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0}
+#sideContents .v13Additional{padding:7px 9px!important}
+#sideContents .v11WordBlock #v11AdjustOpen{width:auto!important;max-width:100%}
+#sideContents .v11WordButtons{display:flex;justify-content:flex-start}
+#sideContents .v11WordCell:hover,#sideContents .v11WordCell:focus-visible{background:#e9f2fa;outline:1px solid #a6bbcf;outline-offset:0}
+#sideContents .v13Norm .v13Metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0}
+.v13Metrics>div{background:#f1f5f9;border:1px solid #dce5ed;border-radius:5px;text-align:center;padding:6px 2px;min-width:0;display:grid;gap:4px}
+.v13Metrics span{font-size:10px;color:#607181}
+.v13Metrics strong{font-size:13px;color:#174b79}
+.v13NormSelects{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}
+.v13NormSelects label{font-size:11px;display:grid;gap:3px}
+.v13NormSelects select{width:100%}
+.v13NormResult{display:flex;justify-content:space-between;align-items:center;padding:8px;background:#f6f9fb;border:1px solid #d8e3ec;border-radius:6px;gap:8px}
+.v13NormResult b{font-size:15px}
+.v13NormResult span{font-size:10px;color:#607181}
+.v13NormActions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.v13NormNote{font-size:10px;line-height:1.45;margin-top:7px}
+.v13Norm .field>input{max-width:130px!important}
+.v13Reference{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:100%;min-height:220px}
+.v13Reference>div{min-width:0;text-align:center}
+.v13Reference img{max-width:100%;max-height:280px;object-fit:contain;border:1px solid #d3dae1}
+.v13Reference h4{margin:3px 0 8px;font-size:12px}
+.v13RefImage{display:flex;align-items:center;justify-content:center;min-height:140px;background:#f3f6fa;color:#6a7885;border:1px dashed #b8c9d9;border-radius:6px}
+.v13UploadRef{display:block;margin:10px 0 0;font-size:11px}
+.v13UploadRef input{max-width:100%;font-size:11px}
+.v12Orientation{display:flex;align-items:center;gap:4px!important;flex-wrap:nowrap}
+.v12Orientation .v13Quarter{padding:5px!important;font-size:11px!important;white-space:nowrap}
+.v12Orientation.v13Busy{opacity:.68;pointer-events:none}
+#sideContents .v11DefectList{max-height:220px;overflow:auto}
+#sideContents .v13RemoveType{font-size:11px}
+#arrangeView .batchSampleCheck:disabled{opacity:1}
+#arrangeView .batchSampleCheck.checked{background:#1769aa;color:white;border-color:#1769aa}
+#macroPreview,#deskMacroPreview{pointer-events:auto}
+@media(max-width:1150px){.v12Orientation #angleSlider{width:90px!important}.v12Orientation .v13Quarter{padding:4px!important}}
+/* Override legacy centering rule from v12: fill card width, align controls to the left. */
+#sideContents{align-items:stretch!important;justify-content:flex-start!important}
+#sideContents>.sideGroup{width:100%!important;max-width:100%!important}
+#sideContents>.v13PrepSwitch{width:100%!important;max-width:100%!important}
+#sideContents .segSwitcher,#sideContents .v11WordButtons{justify-content:flex-start!important}
+#sideContents .v11WordBlock .v11WordButtons{text-align:left!important}
+#sideContents>.v13StagePanel>button,#sideContents .v13StagePanel>.row{margin-left:0!important}
+#sideContents .v11SideTools{justify-content:flex-start!important}
+#sideContents .v13StagePanel .segSwitcher{margin-left:0!important}
+#sideContents .v13TypeField{align-items:flex-start!important;text-align:left}
+#sideContents .v13Additional>.v11WordButtons{justify-content:flex-start}
+.modal:has(.v13Reference){width:min(900px,95vw)!important}
+.v13RefSlots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:7px 0}
+.v13RefSlots button{padding:5px 1px;font-size:10px;white-space:nowrap}
+.v13RefSlots button.selected{background:#d9eaf8;border-color:#83b2d8;color:#184e78;font-weight:650}
+.v13RefSlots button.loaded:after{content:' ●';color:#23885a}
+.v13BankGrades{margin-top:12px;border-top:1px solid #dce4eb;padding-top:7px;color:#274963}
+.v13BankGrades p{margin:5px 0}

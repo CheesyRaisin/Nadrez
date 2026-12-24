@@ -1,0 +1,1 @@
+const v65About=$('aboutBtn'),v65OldAbout=v65About.onclick;v65About.textContent='О программе · v65';v65About.title='Рабочая версия v65';v65About.onclick=e=>{v65OldAbout(e);if(!$('helpPanel').hidden)$('helpBody').innerHTML=$('helpBody').innerHTML.replace(/· v\d+/g,'· v65')};

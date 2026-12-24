@@ -1,0 +1,20 @@
+/* v27 - compact segmented controls and deterministic drawing cursors */
+#sideContents .v27Switch{display:flex!important;flex-wrap:nowrap!important;gap:0!important;align-items:stretch!important;min-width:0;width:100%;}
+#sideContents .v27Switch button{min-width:0!important;flex:1 1 0!important;border-radius:0!important;padding:6px 3px!important;white-space:normal;line-height:1.15;font-size:10px!important;border-right-width:0!important;}
+#sideContents .v27Switch button:first-child{border-radius:6px 0 0 6px!important}
+#sideContents .v27Switch button:last-child{border-radius:0 6px 6px 0!important;border-right-width:1px!important}
+#sideContents .v27Switch button.active{background:#1265a3!important;border-color:#1265a3!important;color:#fff!important}
+#sideContents .v26Detail .v18MeasureActions,#sideContents .v26Detail .v20MeasureHeader>div{display:none!important}
+#sideContents .v26TypeChooser{position:relative;min-width:0}
+#sideContents .v26TypeChooser .v27NativeType{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)}
+#sideContents .v27TypeDropdown{position:relative;min-width:0}
+#sideContents .v27TypeTrigger{display:block;text-align:left;width:100%;border-radius:5px;min-height:31px;background:#fff;border:1px solid #b5c9d8;padding:6px 8px;font-size:11px;color:#17384f;cursor:pointer}
+#sideContents .v27TypeMenu{position:absolute;z-index:150;top:calc(100% + 3px);left:0;right:0;max-height:280px;overflow-y:auto;background:#fff;border:1px solid #a9bfd1;border-radius:7px;box-shadow:0 6px 18px #33475a33;padding:3px}
+#sideContents .v27TypeMenu[hidden]{display:none!important}
+#sideContents .v27TypeLine{display:flex;gap:2px;align-items:center;min-width:0}
+#sideContents .v27TypeLine>button:first-child{flex:1;min-width:0;text-align:left;border:none;background:transparent;padding:7px 6px;font-size:11px;color:#18374c}
+#sideContents .v27TypeLine>button:first-child:hover,#sideContents .v27AddType:hover{background:#e9f3fb}
+#sideContents .v27TypeRemove{border:0;background:transparent;color:#c33745;font-weight:700;font-size:16px;min-width:27px;height:27px;border-radius:4px}
+#sideContents .v27TypeRemove:hover{background:#fdebed}
+#sideContents .v27AddType{width:100%;background:transparent;border:0;text-align:left;padding:8px;color:#145b8b;font-weight:600;font-size:11px}
+#deskMacroPreview,#macroPreview{user-select:none;-webkit-user-select:none}

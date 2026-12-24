@@ -1,0 +1,23 @@
+.v120Export .v123Activity{display:inline-flex;align-items:center;gap:7px;margin-left:12px;margin-right:auto;font-size:12px;color:#516c80}
+.v120Export .v123Activity[hidden]{display:none}
+.v123Activity i{width:13px;height:13px;border:2px solid #cbd9e4;border-top-color:#216d9c;border-radius:50%;animation:v123Spin .8s linear infinite}
+@keyframes v123Spin{to{transform:rotate(360deg)}}
+.v120Export .v123ExportActions{flex:none;padding:7px 8px;border-top:1px solid #cbd8e2;background:#f8fafc}
+.v120Export .v123ExportActions button{display:flex;align-items:center;justify-content:center;min-height:32px;width:100%;padding:4px 10px;line-height:1.2}
+.v120Export .v123PreviewSelect{appearance:none;min-width:0;flex:1;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23385c77' stroke-width='1.5'/%3E%3C/svg%3E") right 8px center no-repeat;border:1px solid #afc4d5;border-radius:5px;color:#245878;min-height:26px;padding:3px 26px 3px 8px;font:inherit}
+.v120Export .v123PreviewSelect[hidden]{display:none}
+.v120Export .v120Document{margin-inline:0;padding-inline:8px}
+.v120Export .v123Segments{gap:0;padding:2px;border-radius:6px;background:#e6edf3}
+.v120Export .v123Segments button{min-width:0;min-height:25px;border:1px solid transparent;background:transparent;color:#34546c;line-height:1.2}
+.v120Export .v123Segments button.active{border-color:#a9c2d6;background:#fff;color:#245779;box-shadow:0 1px 3px #29486022}
+.v120Export .v123Multi{gap:3px}
+.v120Export .v123Multi button{min-width:0;min-height:22px;padding:2px 4px;line-height:1.15}
+.v120Export .v123Reset{float:right;margin-left:6px;margin-top:-3px}
+.v120Export .v123Checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:3px 0}
+.v120Export .v123Checks label{font-size:11px;white-space:normal;line-height:1.25}
+.v120Export .v121PhotoSize{grid-template-columns:55px minmax(0,1fr) 45px 16px}
+.v120Export .v121MarginGrid input{max-width:5.5ch}
+.v120Export .v123ExcelChart{position:absolute;margin:0}
+.v120Export .v123ExcelSummary{border:1px solid #c5d5e1;border-radius:4px;padding:7px 8px;background:#fff;margin-bottom:6px}
+
+.v120Export .v120Segments.v123Segments>button.active{background:#fff!important;color:#245779!important;border-color:#a9c2d6!important;box-shadow:0 1px 3px #29486022!important}

@@ -1,0 +1,21 @@
+/* v33: identical disclosure placement, weight, font size and hit area. */
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v33LaneTitle {
+ display:flex!important; flex-direction:row!important; align-items:center!important;
+ justify-content:flex-start!important; gap:5px!important; min-height:24px!important;
+ box-sizing:border-box!important; padding:3px 2px!important;
+ font-size:11px!important; line-height:16px!important; font-weight:600!important;
+ white-space:nowrap!important; overflow:hidden!important;
+}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v33LaneTitle strong {
+ font-size:11px!important; line-height:16px!important; font-weight:600!important;
+ flex:1 1 auto!important; margin:0!important; padding:0!important;
+}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v33LaneTitle .v33FoldArrow {
+ order:-1!important; display:inline-flex!important; align-items:center;justify-content:center;
+ flex:0 0 15px!important; min-width:15px!important;width:15px!important;height:16px!important;
+ font-family:Arial,sans-serif!important;font-size:12px!important;line-height:16px!important;
+ color:#386883!important;font-weight:600!important;
+}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v33LaneTitle .v33FoldSpacer{visibility:hidden!important}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v33LaneTitle .v21MacroExpand,
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v33LaneTitle .v30FoldArrow{display:none!important}

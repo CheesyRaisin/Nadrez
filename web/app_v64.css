@@ -1,0 +1,16 @@
+/* Resize handles stay outside the inner scroll container. */
+#v44Refs.v63Refs{overflow:visible;padding:0;gap:0;min-width:340px}
+#v44Refs .v64RefScroll{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;overflow:auto;gap:6px;padding:8px;box-sizing:border-box;border-radius:8px}
+#v44Refs .v44Head{flex-shrink:0}
+#v44Refs.v63Refs.v63PreviewOpen .v44RefGrid{display:grid;flex:0 0 42%;width:42%;min-width:0;grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}
+#v44Refs.v63Refs.v63PreviewOpen .v44RefImage{display:flex!important;flex:1;min-width:0}
+#v44Refs .v44Grip{z-index:20}
+#v44Refs .v44Grip.n{left:14px;right:14px;top:-4px;width:auto;height:8px;cursor:ns-resize}
+#v44Refs .v44Grip.s{left:14px;right:14px;bottom:-4px;width:auto;height:8px;cursor:ns-resize}
+#v44Refs .v44Grip.w{top:14px;bottom:14px;left:-4px;height:auto;width:8px;cursor:ew-resize}
+#v44Refs .v44Grip.e{top:14px;bottom:14px;right:-4px;height:auto;width:8px;cursor:ew-resize}
+#v44Refs .v44Grip.nw,#v44Refs .v44Grip.ne,#v44Refs .v44Grip.sw,#v44Refs .v44Grip.se{width:14px;height:14px;z-index:21}
+#v44Refs .v64ColorRow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+#v44Refs .v64ColorRow label{display:flex;align-items:center;gap:5px;font-weight:400}
+#v44Refs .v64ColorRow label[hidden]{display:none!important}
+#v44Refs .v64TintLabel input{appearance:auto;width:25px;height:25px;padding:1px;border:1px solid #afc4d5;border-radius:4px;background:white;cursor:pointer}

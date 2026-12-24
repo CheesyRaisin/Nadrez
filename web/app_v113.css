@@ -1,0 +1,11 @@
+/* v113: keep the header and its hit targets inside the floating frame. */
+#v44Refs.v63Refs>.v44Head{box-sizing:border-box!important;padding:8px 8px 6px!important;min-height:44px!important;width:100%;margin:0!important;gap:6px;flex-shrink:0}
+.v44Floating>.v44Head>strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v44Floating>.v44Head>.v44Close{position:static!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 30px!important;width:30px!important;height:30px!important;padding:0!important;margin:0!important;transform:none!important}
+#v44Refs>.v44Head>#v47RefHelp{flex:0 0 auto}
+#v44Refs .v44Grip.ne{width:7px;height:7px}
+.v113OverallHint{display:block;color:#667987;font-size:11px;line-height:1.35;margin:0 0 5px;padding:0 2px;white-space:normal}
+#sideContents .v111DecorHead select{max-width:122px;min-width:0;font-size:11px}
+#sideContents .v26Heading{flex-wrap:wrap}
+.v112SummaryTable td.v113Missing{background:#f4f6f8;color:#526373}
+.v112SummaryTable td[data-intensity] button:hover{background:transparent;outline:1px solid currentColor}

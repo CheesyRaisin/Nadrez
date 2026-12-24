@@ -1,0 +1,78 @@
+/* v34. Equal alignment and independent folding regardless of photo count. */
+body[data-stage="analysis"] #photoList .v19SampleSections .v19PhotoSection {
+  box-sizing:border-box!important;
+  padding-left:4px!important;
+  padding-right:4px!important;
+}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v34LaneTitle {
+  display:grid!important;
+  grid-template-columns:16px minmax(0,1fr)!important;
+  column-gap:5px!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  width:100%!important;
+  min-height:26px!important;
+  padding:4px 0!important;
+  box-sizing:border-box!important;
+  font-size:11px!important;
+  line-height:16px!important;
+  font-weight:600!important;
+}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v34LaneTitle .v33FoldArrow {
+  grid-column:1!important;
+  order:0!important;
+  width:16px!important;
+  min-width:16px!important;
+  margin:0!important;
+  padding:0!important;
+  justify-self:center!important;
+  font-family:Arial,sans-serif!important;
+  font-size:12px!important;
+  line-height:16px!important;
+}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v34LaneTitle strong {
+  grid-column:2!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  line-height:16px!important;
+}
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v34LaneTitle .v21MacroExpand,
+body[data-stage="analysis"] #photoList .v19PhotoSection>.v34LaneTitle .v30FoldArrow {display:none!important;}
+/* The large '+' belongs only to an empty Macro lane. */
+#arrangeView .v21FreeMacro[hidden] {display:none!important;}
+#arrangeView .v19ArrangeMacro>.v19LaneTitle {
+  justify-content:flex-start!important;
+  align-items:center!important;
+  gap:7px!important;
+  flex-wrap:nowrap!important;
+}
+#arrangeView .v19ArrangeMacro>.v19LaneTitle strong {
+  flex:0 0 auto!important;
+}
+#arrangeView .v19ArrangeMacro>.v19LaneTitle .v34MacroAreasBtn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:24px;
+  flex:0 0 26px;
+  padding:2px;
+  border:1px solid #9cbdd1;
+  border-radius:5px;
+  background:#e8f3fb;
+  color:#195f87;
+  cursor:pointer;
+}
+#arrangeView .v19ArrangeMacro>.v19LaneTitle .v34MacroAreasBtn:hover,
+#arrangeView .v19ArrangeMacro>.v19LaneTitle .v34MacroAreasBtn:focus-visible {
+  border-color:#2e83b8;
+  background:#d4eafb;
+  outline:1px solid #2e83b8;
+}
+#macroDesk .deskMacroTile[aria-current="true"] {
+  border-color:#237ab1;
+  background:#e2f2fa;
+}

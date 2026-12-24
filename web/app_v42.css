@@ -1,0 +1,32 @@
+
+/* v42 - stable photo hierarchy, compact naming and popover correction */
+#sideContents .v42PhotoMeta{display:flex;flex-direction:column;gap:5px;padding:9px 6px 10px;border-bottom:1px solid #d7e1eb;margin-bottom:6px;box-sizing:border-box}
+#sideContents .v42PhotoMeta>label{font-size:11px;font-weight:700;color:#30516b}
+#sideContents .v42PhotoMetaControls{display:flex;gap:6px;width:100%;min-width:0;align-items:center}
+#sideContents .v42PhotoMetaControls>input{flex:1 1 auto;min-width:0;width:40%;padding:6px 7px;border:1px solid #a6bfd2;border-radius:5px;font-size:11px;height:31px;box-sizing:border-box}
+#sideContents #v42CorrectionOpen{flex:0 0 auto;padding:5px 8px;min-height:31px;font-size:11px;border:1px solid #93b6cc;border-radius:5px;color:#145b87;background:#f1f8fd;cursor:pointer}
+#sideContents #v42CorrectionOpen.active{background:#cfe7fa;border-color:#367caf}
+.v42CorrectionPopover{position:fixed;z-index:100050;width:342px;max-width:calc(100vw - 16px);max-height:calc(100vh - 24px);overflow:auto;padding:12px;background:#fff;border:1px solid #92b1c8;border-radius:8px;box-shadow:0 12px 32px #1f3c5a44;box-sizing:border-box}
+.v42CorrectionPopover>.v11WordBlock{display:block!important;position:static!important;margin:0!important;border:0!important;padding:0!important;background:transparent!important;min-height:0!important}
+.v42CorrectionPopover>.v11WordBlock>h3{margin:0 0 10px!important;font-size:13px;font-weight:700}
+.v42CorrectionPopover #v11WordPopup{display:block!important;position:static!important;width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:none!important;margin:0!important;padding:0!important;background:transparent!important}
+/* A checkbox may select all, but may not imply export. */
+.panel.left .v11SelectAll{display:flex;gap:6px;align-items:center}
+.panel.left .v11SelectAll .v42SelectCaption{font-size:11px}
+body[data-stage="analysis"] .panel.left #exportPhoto,body[data-stage="analysis"] .panel.left .v11SelectAll{display:none!important}
+/* Unified single arrow: the text glyph was superimposed over the CSS triangle in v41. */
+body[data-stage="analysis"] #photoList .v19Sample .v19PhotoSection>.v33LaneTitle{
+ display:grid!important;grid-template-columns:16px minmax(0,1fr)!important;column-gap:5px!important;align-items:center!important;box-sizing:border-box!important;
+ min-height:30px!important;height:30px!important;padding:0 4px!important;margin:0!important;line-height:20px!important
+}
+body[data-stage="analysis"] #photoList .v19Sample .v19PhotoSection>.v33LaneTitle>.v33FoldArrow{
+ grid-column:1!important;grid-row:1!important;order:0!important;align-self:center!important;justify-self:center!important;display:flex!important;
+ width:14px!important;min-width:14px!important;height:18px!important;line-height:0!important;font-size:0!important;margin:0!important;overflow:visible!important
+}
+body[data-stage="analysis"] #photoList .v19Sample .v19PhotoSection>.v33LaneTitle>strong{
+ grid-column:2!important;grid-row:1!important;margin:0!important;padding:0!important;line-height:18px!important;display:block!important;align-self:center!important
+}
+body[data-stage="analysis"] #photoList .v19MacroSection.v21CollapsedMacro,body[data-stage="analysis"] #photoList .v19MacroSection:not(.v21CollapsedMacro){
+ box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;min-height:30px!important
+}
+body[data-stage="analysis"] #photoList .v19MacroSection .v21MacroExpand,body[data-stage="analysis"] #photoList .v19PhotoSection .v30FoldArrow{display:none!important}

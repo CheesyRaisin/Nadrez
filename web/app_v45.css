@@ -1,0 +1,7 @@
+.v45FreeMacro{padding:10px 6px;border:1px dashed #a2b7c6;border-radius:6px;text-align:center;color:#59768a;font-size:11px;background:#f8fbfd;margin-top:6px;min-height:30px;box-sizing:border-box}
+.v45FreeMacro.v19DropHover{background:#d8ebfb;border-color:#257cb4;color:#1c5d89}
+.v45ReferenceBox{position:absolute;z-index:4;box-sizing:border-box;pointer-events:none;user-select:none;touch-action:none}
+.v45ReferenceBox .v44ReferenceOverlay{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.v45ReferenceBox.v45Editable{pointer-events:auto;cursor:move;outline:1px dashed #277daf;touch-action:none}
+.v45RefGrip{display:none;position:absolute;width:12px;height:12px;box-sizing:border-box;background:white;border:2px solid #277daf;z-index:5;touch-action:none}
+.v45Editable .v45RefGrip{display:block}.v45RefGrip.nw{left:-6px;top:-6px;cursor:nwse-resize}.v45RefGrip.ne{right:-6px;top:-6px;cursor:nesw-resize}.v45RefGrip.sw{left:-6px;bottom:-6px;cursor:nesw-resize}.v45RefGrip.se{right:-6px;bottom:-6px;cursor:nwse-resize}

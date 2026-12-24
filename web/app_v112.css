@@ -1,0 +1,24 @@
+/* Unified result row geometry and current model-driven color. */
+#sideContents .v109AZ,#sideContents .v111DecorHead .v110ADValue{font-size:14px!important;font-weight:700!important;color:#294052!important;line-height:1.2}
+#sideContents .v26Results,#sideContents .v111DecorRows{display:grid;gap:3px}
+#sideContents .v26Score{margin:0!important;border:1px solid #e1e7ed!important;border-radius:5px!important;overflow:hidden}
+#sideContents .v26Score>summary,#sideContents .v111DecorRow{box-sizing:border-box!important;min-height:26px!important;padding:5px 7px!important;font-size:11px!important;line-height:14px!important;gap:5px!important;color:#294a63!important}
+#sideContents .v26Score>summary{grid-template-columns:minmax(0,1fr) auto auto!important;background:var(--v112-tint,#fff)!important}
+#sideContents .v26Score>summary .v26TypeDot{display:none!important}
+#sideContents .v26Score>summary b,#sideContents .v111DecorRow b{font-size:11px!important;font-weight:600!important;line-height:14px!important}
+#sideContents .v26Score[open]{border-color:#2481c1!important}
+#sideContents .v26Score>summary .v26ResultArea{font-size:10px!important;line-height:14px!important}
+#sideContents .v57WorkArea{display:none!important}
+.photoColorCode{display:none!important}.photoColorFoot .photoColorApply{margin-left:auto}
+.v112Summary{width:min(96vw,1500px);max-width:96vw;max-height:92vh;overflow:hidden;padding:12px;box-sizing:border-box}
+.v112Summary .v69DialogHead{gap:10px}.v112Summary .v69DialogHead button{width:26px;height:26px;flex:none}
+.v112SummaryTools{display:flex;gap:4px;padding:0 0 8px;flex-wrap:wrap}.v112SummaryTools button.active{background:#e5f1fb;border-color:#2481c1;color:#145682}
+.v112SummaryScroll{max-height:calc(92vh - 105px);overflow:auto;border:1px solid #d6e0e8;border-radius:5px}
+.v112SummaryTable{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12px}
+.v112SummaryTable th,.v112SummaryTable td{border-right:1px solid #dce5ed;border-bottom:1px solid #dce5ed;text-align:center;padding:4px 7px;min-width:104px;max-width:210px;overflow-wrap:anywhere;box-sizing:border-box}
+.v112SummaryTable thead th{background:#edf3f8}.v112SummaryTable thead{position:sticky;top:0;z-index:3}.v112SummaryTable th:first-child:not([colspan]){position:sticky;left:0;z-index:2;background:#f4f7f9;text-align:left;min-width:162px}.v112SummaryTable thead th:first-child{z-index:4}.v112SummaryTable thead tr:nth-child(2) th:first-child{position:static;text-align:center;min-width:104px}
+.v112SummaryTable button{display:block;width:100%;padding:4px;white-space:normal!important;border:0;background:transparent;color:inherit;box-shadow:none;font-size:11px;text-align:center}.v112SummaryTable button:hover{outline:1px solid #72a8cd;background:#ffffff80;border-radius:3px}.v112SummaryTable .v112Section th{text-align:left;background:#e4edf4;font-weight:700}.v112SummaryTable .v112Total{font-weight:700;background:#edf3f8}.v112SummaryTable .v112Total button{font-weight:700}
+/* Include the protective row's outer border in the common 28px height. */
+#sideContents .v111DecorRow{min-height:28px!important}
+
+.v112SummaryTable td,.v112SummaryTable td button{text-align:center!important}

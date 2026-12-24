@@ -1,0 +1,49 @@
+/* v14 compact preparation, aligned actions and non-draggable macro preview */
+#sideContents .v14UnifiedSwitcher{display:flex!important;gap:0!important;border:1px solid #cbd8e4;background:#edf3f8;border-radius:8px;padding:3px;width:100%!important;margin:0!important;box-sizing:border-box}
+#sideContents .v14UnifiedSwitcher .v14Step{flex:1 1 0!important;max-width:none!important;border:1px solid transparent!important;border-radius:5px!important;background:transparent!important;color:#3d546b!important;padding:8px 3px!important;line-height:1.2}
+#sideContents .v14UnifiedSwitcher .v14Step.selected{background:#fff!important;border-color:#bed1e3!important;color:#12578f!important;box-shadow:0 1px 3px #20476b23}
+#sideContents .v14CompactStage{padding:7px 9px!important;margin:0!important;min-height:0!important;border:1px solid #d4e1ed!important;border-radius:7px;background:#f6f9fc!important}
+#sideContents .v14CompactStage .v14StageHeading{font-size:12px!important;display:flex!important;align-items:center;gap:5px;margin-bottom:6px!important}
+#sideContents .v14CompactStage button{flex:0 0 auto!important;width:max-content!important}
+#sideContents .v14CompactStage .field{margin:4px 0!important}
+#sideContents .v14OpenCorrection{display:block!important;padding:8px 9px!important;background:#f8fafc!important;border-color:#dae2eb!important}
+#sideContents .v14InlineCorrection{display:block!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;background:transparent!important;margin:0!important;padding:0!important}
+#sideContents .v14OpenCorrection h3{margin-bottom:6px!important}
+#sideContents .v14OpenCorrection .v11WordGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+#sideContents .v14OpenCorrection .v11WordCell{aspect-ratio:1.15!important}
+#sideContents .v14OpenCorrection .v11WordSharpGrid{gap:3px!important}
+#sideContents .sideGroup h3{display:flex!important;align-items:center;gap:5px;min-width:0}
+#sideContents .sideGroup h3>.help{flex:none!important;order:99!important;margin-left:auto!important}
+.help,.miniHelp,.v14HelpCircle{box-sizing:border-box!important;flex-shrink:0!important;width:22px!important;min-width:22px!important;max-width:22px!important;height:22px!important;min-height:22px!important;max-height:22px!important;border-radius:50%!important;padding:0!important;line-height:20px!important;aspect-ratio:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;font-size:11px!important}
+#processQuickActions .processBatchBar{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:5px!important}
+#processQuickActions .processBatchBar .help{margin-left:auto!important;order:99!important}
+#workspace .panel.left .panelHead{position:relative}
+#workspace .panel.left #v14ListActions{position:static;display:block;margin:5px 0 0 auto;min-width:26px;padding:3px 5px;font-size:18px;line-height:18px}
+.v12Orientation #v14ApplyRotate{background:#1d6aa6;border-color:#1d6aa6;color:#fff;white-space:nowrap}
+.v12Orientation .v13Quarter{flex:0 0 auto}
+#macroPreview,#deskMacroPreview,#macroPreview * ,#deskMacroPreview *{user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important}
+#macroPreview img,#deskMacroPreview img{pointer-events:none!important}
+#deskCanvas{touch-action:none}
+#sideContents .v13DefChip,#sideContents .v13DefGroupHead{white-space:nowrap!important}
+#sideContents .v13DefGroupHead strong{overflow:hidden;text-overflow:ellipsis}
+#helpPanel .prepHelpRows{display:grid;grid-template-columns:minmax(100px,auto) minmax(0,1fr);gap:7px 13px;align-items:start}
+#helpPanel .prepHelpRows>b{color:#3c617a;white-space:normal}
+
+/* Keep the apply button legible even when the center pane is narrow. */
+.centerHead .v12Orientation #v14ApplyRotate{width:auto!important;min-width:78px!important;padding:4px 8px!important;height:27px!important;font-size:11px!important;flex:none!important}
+.centerHead .v12Orientation{gap:3px!important;padding-left:6px!important;flex:0 1 auto!important}
+.centerHead .v12Orientation input[type=range]{width:90px!important;min-width:65px!important;flex:1 1 70px!important}
+.centerHead .v12Orientation .v13Quarter{min-width:31px!important;width:auto!important;font-size:10px!important;padding:4px!important}
+#sideContents .v14PerspectiveTools{display:flex;align-items:center;gap:4px;margin-top:5px}
+#sideContents .v14PerspectiveTools:empty{display:none}
+#sideContents .v14PerspectiveTools .v12Perspective{font-size:11px!important;white-space:nowrap}
+@media(max-width:1100px){.centerHead .v12Orientation input[type=range]{width:70px!important}.centerHead #imageTitle{max-width:110px}}
+
+/* The correction matrix is always visible, without vertical waste. */
+#sideContents .v14OpenCorrection .v11WordGrid .v11WordCell{height:33px!important;aspect-ratio:auto!important}
+#sideContents .v14OpenCorrection .v11WordSharpGrid .v11WordCell{height:34px!important;aspect-ratio:auto!important}
+#sideContents .v14OpenCorrection .v11WordPopover label{margin-top:3px!important;line-height:1.1}
+#sideContents .v14OpenCorrection .v11WordPopover label input{margin-top:1px!important}
+#sideContents .v14OpenCorrection .v11WordPopover strong{margin:2px 0 3px!important}
+#sideContents .v14OpenCorrection .v11WordLabels{margin:0!important;line-height:1.1}
+#sideContents .v13GroupQty{max-width:86px!important;overflow:hidden;text-overflow:ellipsis}

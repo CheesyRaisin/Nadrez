@@ -1,0 +1,64 @@
+/* v26: компактная рабочая панель анализа - одно действие за раз. */
+#sideContents:has(.v26Workflow){overflow-x:hidden;min-width:0;padding:8px;}
+#sideContents .v26Workflow{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;}
+#sideContents .v26Step{min-width:0;box-sizing:border-box;padding:10px 9px;border:1px solid #d4e0e9;border-radius:8px;background:#f8fafc;display:flex;flex-direction:column;gap:8px;}
+#sideContents .v26Heading{display:flex;align-items:center;gap:8px;min-width:0;justify-content:space-between}
+#sideContents .v26Heading strong{font-size:12px;color:#174a6d;line-height:1.25}
+#sideContents .v26Subheading{font-size:10px;color:#778a9b;min-width:0;flex-shrink:0}
+#sideContents .v26TypeChooser select{width:100%;min-width:0;margin:0;box-sizing:border-box;height:32px;font-size:11px}
+#sideContents .v26Drawing{display:flex;min-width:0}
+#sideContents .v26Drawing .v11SideTools{display:flex!important;gap:5px;align-items:center;flex-wrap:wrap;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+#sideContents .v26Drawing .v11SideTools button{width:auto;max-width:100%;padding:6px 8px}
+#sideContents .v26GridHolder{min-width:0}
+#sideContents .v26GridHolder .v22IntegratedGrid{margin:0!important;max-width:100%;box-sizing:border-box}
+#sideContents .v26GridHolder summary{font-size:11px;font-weight:600;cursor:pointer;padding:6px 7px;color:#1d628c}
+#sideContents .v26MarksTitle{font-weight:600;font-size:11px;color:#304d60;display:flex;justify-content:space-between;border-top:1px solid #e1e9f0;padding-top:8px}
+#sideContents .v26MarksTitle span{color:#8599a9;font-weight:400}
+#sideContents .v26Marks{overflow-y:auto;max-height:190px;min-width:0;display:flex;flex-direction:column;gap:3px}
+#sideContents .v26TypeHeader{min-height:22px;display:flex;align-items:center;gap:6px;font-size:11px;padding-top:3px}
+#sideContents .v26TypeHeader strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#sideContents .v26TypeCount{background:#e8f0f5;color:#537187;font-size:10px;border-radius:8px;padding:2px 6px}
+#sideContents .v26TypeDot{height:10px;width:5px;border-radius:3px;flex:0 0 auto}
+#sideContents .v26Mark{display:flex;align-items:center;gap:3px;min-width:0;border:1px solid #e1e7ed;border-radius:5px;background:#fff;min-height:27px}
+#sideContents .v26Mark.selected{border-color:#2481c1;background:#eaf4fe}
+#sideContents .v26MarkSelect{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:0!important;background:none!important;text-align:left;padding:4px 7px;font-size:10px}
+#sideContents .v26MarkSelect b{min-width:25px;text-align:left}
+#sideContents .v26MarkSelect span{color:#5b7384;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sideContents .v26MarkRemove{font-size:15px!important;color:#ba3844!important;border:0!important;padding:0 8px!important;background:none!important;min-width:23px}
+#sideContents .v26Empty{font-size:11px;color:#6c8596;line-height:1.5;margin:0}
+#sideContents .v26QuickMeasure{display:flex;flex-wrap:wrap;gap:5px}
+#sideContents .v26QuickMeasure button{font-size:11px;padding:5px 8px}
+#sideContents .v26Detail{min-width:0}
+#sideContents .v26Detail summary,#sideContents .v26Advanced > summary{font-size:11px;color:#345d7d;cursor:pointer;padding:5px 0;font-weight:600}
+#sideContents .v26Detail #defectEditor{display:flex;flex-direction:column;min-width:0;gap:7px;margin:7px 0 0;padding:0;border:0;background:none}
+#sideContents .v26Detail #defectEditor>h3{display:none}
+#sideContents .v26Detail .v18Inspector{border:0;margin:0;padding:0;min-width:0}
+#sideContents .v26Detail .v18InspectHead{display:none}
+#sideContents .v26Detail .v20Measurements{border-top:1px solid #dbe6ec;padding-top:8px;margin-top:4px}
+#sideContents .v26Detail .v20MeasureHeader strong{display:none}
+#sideContents .v26ResultRow{box-sizing:border-box;display:flex;align-items:center;gap:5px;width:100%;max-width:100%;min-width:0;text-align:left;background:#fff;border:1px solid #d9e3ea;border-radius:6px;padding:8px 6px;font-size:10px;cursor:pointer}
+#sideContents .v26ResultName{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sideContents .v26ResultArea{white-space:nowrap;color:#41586b}
+#sideContents .v26ResultRow b{font-size:10px;color:#145682;white-space:nowrap;max-width:95px;overflow:hidden;text-overflow:ellipsis}
+#sideContents .v26Chevron{font-size:11px;color:#7790a1}
+#sideContents .v26Overall{margin-top:3px;min-width:0}
+#sideContents .v26Overall > summary{font-size:11px;color:#246a95;cursor:pointer;padding:5px}
+#sideContents .v26Overall .v18GroupScore{min-width:0;max-width:100%;box-sizing:border-box;padding:8px!important;}
+#sideContents .v26Overall .v26Attention{outline:2px solid #61a0cd}
+#sideContents .v26Advanced{box-sizing:border-box;border:1px solid #d8e3ec;border-radius:6px;padding:5px 8px;background:#fff;min-width:0}
+#sideContents .v26Advanced > .sideGroup{border:1px solid #e5edf3;margin:4px 0;padding:6px}
+#sideContents .v26Advanced .sideGroup .v11FoldBody{min-width:0}
+#sideContents .v26Workflow *{max-width:100%;}
+
+#sideContents .v26Score{min-width:0;border:1px solid #d9e3ea;border-radius:6px;background:#fff;margin-top:4px}
+#sideContents .v26Score > summary{list-style:none;display:flex;gap:5px;align-items:center;padding:8px 7px;cursor:pointer;box-sizing:border-box;min-width:0;font-size:10px}
+#sideContents .v26Score > summary::-webkit-details-marker{display:none}
+#sideContents .v26Score > summary:after{content:'▾';color:#7890a0;font-size:11px;margin-left:2px}
+#sideContents .v26Score[open] > summary{border-bottom:1px solid #e0e7ed}
+#sideContents .v26ScoreEditor{padding:9px 7px;display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+#sideContents .v26ScoreEditor label{display:flex;flex-direction:column;gap:4px;font-size:10px;min-width:0}
+#sideContents .v26ScoreEditor select{box-sizing:border-box;width:100%;min-width:0;height:27px}
+#sideContents .v26ScoreEditor small{grid-column:1/-1;color:#6c8596;font-size:10px;line-height:1.4}
+#sideContents .v26ScoreEditor button{grid-column:1/-1;justify-self:start}
+#sideContents .v26Advanced > .v26Overall{margin:5px 0}
+#sideContents .v26Detail .v18MarkMeta,#sideContents .v26Detail .v18Result{display:none!important}

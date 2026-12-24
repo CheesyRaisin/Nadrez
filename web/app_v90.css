@@ -1,0 +1,20 @@
+/* v89: delayed status, clear settings trigger and an explicit active add surface. */
+/* A centered loading window with a visible progress track; no artificial pause. */
+/* Local status in the executing section; reserved chart height while pending. */
+.v89PendingChart{min-height:90px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.v90LocalLoading{width:100%;box-sizing:border-box;min-height:90px}
+.v90LocalLoading progress{width:min(240px,45%);height:10px;accent-color:#216ca5}
+.v84LayerMenu>summary.v89LayerTrigger{display:flex;align-items:center;gap:7px;min-height:28px;box-sizing:border-box;padding:5px 9px}
+.v89LayerTrigger:before{content:'';width:15px;height:15px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6'/%3E%3C/svg%3E") center/contain no-repeat}
+.v84LayerMenu[open]>summary.v89LayerTrigger{background:#e5eff7;border-color:#85adc9;color:#216ba5}
+.v83Compare .v69CompareGrid{overflow-x:auto;overflow-y:hidden;align-items:start;padding-bottom:5px;grid-auto-flow:column}
+.v83Compare .v89AddSlot{align-self:stretch;min-height:160px;width:46px;min-width:46px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border:1px dashed #b5c8d7;border-radius:6px;box-shadow:none;background:#eef4f8;color:#7393aa;font-size:28px;font-weight:400;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.v83Compare .v89AddSlot:hover,.v83Compare .v89AddSlot:focus-visible{background:#dfedf7;color:#216ba5;border-color:#216ba5;outline:none}
+
+.v83Compare .v69CompareGrid{width:100%;min-width:0;box-sizing:border-box}.v83Compare .v69CompareCard{box-sizing:border-box;min-width:0;overflow:hidden}.v83Compare .v83ZoomFrame{width:100%;box-sizing:border-box}.v83Compare .v83ZoomFrame .v69Image{width:auto;max-width:none}.v83Compare .v83Macros{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.v83Compare .v89MacroTile{max-width:none!important}.v83Compare .v89MacroTile .v83ZoomFrame{min-height:0}.v83Compare .v89CompareLabelSize input{width:90px}.v83Compare .v89CompareLabelSize{white-space:nowrap}
+
+.v90CompareSticky{position:sticky;top:-12px;background:#fff;z-index:20;padding-top:1px;padding-bottom:7px;box-shadow:0 3px 4px #213b4d12}
+.v90CompareSticky .v69Toolbar{flex-wrap:wrap;margin-bottom:0;gap:8px}
+.v90DefectPicker{position:relative;flex:none}.v90DefectPicker .v90DefectPanel{z-index:30;min-width:235px;max-width:min(360px,85vw);padding:9px;display:block}
+.v90DefectPicker:not([open]) .v90DefectPanel{display:none}.v90DefectOptions{display:grid;grid-template-columns:1fr;gap:5px;max-height:48vh;overflow:auto;border-top:1px solid #dfe6ed;margin-top:7px;padding-top:7px}.v90DefectOptions .v69Check{white-space:normal;display:flex;align-items:center;gap:6px}.v90DefectOptions .v85Swatch{flex:none}
+.v90About{width:min(760px,92vw);max-height:88vh;overflow:auto;padding:20px 24px;color:#263746}.v90About .aboutSubtitle{font-weight:600;font-size:15px;color:#315d7e}.v90About .aboutLead{margin:14px 0}.v90About h3{margin:18px 0 6px;font-size:14px;color:#234d6e}.v90About p,.v90About li{font-size:13px;line-height:1.55}.v90About ul{padding-left:22px;margin-top:4px}.v90About .v69DialogHead{position:sticky;top:-20px;background:white;padding-top:4px;z-index:1}.top #aboutBtn[hidden]{display:none!important}

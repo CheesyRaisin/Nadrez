@@ -1,0 +1,23 @@
+#v55New[hidden],#sideContents .v26AutoGrade[hidden],#sideContents .v26GradeNote[hidden]{display:none!important}
+#sideContents .v51GridMarks{margin-left:4px;padding-left:4px;box-sizing:border-box}
+#sideContents .v26ScoreEditor{grid-template-columns:minmax(0,1fr);gap:5px;padding:7px 8px}
+#sideContents .v26ScoreEditor>label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;font-size:11px;gap:8px}
+#sideContents .v26ScoreEditor>label>select{width:55px;min-width:55px;flex:none;height:26px;padding:2px 3px}
+#sideContents .v57Areas,#sideContents .v57Stats{grid-column:1/-1;border-top:1px solid #dce5ec;padding-top:6px;display:grid;gap:4px;font-size:11px}
+#sideContents .v57AreaRow,#sideContents .v57WorkArea{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:11px;line-height:1.35}
+#sideContents .v57AreaRow b,#sideContents .v57WorkArea b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+#sideContents .v57WorkArea{padding:7px 8px;background:#edf3f7;border-radius:4px;border:1px solid #dce5ec}
+#sideContents .v57Stats>strong{font-size:11px;color:#254960}
+#sideContents .v57StatHeader,#sideContents .v57StatItem>summary{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1.3fr);gap:4px;align-items:center}
+#sideContents .v57StatHeader{color:#607b8e;font-size:10px}
+#sideContents .v57StatHeader>span:not(:first-child),#sideContents .v57StatItem>summary>span:nth-child(2),#sideContents .v57StatItem>summary>b{text-align:right}
+#sideContents .v57StatItem{border:0;border-bottom:1px solid #e7edf1;border-radius:0;background:transparent;padding:0;margin:0}
+#sideContents .v57StatItem>summary{font-size:11px;padding:4px 0;cursor:pointer;list-style:none}#sideContents .v57StatItem>summary:after{display:none}#sideContents .v57StatItem>summary>b{font-weight:600;font-variant-numeric:tabular-nums}
+#sideContents .v57StatItem small{display:block;text-align:right;padding-bottom:4px}
+#sideContents .v57Invalid{color:#a7353c!important}
+#sideContents .v46OverallSummary{border:1px solid #c5d6e2;border-radius:6px;padding:9px;gap:7px;background:#f8fafc;margin-top:5px}
+#sideContents .v57AssessmentTitle{font-size:12px;color:#254960}
+#sideContents .v57AssessmentCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#sideContents .v57AssessmentCard{border:1px solid #d8e3eb;background:white;border-radius:4px;padding:7px;display:grid;gap:4px;min-width:0}
+#sideContents .v57AssessmentCard span{font-size:10px;color:#466479;line-height:1.3}#sideContents .v57AssessmentCard b{font-size:20px;color:#175f87;line-height:1.25}#sideContents .v57AssessmentCard small{font-size:10px}
+#sideContents .v46OverallEdit .v46ButtonPair{justify-content:flex-start;gap:12px}#sideContents .v46OverallEdit label{flex:none;gap:5px}#sideContents .v46OverallEdit select{flex:none;width:62px;min-width:62px;height:26px;padding:2px}

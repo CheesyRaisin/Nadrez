@@ -1,0 +1,38 @@
+/* v122: local corrections to the agreed export layout. */
+.v120Export .v120Section{padding:7px 8px}
+.v120Export .v120Section>summary{padding-left:2px;line-height:21px}
+.v120Export .v121TreeSection{padding:7px 8px}
+.v120Export .v121EditorHead{align-items:center;padding:7px 8px;min-height:44px}
+.v120Export .v121EditorHeading{justify-content:center;line-height:1.2}
+.v120Export .v121EditorHead .v120Gear{align-self:center;flex:none}
+.v120Export .v121FullField{margin:4px 0 7px!important;align-items:start;gap:4px!important}
+.v120Export .v121FullField>span{display:block;line-height:1.2}
+.v120Export .v121FullField>input{height:26px!important;line-height:1.25;padding:4px 6px!important}
+.v120Export .v121FullField>input:focus{outline:1px solid #78a9cc;outline-offset:0;border-color:#78a9cc!important}
+.v120Export .v120Document,.v120Export .v120CardHead{padding:5px 8px;gap:5px}
+.v120Export .v120CardHead .v122InlineRename{flex:1;min-width:0;width:100%;height:25px;border:1px solid #97b6cb;border-radius:3px;padding:3px 4px;box-sizing:border-box;font-size:11px}
+.v120Export .v121TreeContent{padding:2px 6px;gap:4px}
+.v120Export .v121TreeContent>input{margin-right:1px}
+.v120Export .v121PhotoSize{grid-template-columns:52px minmax(0,1fr) 48px 15px 20px;gap:3px;align-items:center}
+.v120Export .v121PhotoSize .v120Segments{width:100%;max-width:118px;justify-self:start}
+.v120Export .v121PhotoSize strong{font-size:10.5px;line-height:1.2;white-space:nowrap}
+.v120Export .v121PhotoSize .v120Segments button{font-size:10px}
+.v120Export .v121PhotoLayouts button{white-space:normal;min-width:0;min-height:58px}
+.v120Export .v121PhotoLayouts button>span:last-child{line-height:1.1;font-size:10px}
+.v120Export .v121PhotoLayouts.v122TwoLayouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v120Export .v121ChoiceGroup>summary{display:flex;align-items:center;gap:6px;list-style:none;padding-left:1px}
+.v120Export .v121ChoiceGroup>summary::-webkit-details-marker{display:none}
+.v120Export .v121ChoiceGroup>summary::before{content:'▸';font-size:10px;color:#52728a;flex:none}
+.v120Export .v121ChoiceGroup[open]>summary::before{content:'▾'}
+.v120Export .v122GroupCheck{margin:0;width:13px;height:13px;accent-color:#216da5;flex:none}
+.v120Export .v121GroupCount{margin-left:auto;float:none;white-space:nowrap}
+.v120Export .v122PlotChoice{display:flex;flex-direction:column;position:relative;min-width:0;min-height:51px;border:1px solid #c3cdd5;border-radius:4px;background:white;overflow:hidden}
+.v120Export .v122PlotChoice.active{background:#e2eef6;border-color:#7ba7c7;box-shadow:inset 0 0 0 1px #b4cfe2}
+.v120Export .v122PlotChoice>input{position:absolute;left:5px;top:6px;z-index:2;margin:0;width:12px;height:12px;accent-color:#216da5}
+.v120Export .v122PlotChoice>button{display:flex;flex:1;flex-direction:column;gap:3px;padding:3px 2px;min-height:48px;width:100%;border:0!important;box-shadow:none!important;background:transparent!important;color:#344b5c!important;white-space:normal!important}
+.v120Export .v122PlotChoice>button>svg{width:21px;height:20px}
+.v120Export .v122PlotChoice>button>span{font-size:10px;line-height:1.1;white-space:normal}
+.v120Export .v120Gear>.v121ActionIcon{width:15px;height:15px;stroke-width:1.65;display:block}
+.v120Export .v120PreviewBlock{margin-bottom:.24cm}
+dialog.v121Confirm{height:fit-content!important;min-height:0!important;max-height:calc(100vh - 40px)!important;width:min(430px,90vw)!important;inset:0!important;margin:auto!important;display:flex;flex-direction:column;align-self:center;justify-self:center;overflow:auto!important}
+dialog.v121Confirm:not([open]){display:none!important}

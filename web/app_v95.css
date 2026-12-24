@@ -1,0 +1,11 @@
+/* v95: common hierarchy of controls in both comparison categories. */
+.v94Tools{align-items:flex-end;column-gap:8px;row-gap:7px}
+.v94Tools .v94ToolGroup{flex:0 1 auto;max-width:100%}
+.v94Tools .v95PrimaryGroup{border-right:1px solid #becbd4;padding-right:10px;margin-right:2px}
+.v94Tools .v94ToolLabel,.v95DetailTools .v94ToolLabel{font-size:11px;line-height:14px;color:#51697b;white-space:nowrap}
+#bankView .v94Tools .v72Tabs button,#bankView .v95DetailTools .v72Tabs button,#bankView .v72BlockHead .v72Tabs button{font-size:12px;line-height:16px;min-height:24px;padding:4px 8px;white-space:nowrap;box-sizing:border-box;font-weight:600}
+.v94Tools .v72Tabs{gap:2px;max-width:100%;flex-wrap:wrap}
+.v95CompareExtras{display:flex;align-items:center;gap:6px;min-height:30px}
+.v95DetailTools .v95InlineGroup{display:flex;flex-direction:row;align-items:center;gap:6px;max-width:100%}
+.v95DetailTools .v95InlineGroup select{font-size:12px;min-height:28px;width:auto;max-width:100%}
+.v72BlockHead .v72Tabs{flex:none}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CrossCut Analyzer — анализ адгезии надрезами</title>
+    <link rel="stylesheet" href="/runtime.crosscut.css">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+    <header class="top">
+        <nav class="switch" aria-label="Модули"><button class="tab active" data-tab="prep">Подготовка</button><button
+                class="tab" data-tab="analysis">Анализ</button><button class="tab" data-tab="bank">Результаты</button>
+        </nav>
+        <div class="sepline"></div><button id="newProject" title="Создать новый проект">Новый проект</button><button
+            id="openProject">Открыть проект</button><button id="saveProject">Сохранить как...</button><button
+            id="overwriteProject" hidden>Перезаписать</button><span class="grow"></span><span class="projectTitle"
+            id="projectTitle">Проект без названия</span><button id="aboutBtn" class="subtleBtn">О программе</button>
+    </header>
+    <div id="prepModeBar" class="prepModeBar"><span>Подготовка фотографий</span>
+        <div class="segSwitcher"><button id="prepProcess" class="active">Обработка</button><button
+                id="prepArrange">Группировка</button><button id="prepMacrodesk" hidden>Расположение надрезов</button></div>
+        <button id="prepToAnalysis" class="primary small">К анализу →</button>
+    </div>
+    <section id="arrangeView" class="arrangeView" hidden></section>
+    <section id="macroDesk" class="macroDesk" hidden></section>
+    <section class="workspace" id="workspace">
+        <aside class="panel left">
+            <div class="panelHead">
+                <div class="heading"><strong>Образцы и фотографии</strong><button class="help" data-help="photos"
+                        aria-label="Справка">?</button></div>
+                <div class="row"><button id="addPhotos" class="small primary">Загрузить фотографии</button><button
+                        id="addMacro" class="small" hidden>Добавить макро</button><button id="addSample" class="small"
+                        hidden>Новый образец</button></div>
+                <div class="hint" id="photoHint"></div>
+            </div>
+            <div id="processQuickActions" class="processQuickActions"></div>
+            <div class="photoList" id="photoList"></div>
+            <div class="panelFoot"><span id="photoCount">0 фотографий</span>
+                <div class="row"><button id="exportPhoto" class="small" disabled>Экспортировать фото</button><button
+                        id="removePhoto" class="small danger" disabled>Удалить фото</button></div>
+            </div>
+        </aside>
+        <main class="panel center" id="imagePanel">
+            <div class="centerHead"><strong id="imageTitle">Фотография не выбрана</strong><span
+                    class="grow"></span><button class="small" id="zoomOut" title="Уменьшить">−</button><span
+                    class="zoomText" id="zoomLabel">100%</span><button class="small" id="zoomIn"
+                    title="Увеличить">+</button><button class="help" data-help="canvas" aria-label="Справка">?</button>
+            </div>
+            <div class="toolHead" id="toolHead"></div>
+            <div class="viewport" id="viewport"><canvas id="surface" aria-label="Изображение с разметкой"></canvas>
+                <div class="emptyCanvas" id="emptyCanvas">Нажмите «Добавить фото» слева</div>
+            </div>
+            <div class="status"><span id="statusText">Готово</span><span class="grow"></span><span
+                    id="coordinateInfo"></span></div>
+        </main>
+        <aside class="panel side">
+            <div class="panelHead">
+                <div class="heading"><strong id="sideTitle">Подготовка</strong><button class="help" data-help="side"
+                        aria-label="Справка">?</button></div>
+            </div>
+            <div class="sideScroll" id="sideContents"></div>
+        </aside>
+    </section>
+    <section id="bankView" class="bankView" hidden>
+        <div class="bankLayout">
+            <aside class="panel bankTree">
+                <div class="panelHead">
+                    <div class="heading"><strong>Структура проекта</strong><button class="help" data-help="bank"
+                            aria-label="Справка">?</button></div>
+                    <div class="row"><button class="small" id="bankAddSample">Новый образец</button><button
+                            class="small" id="bankUndo" title="Отменить (Ctrl+Z)">↶</button><button class="small"
+                            id="bankRedo" title="Повторить (Ctrl+Y)">↷</button></div>
+                </div>
+                <div id="bankTreeItems" class="photoList"></div>
+            </aside>
+            <div class="panel bankMain">
+                <div class="panelHead">
+                    <div class="heading"><strong>Результаты исследования адгезии</strong><span
+                            class="grow"></span><button class="small" id="exportCSV">Экспорт CSV</button></div>
+                    <p class="subhead">Количественные результаты предварительные. Нормативные оценки устанавливаются
+                        экспертом отдельно.</p>
+                </div>
+                <div class="tableWrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Образец</th>
+                                <th>Фотография</th>
+                                <th>Тип снимка</th>
+                                <th>Масштаб</th>
+                                <th>Разметки</th>
+                                <th>Маски</th>
+                                <th>Площадь масок, %*</th>
+                                <th>Связь</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultRows"></tbody>
+                    </table>
+                </div>
+                <div class="bankBottom">
+                    <div class="panelHead"><strong>Сведения об измерениях</strong></div>
+                    <div id="bankDetails" class="bankDetails"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <input type="file" id="uploadPhotos" accept="image/*" multiple hidden><input type="file" id="openProjectInput"
+        accept=".ccproj,application/zip" hidden>
+    <div id="photoInspector" hidden></div>
+    <div id="macroPreview" class="macroPreview" hidden></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modalOverlay" id="modal" hidden>
+        <div class="modal">
+            <div class="modalHead"><strong id="modalTitle"></strong><button id="modalClose" class="iconClose"
+                    aria-label="Закрыть"></button></div>
+            <div id="modalBody" class="modalBody"></div>
+            <div class="modalFoot"><button id="modalCancel">Отмена</button><button id="modalConfirm"
+                    class="primary">Подтвердить</button></div>
+        </div>
+    </div>
+    <div id="appContext" class="appContext" role="menu" hidden></div>
+    <div id="helpPanel" class="helpPanel" hidden><button class="iconClose" id="helpClose" aria-label="Закрыть"></button>
+        <div id="helpBody"></div>
+    </div>
+    <script src="/runtime.crosscut.js"></script>
+</body>
+
+</html>

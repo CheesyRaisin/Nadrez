@@ -1,0 +1,38 @@
+/* v13 final grouped annotations: compact, consistent single-line chips */
+#sideContents .v13GroupedDefects{display:grid;gap:5px;max-height:270px;overflow:auto;padding-right:2px;margin:4px 0 7px}
+.v13DefGroup{border:1px solid #d9e3ec;border-radius:6px;overflow:hidden;background:#fbfcfe}
+.v13DefGroupHead{display:flex;gap:5px;align-items:center;min-height:32px;padding:3px 6px;white-space:nowrap}
+#sideContents .v13DefGroupHead button{border:0;background:transparent;flex:none;min-width:21px;padding:2px;color:#52677a}
+.v13DefGroupHead strong{font-size:11px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:30px}
+.v13DefSwatch{width:10px;height:20px;border-radius:3px;flex:none;cursor:pointer}
+.v13GroupQty{font-size:10px;color:#5e7180;white-space:nowrap}
+.v13GroupColor{appearance:none;width:23px;height:23px;padding:1px;border:1px solid #c6d5e1;background:#fff;border-radius:5px;cursor:pointer;flex:none}
+.v13GroupColor::-webkit-color-swatch-wrapper{padding:1px}.v13GroupColor::-webkit-color-swatch{border:0;border-radius:3px}
+#sideContents .v13DefGroupHead .v13GroupAdd{border:1px solid #ccdce9;background:#eef4f9;border-radius:5px;font-size:15px;font-weight:bold}
+.v13DefGroupBody{display:flex;flex-wrap:wrap;gap:4px;padding:5px 6px;border-top:1px solid #e4ebf1}
+#sideContents .v13DefChip{display:inline-flex;align-items:center;gap:4px;padding:4px 5px!important;max-width:100%;font-size:10px;line-height:1;border:1px solid #d3deea;background:#fff;border-radius:5px;white-space:nowrap!important}
+.v13DefChip b{color:#274863;font-size:11px}.v13DefChip span{font-size:10px;color:#5b6a77}
+#sideContents .v13DefChip.chosen{border-color:#4a98d6;background:#e8f4ff}
+.v13ChipCross{font-size:13px!important;color:#9f5656!important;padding:0 2px}
+.v13EvidenceTools{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 4px}
+.v13EvidencePanel{padding:8px 0 0;margin-top:8px;border-top:1px solid #dce5ed;display:grid;gap:6px}
+.v13EvidenceHeader{display:flex;justify-content:space-between;font-size:11px}
+.v13EvidenceItems{display:flex;gap:5px;flex-wrap:wrap}
+#sideContents .v13EvidenceItem{width:75px;max-width:75px;display:grid;gap:2px;white-space:normal!important;padding:3px;background:#fff;border:1px solid #d4dfe8;border-radius:5px}
+.v13EvidenceItem img{width:100%;aspect-ratio:4/3;object-fit:contain}.v13EvidenceItem small{font-size:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.v13TwoReferences{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;min-width:0}
+.v13TwoReferences>div{min-width:0;display:flex;flex-direction:column;gap:7px}
+.v13TwoReferences h4{margin:0;font-size:12px}
+.v13TwoReferences .v13EvidenceBig img{max-width:100%;max-height:260px;object-fit:contain}
+.v13TwoReferences .v13RefPane{border:1px dashed #bdcedb;background:#f5f8fb;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;color:#6f8191;font-size:11px;padding:5px}
+.v13TwoReferences .v13RefPane img{max-width:100%;max-height:205px;object-fit:contain}
+.v13TwoReferences select{width:100%}.v13TwoReferences label{font-size:10px}
+.v13TwoReferences input[type=file]{width:100%;font-size:10px}
+.modal:has(.v13TwoReferences){width:min(1040px,96vw)!important}
+.v13BankEvidence{margin:10px 0;border-top:1px solid #dfe7ed;padding:8px 0}
+.v13BankEvidence h3{font-size:12px;margin:0 0 7px}.v13BankEvidenceGrid{display:flex;gap:8px;flex-wrap:wrap}
+.v13BankEvidenceItem{width:112px;border:1px solid #d7e2ea;background:#fff;border-radius:6px;padding:5px;display:grid;gap:3px;text-align:left}
+.v13BankEvidenceItem img{width:100%;height:65px;object-fit:contain}.v13BankEvidenceItem span{font-size:10px}
+@media(max-width:900px){.v13TwoReferences{grid-template-columns:1fr 1fr}.v13TwoReferences .v13EvidenceBig{grid-column:1/-1}}
+
+.v13BankEvidenceTriptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;min-height:64px}.v13BankEvidenceTriptych>img,.v13BankEvidenceTriptych>span{width:100%;height:64px;object-fit:contain;border:1px solid #e0e7ee;background:#f7f9fb;font-size:9px;color:#7a8995}.v13BankEvidenceTriptych>span{display:flex;align-items:center;justify-content:center}.v13BankEvidenceTriptych span img{max-width:100%;max-height:100%;object-fit:contain}.v13BankEvidenceItem{width:min(340px,100%);text-align:left}.v13BankEvidenceItem strong{font-size:11px}.v13StatusCell{white-space:nowrap}

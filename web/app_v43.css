@@ -1,0 +1,16 @@
+/* v43: visual rhythm and menu affordances; no project-data format changes */
+#macroDesk .deskMacros .deskPartTitle small,#macroDesk .deskCenter .deskPartTitle small{display:none!important}
+#macroDesk .deskMacroTile{position:relative;min-width:0;padding-right:32px!important;box-sizing:border-box}
+#macroDesk .v43MacroMore{position:absolute;right:5px;top:50%;transform:translateY(-50%);height:24px;width:24px;padding:0;border:1px solid #c1d4e2;border-radius:5px;background:#fff;color:#416982;cursor:pointer;z-index:2}
+#macroDesk .v43MacroMore:hover{background:#eaf3fa;border-color:#80aac9}
+.v43Kebab{display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;line-height:0!important;font-size:0!important}
+.v43Kebab svg{width:16px;height:16px;display:block;fill:currentColor;flex:none;pointer-events:none}
+.panel.left .panelHead .v43Kebab{min-width:24px!important;height:24px!important;padding:0!important}
+body[data-stage="analysis"] #photoList .v19SampleCount,body[data-stage="analysis"] #photoList .v19PhotoSection small,body[data-stage="analysis"] .panel.left #photoCount{display:none!important}
+.panel.side .panelHead{display:flex;align-items:center;gap:8px}
+.panel.side .panelHead #v42CorrectionOpen.v43CorrectionHeader{margin-left:auto;flex:none;min-height:25px;height:25px;padding:3px 7px;border:1px solid #93b6cc;background:#eff7fb;border-radius:5px;font-size:11px;line-height:16px;color:#145b87;cursor:pointer;white-space:nowrap}
+.panel.side .panelHead #v42CorrectionOpen.v43CorrectionHeader.active{background:#d5ebfc;border-color:#3581b9}
+#sideContents .v42PhotoMetaControls>input{width:100%!important;flex-basis:100%!important}
+#sideContents .v42PhotoMetaControls{display:block!important}
+.v43PerforatedDiagram{display:block;width:100%;max-width:720px;height:auto;background:#d4eaf3;border-radius:5px;margin:0 auto}
+/* The illustrated cut-outs are colour-flat, without artificial rings. */

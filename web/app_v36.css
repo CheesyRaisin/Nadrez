@@ -1,0 +1,32 @@
+/* v36. Compact stable controls and legible standalone preparation stages */
+#processQuickActions .v35CreatePair{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch;margin:7px 5px 9px;}
+#processQuickActions .v35CreatePair button{min-width:0!important;max-width:100%!important;width:100%!important;height:32px!important;padding:3px 4px!important;font-size:10px!important;font-weight:600!important;white-space:normal!important;line-height:1.1!important;}
+#workspace .panel.left .v19SampleHeader .sampleHeader.v36SampleHeader{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:3px!important;min-width:0!important;}
+#workspace .panel.left .v36SampleHeader .v35EditableSampleName{flex:1 1 auto!important;overflow:hidden!important;min-width:0!important;text-overflow:ellipsis!important;cursor:text!important;}
+#workspace .panel.left .v36SampleHeader .v35MacroLoupe{flex:0 0 26px!important;width:26px!important;min-width:26px!important;padding:3px!important;}
+#workspace .panel.left .v36SampleHeader .v10SampleMore{flex:0 0 24px!important;min-width:24px!important;width:24px!important;padding:2px!important;margin:0!important;}
+#sideContents .v36CropDims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:end;margin:8px 0;}
+#sideContents .v36CropDims>label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#365267;min-width:0;}
+#sideContents .v36CropDims input{width:100%;box-sizing:border-box;min-width:0;padding:6px;}
+#sideContents .v36CropDims .v36DimsButtons{display:flex;gap:5px;flex-wrap:wrap;grid-column:1/-1;}
+#sideContents .v36CropDims .v36ApplyCrop{grid-column:1/-1;min-height:32px;margin:1px 0 0;}
+#sideContents .v36CropDims .minor{grid-column:1/-1;font-size:10px;margin:2px 0;line-height:1.5;}
+#sideContents .v36BrightnessStage{display:flex;flex-direction:column;gap:8px;min-width:0;}
+#sideContents .v36AlignedHead{display:flex;align-items:center;gap:8px;margin:0;min-height:28px;line-height:1.25;}
+#sideContents .v36AlignedHead .help{margin-left:auto;flex:0 0 23px;align-self:center;}
+#sideContents .v36ButtonModes{display:flex;flex-wrap:wrap;gap:5px;}
+#sideContents .v36BrightnessTools button{flex:1 1 43%;min-width:0;padding:6px 3px;}
+#sideContents .v36ClearRow{display:flex;flex-wrap:wrap;gap:5px;}
+#sideContents .v36Label{font-size:11px;font-weight:600;color:#385468;}
+#sideContents .v36Warning{color:#9f5b11;font-size:11px;}
+#sideContents .v13PrepSwitch{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;max-width:100%;}
+#sideContents .v13PrepTab{min-width:0!important;padding:7px 2px!important;font-size:10px!important;white-space:nowrap!important;}
+#helpPanel .v36HelpStory{display:flex;align-items:center;gap:14px;margin:8px 0 16px;}
+#helpPanel .v36HelpVisual{display:block;flex:0 0 min(345px,54%);max-width:54%;height:auto;aspect-ratio:345/173;border:1px solid #cadce8;border-radius:7px;background:#f5f8fa;}
+#helpPanel .v36HelpStory p{font-size:12px;line-height:1.5;max-width:420px;margin:0;color:#354e62;}
+@media(max-width:680px){#helpPanel .v36HelpStory{flex-direction:column;align-items:stretch;}#helpPanel .v36HelpVisual{max-width:100%;width:100%;flex:none;}}
+
+/* v15 had a hard 188px cap that hid new controls and sliders. */
+#sideContents .v15StageShell{max-height:none!important;min-height:0!important;overflow:visible!important;}
+#sideContents .v14OpenCorrection[hidden]{display:none!important;}
+#sideContents .v36BrightnessStage .field{margin:1px 0!important;}

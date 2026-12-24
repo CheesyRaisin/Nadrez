@@ -1,0 +1,52 @@
+/* v22: keep photo organisation compact, vertical Analysis and restrained scoring. */
+#arrangeView .batchLibrary .batchTileGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(119px,1fr))!important;align-content:start;gap:7px!important}
+#arrangeView .batchLibrary .batchTile{display:flex!important;flex-direction:column!important;width:auto!important;min-width:0!important;height:auto;min-height:112px!important;gap:2px!important;padding:5px!important}
+#arrangeView .batchLibrary .batchThumb{width:100%!important;height:76px!important;grid-column:auto!important;grid-row:auto!important}
+#arrangeView .batchLibrary .batchTop,#arrangeView .batchLibrary .batchTitle,#arrangeView .batchLibrary .batchMeta{grid-column:auto!important;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#arrangeView .batchLibrary .batchTile .batchCheck{z-index:5}
+#arrangeView .v19ArrangeMacro>.v19ArrangeMacroGroup{flex:0 0 100%!important;width:100%!important;max-width:100%!important}
+#arrangeView .v21MacroUngrouped{order:999!important;flex:1 1 100%;width:100%;min-width:0}
+#arrangeView .v21MacroUngrouped .batchTile{flex:0 0 108px;max-width:130px}
+#photoList,#arrangeView .batchSamplesScroll,#arrangeView .batchLibraryScroll{overflow-x:hidden!important}
+#photoList .v19Sample{min-width:0!important;width:calc(100% - 6px)!important;max-width:100%;overflow:hidden!important}
+#photoList .v19SampleHeader,#photoList .v19SampleSections,#photoList .v19PhotoSection{min-width:0!important;max-width:100%;width:100%;overflow:hidden!important}
+#photoList .v19PhotoSection{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important}
+#photoList .v19PhotoSection>.photoCard{flex:0 0 auto!important;max-width:100%!important;width:100%!important;min-width:0!important;margin:2px 0!important}
+#photoList .v19MacroSubgroup{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+#photoList .v19MacroSubgroup .photoCard{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:2px 0!important}
+#photoList .photoCard .desc,#photoList .photoCard strong{min-width:0!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#photoList .photoCard img{flex:none;max-width:76px;object-fit:cover}
+#photoList .v19LaneTitle{width:100%!important;min-width:0;white-space:nowrap!important;overflow:hidden;cursor:pointer}
+#photoList .v19LaneTitle strong{flex:1;min-width:0}
+#photoList .v19LaneTitle small{display:none}
+#photoList .v21MacroExpand{margin-left:auto;pointer-events:none;border:0;background:transparent;transform:none;width:20px!important}
+#photoList .v19SampleHeader .sampleHeader{min-width:0;gap:5px;overflow:hidden;cursor:pointer}
+#photoList .v19SampleHeader .sampleHeader .v19SampleCount{flex:none;font-size:9px}
+#photoList .v19MacroSection.v21CollapsedMacro{padding:5px!important;min-height:29px!important}
+#photoList .v19MacroSection.v21CollapsedMacro>*:not(.v19LaneTitle){display:none!important}
+#macroDesk .v16MacroGroupHead{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+#macroDesk .v16MacroGroupHead:active{cursor:grabbing}
+#macroDesk .v16MacroGroupHead strong{user-select:none;-webkit-user-select:none}
+#macroDesk .v16MacroGroupHead button{cursor:pointer}
+#sideContents .v22IntegratedGrid{display:block!important;background:transparent;border:0;padding:0;margin:4px 0}
+#sideContents .v22IntegratedGrid>summary{display:flex;gap:7px;align-items:center;cursor:pointer;padding:6px 4px;color:#235978;font-size:11px;font-weight:700;list-style:auto}
+#sideContents .v22IntegratedGrid:not([open])> :not(summary){display:none!important}
+#sideContents .v22IntegratedGrid .v20IntegratedGrid{padding:7px;margin:0}
+#sideContents .v22Overall{border-top:2px solid #bed2e2;margin-top:10px;padding:10px 0 4px;display:grid;gap:6px}
+#sideContents .v22Overall>summary{font-size:12px;font-weight:700;color:#285d7f;cursor:pointer;margin-bottom:7px}
+#sideContents .v22Overall .v18GroupScore{display:grid;gap:5px;margin:6px 0!important;border:1px solid #ccdce7;background:#f7fafc;border-radius:7px;padding:9px}
+#sideContents .v22Overall .v18GroupScore .v18GroupScoreCode{font-size:13px;color:#1e5a7c}
+#sideContents .v22AutoNote{display:block;font-size:10px;color:#5b7787;font-weight:400}
+#sideContents .v22Opacity{display:grid;gap:6px;margin:8px 0;padding:7px;border:1px solid #d4e0e9;border-radius:6px;background:#f9fbfd;font-size:10px}
+#sideContents .v22Opacity label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sideContents .v22Opacity input[type=range]{width:100%;min-width:80px;flex:1}
+#sideContents .v22GridWidths{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#sideContents .v22GridWidths input{width:66px;min-width:54px;padding:5px;font-size:11px;border:1px solid #aec4d5;border-radius:4px}
+#sideContents .v22GridWidths button{font-size:10px;padding:4px 7px}
+#sideContents .v22GridHint{font-size:10px;color:#6c8392;line-height:1.4}
+#sideContents .v22GridRow{flex-wrap:wrap;justify-content:flex-start}
+#sideContents .v22GridRow .v22GridWidths{flex:1 1 150px}
+#sideContents .v22GridModes{display:flex;flex-wrap:wrap;gap:4px}
+#sideContents .v22GridModes button{font-size:10px;padding:5px 7px;white-space:normal}
+#sideContents .v22GridModes button[aria-pressed=true]{background:#d7edf9;border-color:#3583b6;color:#135782}
+#sideContents .v18GroupScore small{line-height:1.45}

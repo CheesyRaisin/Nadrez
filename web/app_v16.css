@@ -1,0 +1,46 @@
+/* v16: neutral gray work area like the adhesion pull-off analyzer. */
+#viewport,#imagePanel .viewport,#macroDesk .deskCanvasWrap,.emptyCanvas{background:#e7e7e7!important}
+#surface{background:transparent!important}
+#imagePanel .v12Orientation{gap:4px!important;flex-wrap:wrap!important}
+#imagePanel .v12Orientation #angleSlider{width:min(360px,35vw)!important;min-width:220px!important;flex:1 1 260px!important}
+#imagePanel .v12Orientation input[type=range]{accent-color:#2671ab}
+#imagePanel .v12Orientation #v16ResetRotation{border:1px solid #becbd5!important;background:#fff!important}
+#sideContents .v15DefectRow{border-left:3px solid var(--defect-color,#abc)!important}
+#sideContents .v15DefectSelect{grid-template-columns:29px minmax(25px,1fr) minmax(42px,1fr) minmax(58px,1.3fr)!important}
+#sideContents .v16MiniGrade{font-size:10px;font-weight:650;color:var(--defect-color);white-space:nowrap}
+#sideContents .v16GroupGrade{margin:6px 0 0;padding:6px;border-top:1px solid #e0e7ec;background:#f7f9fb;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10px}
+#sideContents .v16GroupGrade strong{font-size:10px;color:#4d6373}
+#sideContents .v16GroupScoring{display:flex;gap:5px;align-items:center}
+#sideContents .v16GroupScoring label{display:flex;align-items:center;gap:3px;color:#546779;font-size:10px}
+#sideContents .v16GroupScoring select{width:48px;padding:3px;font-size:10px;background:white;border:1px solid #bed0db;border-radius:4px}
+#sideContents .v16GroupCode{font-weight:700;color:#315c79}
+#sideContents .v16Inspect{margin:8px 0 0;padding:9px 0 0;border-top:1px solid #dce7eb;display:grid;gap:7px}
+#sideContents .v16InspectTitle{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px}
+#sideContents .v16InspectTitle span{font-size:10px;color:#678}
+#sideContents .v16Patch{display:flex;align-items:center;justify-content:center;height:105px;overflow:hidden;background:#ececec;border:1px solid #d2d7dc;border-radius:4px;color:#6b7480;font-size:10px}
+#sideContents .v16Patch img{max-width:100%;max-height:100%;object-fit:contain}
+#sideContents .v16RatingGrid,#sideContents .v16SchematicGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+#sideContents .v16RatingGrid label{display:grid;gap:3px;font-size:10px;font-weight:600}
+#sideContents .v16RatingGrid select{width:100%;min-width:0;font-size:11px}
+#sideContents .v16SchematicGrid>div{display:grid;gap:2px;font-size:9px;color:#667785;text-align:center;min-width:0}
+#sideContents .v16SchematicGrid canvas{width:100%;height:72px;border-radius:3px}
+#sideContents .v16GradeResult{font-size:13px;font-weight:700;color:#345b77}
+#sideContents .v16RefFoot{font-size:10px;line-height:1.5;color:#67798a}
+#sideContents .v16RefFoot a{color:#245d84;text-decoration:underline}
+#macroDesk .v16MacroGroup{border:1px solid #c7dbe5;border-radius:6px;background:#f4f8fa;padding:4px;margin:5px 2px;min-width:0}
+#macroDesk .v16MacroGroupHead{display:flex;align-items:center;gap:4px;padding:4px 3px;color:#365872;font-size:11px}
+#macroDesk .v16MacroGroupHead strong{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#macroDesk .v16MacroGroupHead span{font-size:10px;color:#637787}
+#macroDesk .v16MacroGroupHead button{font-size:14px;padding:0 6px;min-width:21px}
+#macroDesk .v16MacroGroupItems{display:grid;gap:3px;min-width:0}
+#macroDesk .v16MacroGroupItems .deskMacroTile{min-width:0;margin:0!important}
+
+#macroDesk .deskColorDot.v16DeskMacroIndex,#macroDesk .deskLinkBadge.v16DeskMacroIndex{display:flex!important;align-items:center;justify-content:center;min-width:19px!important;height:19px!important;border-radius:50%!important;color:#fff;font-size:11px!important;font-weight:bold;box-shadow:0 0 0 2px white}
+#sideContents .v16StdLine{display:flex;gap:4px;align-items:center;font-size:10px;color:#5a6f7e}
+#sideContents .v16StdLine select{flex:1;max-width:165px;font-size:10px}
+#sideContents .v16Criteria{font-size:10px;line-height:1.5;color:#526c7d;background:#f5f7f9;padding:5px;border-radius:4px}
+.photoList .v16PhotoMacroGroup{border:1px solid #c4d9e5;background:#f3f8fb;border-radius:6px;padding:3px;margin:4px 3px}
+.photoList .v16PhotoGroupHeader{font-size:10px;font-weight:bold;color:#41657d;padding:4px;display:flex;justify-content:space-between;gap:4px}
+.photoList .v16PhotoGroupHeader span{font-weight:normal;color:#6d8391}
+.photoList .v16PhotoMacroGroup .photoCard{margin:3px 0!important;width:100%!important;box-sizing:border-box}
+#sideContents .v13DefGroupBody[hidden]{display:none!important}

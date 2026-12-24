@@ -1,0 +1,37 @@
+/* Compact v15 interface; no changes to the Bank. */
+#sideContents .v13DefGroupBody{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:3px!important;padding:5px!important}
+#sideContents .v13DefGroup{overflow:visible!important}
+#sideContents .v13DefGroupHead .v13GroupQty,#sideContents .v13DefGroupHead .v13GroupColor{display:none!important}
+#sideContents .v13DefSwatch{display:block!important;width:12px!important;height:24px!important;border-radius:4px!important;cursor:pointer;box-shadow:0 0 0 1px #0002}
+#sideContents .v13DefSwatch:hover{outline:2px solid #acc9de}
+#sideContents .v13DefGroupHead strong{font-size:11px!important;flex:1 1 60px;white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden}
+#sideContents .v15DefectRow{display:flex;align-items:stretch;gap:3px;width:100%;border:1px solid #d7e3ec;border-radius:5px;background:white;min-height:27px}
+#sideContents .v15DefectRow.chosen{border-color:#3f93d5;background:#eaf5ff}
+#sideContents .v15DefectSelect{display:grid!important;grid-template-columns:35px 1fr 1fr!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;align-items:center;gap:4px;padding:4px 5px!important;text-align:left;white-space:nowrap!important;background:transparent;border:none;font-size:10px!important}
+#sideContents .v15DefectSelect b{color:#185580;font-size:11px!important}
+#sideContents .v15RowMetric{color:#5c6f7f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1em}
+#sideContents .v15RowRemove{margin:3px 3px 3px auto!important;color:#bf3c43!important;border:1px solid transparent!important;background:transparent!important;font-size:17px!important;line-height:17px!important;padding:0 4px!important;min-width:20px}
+#sideContents .v15RowRemove:hover,#sideContents .v15RemoveType:hover{background:#ffecee!important;border-color:#eab1b6!important}
+#sideContents .v15NativeDefectSelect{display:none!important}
+#sideContents .v15TypeChooser{position:relative;display:block;width:100%;margin:4px 0}
+#sideContents .v15TypeTrigger{border:1px solid #c3d2df;border-radius:5px;background:white;text-align:left;width:100%!important;max-width:none!important;min-height:27px;padding:4px 8px}
+#sideContents .v15TypeMenu{position:absolute;z-index:40;top:calc(100% + 2px);left:0;right:0;max-height:245px;overflow:auto;background:white;border:1px solid #b7c9d8;border-radius:6px;box-shadow:0 9px 20px #1a38502d;padding:3px}
+#sideContents .v15TypeMenu[hidden]{display:none!important}
+#sideContents .v15TypeOption{display:flex;align-items:center;gap:5px;width:100%}
+#sideContents .v15TypeOption>button:first-child{flex:1 1 auto!important;max-width:none!important;text-align:left;border:0;background:transparent;font-size:11px;padding:6px 4px}
+#sideContents .v15RemoveType{color:#bf3c43;border:1px solid transparent;background:transparent;font-weight:700;font-size:16px;min-width:20px;padding:3px}
+#sideContents .v15AddType{width:100%!important;max-width:none!important;border:0;border-top:1px solid #e0e7ee;background:#f5f9fc;text-align:left;font-size:11px;padding:8px}
+#sideContents .v13RemoveType{display:none!important}
+#sideContents .v14UnifiedSwitcher{margin-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-bottom:0!important}
+#sideContents .v15StageShell{display:flex;min-height:188px;max-height:188px;flex-direction:column;border:1px solid #cbd8e4;border-top:0;background:#f6f9fc;border-radius:0 0 7px 7px;margin-top:-6px;padding:5px;overflow:auto}
+#sideContents .v15StageShell>.v13StagePanel{width:100%!important;max-width:none!important;min-height:100%!important;border:0!important;background:transparent!important;padding:4px 5px!important}
+#sideContents .v14OpenCorrection{margin-top:0!important}
+#viewport,#imagePanel .viewport,.emptyCanvas{background:#e9edf0!important}
+#surface{background:transparent!important}
+#macroDesk .deskCanvasWrap{background:#e9edf0!important}
+.photoCard{position:relative}
+.photoCard .v15MacroBadge{position:absolute;top:5px;left:45px;min-width:17px;height:17px;padding:0 3px;box-sizing:border-box;border-radius:50%;background:#247b87;color:white;display:flex;justify-content:center;align-items:center;font-weight:700;font-size:10px;box-shadow:0 0 0 2px white;pointer-events:none}
+#helpPanel.v15Help .prepHelpRows{display:grid!important;grid-template-columns:minmax(105px,40%) minmax(0,1fr)!important;column-gap:15px!important;row-gap:10px!important;align-items:start!important;text-align:left!important}
+#helpPanel.v15Help .prepHelpRows>b{justify-self:end!important;text-align:right!important;white-space:normal!important}
+#helpPanel.v15Help .prepHelpRows>span{text-align:left!important;justify-self:stretch!important}
+#sideContents .v15StageShell button{width:max-content!important;max-width:100%!important}

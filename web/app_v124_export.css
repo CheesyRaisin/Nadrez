@@ -1,0 +1,12 @@
+.v120Export .v121EditorHead .v121EditorBack{display:grid;place-items:center;height:25px;padding:0;line-height:1}
+.v120Export .v121EditorBack svg{display:block;width:15px;height:15px}
+.v120Export .v121EditorHead .v120Gear{display:grid;place-items:center}
+dialog.v121Confirm.v124DeleteConfirm{width:min(310px,calc(100vw - 32px))!important}
+dialog.v124DeleteConfirm .v69DialogHead{min-height:0;padding:5px 8px}
+dialog.v124DeleteConfirm .v69DialogHead button{width:26px;height:26px;min-width:26px}
+dialog.v124DeleteConfirm>p{margin:10px 10px 6px}
+dialog.v124DeleteConfirm .v121ConfirmFoot{padding:4px 8px 8px}
+dialog.v124DeleteConfirm .v121ConfirmFoot button{min-width:74px}
+.v120Export .v124TableChoice{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 1px}
+.v120Export .v124TableChoice button{flex:none;padding-inline:8px;min-height:24px}
+.v120Export .v120PhotoEdit[aria-pressed="true"]{display:grid;place-items:center;opacity:1;z-index:5;background:#d9ecf8;color:#175d8e;border-color:#76aacb}

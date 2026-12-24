@@ -1,0 +1,40 @@
+/* v20 - compact grouping and integrated analysis tools */
+#arrangeView .v19ArrangeMacroGroup{flex:0 1 auto!important;width:max-content!important;max-width:100%;min-width:0;align-self:flex-start}
+#arrangeView .v20GroupSpare{display:flex;align-items:center;justify-content:center;min-width:128px;min-height:78px;flex:1 1 128px;border:1px dashed #cad9e1;border-radius:5px;background:#f8fafb;color:#879dab;font-size:10px;text-align:center;padding:5px}
+#arrangeView .v19ArrangeOverview,#arrangeView .v19ArrangeMacro{align-items:flex-start}
+body[data-stage="analysis"] #photoList .v19PhotoSection{border:0;background:transparent;min-height:0;display:flex;padding:3px}
+body[data-stage="analysis"] #photoList .v19LaneTitle{margin:0 0 1px;color:#4e6879}
+body[data-stage="analysis"] #photoList .v19OverviewSection:has(> .v19LaneTitle:only-child),body[data-stage="analysis"] #photoList .v19MacroSection:has(> .v19LaneTitle:only-child){display:none}
+body[data-stage="analysis"] #photoList .photoCard{cursor:pointer}
+#sideContents .v20AnnotationWorkbench{margin:7px 0}
+.v20IntegratedGrid{display:grid;gap:6px;padding:9px;border:1px solid #bbd1dc;background:#f5f9fc;border-radius:7px;font-size:11px}
+.v20GridRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;min-width:0}
+.v20GridRow>*{min-width:0}.v20GridRow label{display:grid;flex:1 1 100px;gap:3px;font-size:10px;color:#476d83}
+.v20GridRow .v20GridSwitch{display:flex;align-items:center;flex:2 1 160px;gap:6px;color:#214d63;font-weight:600}
+.v20GridRow select{width:100%;max-width:100%;min-width:0}.v20GridRow .v20GridCell{flex:0 0 76px;width:76px}
+.v20GridTotals{padding:6px;border-radius:4px;background:#e8f3f9;color:#125777;font-weight:600}
+.v20IntegratedGrid>small{font-size:10px;color:#637d8f;line-height:1.4}
+.v20Measurements{margin:8px 0;border:1px solid #cbdae4;border-radius:6px;padding:6px;background:#fbfcff;font-size:10px}
+.v20MeasureHeader{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:space-between}
+.v20MeasureHeader>div{display:flex;gap:4px;flex-wrap:wrap}.v20MeasureHeader button{font-size:10px}
+.v20MeasureScroll{overflow:auto;max-height:178px;margin-top:5px}.v20MeasureScroll table{width:100%;border-collapse:collapse;font-size:10px}
+.v20MeasureScroll td,.v20MeasureScroll th{border-bottom:1px solid #e1e9ef;padding:4px 5px;text-align:left}
+.v20MeasureScroll td:nth-child(2),.v20MeasureScroll th:nth-child(2){text-align:center}
+.v20MeasureScroll tr:hover{background:#edf6fb}.v20MeasureScroll input[type="checkbox"]{margin:0}
+.v20MeasureSummary{padding:5px 0;color:#36617a}.v20Measurements>small{font-size:10px;color:#728795}
+.v20NormPicker{border:1px solid #c6d9e6;border-radius:6px;padding:8px;margin:7px 0;background:#f6faff;font-size:10px;display:grid;gap:5px}
+.v20RefTop{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#27516d}
+.v20RefControls{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.v20RefControls label{display:grid;gap:3px;color:#577387;min-width:0}.v20RefControls select{width:100%;min-width:0;font-size:10px}
+.v20RefQuick{color:#708a9b;font-size:10px}
+#v20HoverReference{position:fixed;z-index:10000;background:#fff;border:1px solid #9bb8d1;box-shadow:0 6px 22px #2b3d5650;border-radius:8px;padding:8px;max-width:335px;width:335px;pointer-events:none;color:#28516e;font-size:11px}
+#v20HoverReference[hidden]{display:none!important}#v20HoverReference img{display:block;max-width:100%;max-height:280px;margin:5px auto;object-fit:contain}
+#v20HoverReference small{font-size:9px;color:#69839b}
+.v20RefDropdown{position:relative;align-self:start}
+.v20RefLaunch{font-weight:600;color:#1e5474}
+.v20RefMenu{position:absolute;z-index:30;top:calc(100% + 3px);left:0;min-width:215px;max-width:290px;max-height:270px;overflow-y:auto;background:white;border:1px solid #a7c4d7;border-radius:6px;padding:4px;box-shadow:0 8px 24px #20385033}
+.v20RefMenu[hidden]{display:none!important}
+.v20RefOption{display:grid;gap:2px;width:100%;text-align:left;border:0;background:white;padding:7px 8px;border-radius:4px;color:#204e6b;font-size:11px}
+.v20RefOption:hover,.v20RefOption:focus{background:#eaf5fd;outline:1px solid #83b5d4}
+.v20RefOption small{font-size:9px;color:#7a91a0}
+body[data-stage="analysis"] #toolHead [data-group="measure"]{display:none!important}

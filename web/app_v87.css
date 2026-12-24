@@ -1,0 +1,11 @@
+/* v87: consistent left-aligned group actions and persistent multi-choice menu. */
+.v84GroupHead>.v86GroupToggle{margin-left:0;justify-self:start;grid-column:1/-1}
+.v84GroupHead:has(>.v86GroupToggle){display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);justify-items:start;gap:4px 7px}
+.v84GroupHead:has(>.v86GroupToggle)>h3{max-width:100%}
+.v86GroupFooter{justify-content:flex-start}
+.v87MacroMenu .v69Check{display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 9px;margin:0;white-space:normal;border-radius:4px}
+.v87MacroMenu .v69Check:hover{background:#e5eff7}
+.v87MacroMenu input{margin:0;flex:none}
+.v87MacroActions{display:flex;gap:6px;border-top:1px solid #d5e0e8;padding-top:4px;justify-content:space-between}
+.v87MacroActions button:last-child{font-weight:600;color:#216ba5}
+.v85MacroKey{cursor:default}.v85MacroKey.v87LegendMuted{opacity:.68}.v85MacroKey:hover{opacity:1;color:#216ba5}

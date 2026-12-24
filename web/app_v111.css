@@ -1,0 +1,52 @@
+/* v111: compact common labels, marking rows and stable panel headers. */
+#helpPanel .v110HelpRows>div>b,#helpPanel .prepHelpRows>b,#helpPanel.v15Help .prepHelpRows>b,#helpPanel .v37HelpKey>span{justify-self:start!important;align-self:start!important;width:fit-content!important;max-width:100%;text-align:left!important;box-sizing:border-box;overflow-wrap:anywhere}
+/* Other help instances use the same common grid label. */
+.v110HelpRows>div>b{justify-self:start;align-self:start;width:fit-content;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+/* Same row contract for objects and grid regions; preserve individual handlers. */
+#sideContents .v111GridList{max-height:none!important;height:auto!important;overflow:visible!important;margin:3px 0 0;padding:0;border:0;gap:3px}
+#sideContents .v110GridRegion{border:1px solid #e1e7ed;border-radius:5px;padding:0;margin:0;gap:3px;min-height:27px;background:#fff}
+#sideContents .v110GridRegion.selected{background:#eaf4fe;border-color:#2481c1}
+#sideContents .v110GridRegion .v110GridSelect{padding:4px 7px!important;text-align:left!important;justify-content:flex-start!important;flex:1 1 0!important;min-width:0!important}
+#sideContents .v110GridRegion .v110GridSelect b{font-size:10px;font-weight:700;text-align:left;overflow-wrap:anywhere;white-space:normal!important}
+#sideContents .v110MarkGroup .v26Mark .v28Rename,#sideContents .v110MarkGroup .v26Mark .v26MarkRemove{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 22px!important;width:22px!important;min-width:22px!important;max-width:22px!important;height:24px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:3px}
+#sideContents .v110MarkGroup .v26Mark .v28Rename svg,#sideContents .v110MarkGroup .v26Mark .v26MarkRemove svg{width:12px;height:12px}
+#sideContents .v110MarkGroup .v26Mark .v28Rename{color:#66899f!important}#sideContents .v110MarkGroup .v26Mark .v26MarkRemove{color:#ba3844!important}
+#sideContents .v110MarkGroup .v26Mark .v28Rename:hover,#sideContents .v110MarkGroup .v26Mark .v26MarkRemove:hover{background:#edf4f9!important}
+#sideContents .v111GridCount{flex:none;font-size:10px;color:#607386;white-space:nowrap;margin:0}
+/* One compact header. The preparation row is meaningful, hide only its empty counterpart in analysis. */
+#workspace.v109Analysis .panel.left .panelHead{padding:8px 7px!important;min-height:0!important;box-sizing:border-box}
+#workspace.v109Analysis .panel.left .panelHead .heading{width:100%;box-sizing:border-box;justify-content:flex-start!important;gap:4px!important}
+#workspace.v109Analysis .panel.left .panelHead .heading strong{flex:1 1 0!important;min-width:0!important}
+#workspace.v109Analysis .panel.left .panelHead .heading .v109CloseLeft{margin-left:0!important;order:999;flex:0 0 24px!important;width:24px!important;min-width:24px!important;height:24px!important}
+#workspace.v109Analysis .panel.left .panelHead .row:not(:has(> :not([hidden],#addPhotos))),#workspace.v109Analysis .panel.left #photoHint:empty{display:none!important;margin:0!important;padding:0!important}
+#workspace.v109Analysis .panel.left .photoList{padding-top:4px!important}
+#workspace.v109Analysis .panel.left .photoList>.v19Sample:first-child{margin-top:0!important}
+/* Do not change the visual input or the device tables; separate the result surface. */
+#sideContents .v111DecorWorkflow .v91Kinds{flex:none;margin:0;padding:0 0 5px}
+#sideContents .v111DecorTitle{font-size:12px;padding:3px 0}
+#sideContents .v111DecorWorkflow .v91Controls{flex:none}
+#sideContents .v111DecorResult{padding:0 3px 6px!important}
+#sideContents .v111DecorResult .v111DecorHead{display:flex;align-items:center;gap:4px;padding:5px 0!important;margin:0;min-height:28px;position:sticky;top:0;background:#fff;z-index:3;box-sizing:border-box}
+#sideContents .v111DecorHead strong{flex:1;min-width:0;white-space:normal}
+#sideContents .v111DecorHead select{flex:0 0 76px!important;width:76px!important;min-width:0!important;font-size:11px}
+#sideContents .v111DecorHead b{font-size:14px;white-space:nowrap}
+#sideContents .v111DecorRows{display:grid;gap:3px}
+#sideContents .v111DecorRow{display:flex!important;align-items:center;justify-content:space-between;gap:6px;min-width:0!important;width:100%!important;max-width:none!important;text-align:left!important;white-space:normal!important;padding:5px 7px!important;margin:0!important;background:#fff!important;border:1px solid #e1e7ed!important;font-size:11px!important;color:#294a63!important}
+#sideContents .v111DecorRow.active{background:#eaf4fe!important;border-color:#2481c1!important}
+#sideContents .v111DecorRow b{white-space:nowrap;font-size:11px;font-weight:600;flex:none}
+#sideContents .v111DetailTitle{margin:8px 0 2px;font-size:11px;color:#365771;font-weight:600}
+#sideContents .v111DecorResult .v91Result{padding-top:5px;border-top:1px solid #d6e1e9}
+/* Protective result header likewise starts at the scroll viewport boundary. */
+#sideContents .v109Workflow>.v26Result:not(.v111DecorResult){padding-top:0!important}
+#sideContents .v109Workflow>.v26Result>.v26Heading{background:#fff!important;top:0!important;margin-top:0!important;z-index:3}
+/* Histogram header and resize grip live outside the scrollable content. */
+.v110HistDock .v91Hist,.v110HistDock .v91Hist[open]{padding:0!important;overflow:hidden!important;box-sizing:border-box}
+.v110HistDock .v91Hist>summary{position:relative!important;top:auto!important;margin:0!important;padding:6px 8px!important;min-height:28px!important;background:#fff!important;z-index:3;box-sizing:border-box}
+.v110HistDock .v91Hist[open]>.v110HistHandle{position:relative!important;top:auto!important;margin:0!important;height:8px;min-height:8px;background:#edf2f6;z-index:2;box-sizing:border-box}
+.v110HistDock .v91Hist>.v111HistScroll{display:none}
+.v110HistDock .v91Hist[open]>.v111HistScroll{display:flex;flex-direction:column;gap:7px;box-sizing:border-box;height:calc(100% - 38px);overflow:auto!important;padding:6px 8px 8px;margin:0!important;min-height:0}
+.v111HistScroll>*{flex:none;min-width:0}
+/* Native details creates an anonymous content box; percentages there do not always resolve.
+   Anchor the scroll viewport to the positioned details itself so a short dock really scrolls. */
+.v110HistDock .v91Hist>summary{height:28px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v110HistDock .v91Hist[open]>.v111HistScroll{position:absolute!important;inset:36px 0 0!important;height:auto!important;max-height:none!important}

@@ -1,0 +1,12 @@
+/* v76 compact vertical result tables */
+.v76CompactScroll{width:max-content;max-width:100%;max-height:62vh}
+.v75Vertical.v76Compact.v72Matrix{width:414px;min-width:0;max-width:none;table-layout:fixed}
+.v75Vertical.v76Compact.v72Matrix thead th:first-child{width:auto}
+.v76Compact.v72Matrix th,.v76Compact.v72Matrix td{padding:3px 6px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.v76Compact.v72Matrix thead th{background:#dce7f0;color:#25445b;font-weight:650}
+.v76Compact.v72Matrix .v75Sample{padding-left:17px;background:#fff}
+.v76Compact.v72Matrix .v76NormGroup th,.v76Compact.v72Matrix .v76NormGroup td{background:#f0f1f2;color:#253746;font-weight:650;border-top:1px solid #cbd4dc}
+.v76Compact.v72Matrix .v76NormGroup .v72Value{font-weight:750}
+.v76Compact.v74Matrix .v74HeatCell{min-height:21px;padding:2px 3px}
+.v76Compact.v74Matrix .v75Sample{padding-left:8px}
+.v75DefectVertical.v76Compact.v74Matrix thead tr:first-child th{height:29px}
