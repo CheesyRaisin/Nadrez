@@ -11219,14 +11219,14 @@ v69Results=function(root,samples) {
 };
 document.title='CrossCut Analyzer — анализ адгезии надрезами';
 const ccAbout=$('aboutBtn');
-ccAbout.textContent='О программе · v0.22';ccAbout.title='Оценка адгезии методами решётчатого и X-образного надрезов · v0.22';
+ccAbout.textContent='О программе';ccAbout.title='Оценка адгезии методами решётчатого и X-образного надрезов';
 ccAbout.onclick=event=>{
     event.stopPropagation();
     $('helpPanel').hidden=true;
     const dialog=ccNode('dialog','v69Compare v90About v108About');
     const head=ccNode('div','v69DialogHead');
     const opener=event.currentTarget;
-    head.append(ccNode('strong','','Оценка адгезии методами решётчатого и X-образного надрезов · v0.22'),ccBtn('×',()=>dialog.close(),'Закрыть'));
+    head.append(ccNode('strong','','Оценка адгезии методами решётчатого и X-образного надрезов'),ccBtn('×',()=>dialog.close(),'Закрыть'));
     const body=ccNode('div','aboutBody');
     body.innerHTML=`
         <p class="aboutSubtitle">Программа обработки фотографий и анализа результатов адгезионных испытаний</p>
