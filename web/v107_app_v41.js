@@ -170,7 +170,7 @@ async function v41CreateArchive(ids,size,quality,progress=()=>{}){
 // All photo-export entry points now open the same one-archive dialog.
 downloadSelectedPhoto=function(){v41OpenExport();};
 const v41PrevContextMenu=contextMenu;
-contextMenu=function(x,y,items){return v41PrevContextMenu(x,y,items?.map(item=>item&&Array.isArray(item)&&/^(?:Выгрузить|Скачать) (?:фотографию|фото|выбранные)/i.test(item[0])?['Выгрузить ZIP',v41OpenExport]:item));};
+contextMenu=function(x,y,items,anchor=null){return v41PrevContextMenu(x,y,items?.map(item=>item&&Array.isArray(item)&&/^(?:Выгрузить|Скачать) (?:фотографию|фото|выбранные)/i.test(item[0])?['Выгрузить ZIP',v41OpenExport]:item),anchor);};
 const v41PhotoExportButton=document.getElementById('exportPhoto');
 if(v41PhotoExportButton){v41PhotoExportButton.textContent='Выгрузить ZIP';v41PhotoExportButton.title='Сохранить фотографии одним архивом ZIP';v41PhotoExportButton.onclick=v41OpenExport;v41PhotoExportButton.disabled=project.photos.length===0;}
 const v41PrevRenderListForExport=renderList;

@@ -510,3 +510,11 @@ header.top .v107FileWrap{flex-shrink:0}
 }
 #workspace .status{font-size:var(--ui-size-status)!important;font-weight:400;color:var(--ui-color-meta)}
 @media(max-width:850px){header.top>.ui-project-name{display:none!important}}
+
+/* Grouping: local quantity belongs to its title; the assign action owns the free space. */
+#arrangeView .batchLibrary .batchTitleRow strong{margin-right:0!important;flex:0 1 auto}
+#arrangeView .batchLibrary .batchTitleRow>span,#arrangeView .batchLibrary .batchTitleRow>small{flex:0 0 auto;white-space:nowrap;margin:0!important}
+#arrangeView .batchActions{height:auto;min-height:44px;flex:0 0 auto;flex-wrap:wrap;overflow:visible;padding-block:5px}
+#arrangeView .batchActions>.help{align-self:center;margin-block:0!important}
+#workspace #sideContents .cc-method-head>.help{position:static!important;align-self:center!important;flex:0 0 24px;margin:0!important;padding:0!important;transform:none!important;vertical-align:middle;line-height:1!important}
+#workspace #sideContents .cc-method-head>strong{margin:0!important;align-self:center;line-height:1.4}

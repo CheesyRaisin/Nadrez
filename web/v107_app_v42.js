@@ -104,9 +104,9 @@ photoContextItems=function(...args){const items=v42BeforePhotoMenu(...args);
  return moduleName==='analysis'?items.filter(x=>!Array.isArray(x)||!/Выгруз|Скачать|Экспорт/i.test(String(x[0]))):items;
 };
 const v42BeforeContext=contextMenu;
-contextMenu=function(x,y,items){
+contextMenu=function(x,y,items,anchor=null){
  const filtered=moduleName==='analysis'&&Array.isArray(items)?items.filter(i=>!Array.isArray(i)||!/Выгруз|Скачать|Экспорт/i.test(String(i[0]))):items;
- return v42BeforeContext(x,y,filtered);
+ return v42BeforeContext(x,y,filtered,anchor);
 };
 const v42OldRenderList=renderList;
 renderList=function(...args){const out=v42OldRenderList(...args);v42SelectionText();v42AnalysisTree();

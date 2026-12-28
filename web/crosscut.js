@@ -1096,6 +1096,14 @@ function ccRelabel(root) {
             .replace(/(?<![\p{L}])макро(?![\p{L}])/giu,value=>value[0]==='М'?'Надрез':'надрез');
     }
 }
+// Apply CrossCut terminology to the actual popup, not only the underlying rows.
+const ccPreviousContextMenu=contextMenu;
+contextMenu=function(...args){
+    const result=ccPreviousContextMenu(...args);
+    const menu=$('appContext');
+    if(!menu.hidden)ccRelabel(menu);
+    return result;
+};
 function ccDeletePhotos(ids) {
     const targets=new Set(ids);
     if (!targets.size) return;
