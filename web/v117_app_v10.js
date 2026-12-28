@@ -83,8 +83,8 @@ function processPhotoContextItemsV10(p,ids,x,y){let s=sampleOf(p),count=ids.leng
  ['Убрать из образца',()=>assignBatch(ids,null)],['Удалить фотографию',()=>{current=p.id;deleteSelectedPhoto()}]];}
 // ⋯ photo and sample actions in both Preparation modes; identical to right-click menus.
 document.addEventListener('click',e=>{let b=e.target.closest('[data-v10-more-sample],[data-v10-more-photo]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();let r=b.getBoundingClientRect();
- if(b.dataset.v10MoreSample){contextMenu(r.right,r.bottom,sampleContextItemsV10(b.dataset.v10MoreSample));return;}
- let p=photoById(b.dataset.v10MorePhoto);if(p)contextMenu(r.right,r.bottom,b.closest('#photoList')?processPhotoContextItemsV10(p,selectedIdsFor(p.id),r.right,r.bottom):photoContextItems(p,selectedIdsFor(p.id),{x:r.right,y:r.bottom}));},true);
+ if(b.dataset.v10MoreSample){contextMenu(r.right,r.bottom,sampleContextItemsV10(b.dataset.v10MoreSample),b);return;}
+ let p=photoById(b.dataset.v10MorePhoto);if(p)contextMenu(r.right,r.bottom,b.closest('#photoList')?processPhotoContextItemsV10(p,selectedIdsFor(p.id),r.right,r.bottom):photoContextItems(p,selectedIdsFor(p.id),{x:r.right,y:r.bottom}),b);},true);
 // Same sample menu from right-click and the ellipsis in Processing.
 document.addEventListener('contextmenu',e=>{let head=e.target.closest('#photoList .sampleHeader[data-sample]');if(!head)return;e.preventDefault();e.stopImmediatePropagation();contextMenu(e.clientX,e.clientY,sampleContextItemsV10(head.dataset.sample));},true);
 // Refresh processing gallery with its own ⋯ menus and preserve selections without extra visible text.

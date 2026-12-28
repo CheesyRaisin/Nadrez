@@ -203,7 +203,7 @@ v69Results=function(root,samples){
     const metric=ccSelect('Показатель',[['final','Итоговый балл'],['grade','Индивидуальные баллы'],[state.method==='x'?'width':'area',ccMetricLabel(state.method)]],state.metric||'final',v=>{state.metric=v;renderBank();});
     const chartTools=ccNode('div','cc-chart-tools');chartTools.append(metric,modes);chart.append(chartTools);
     const g={plot:state.plot||'bar',bySample:state.mode==='samples',ad:state.method==='x',az:state.method==='grid',
-        metrics:[state.metric||'grade'],legend:true,chartFont:10,values:true};
+        metrics:[state.metric||'grade'],legend:true,chartFont:12,values:true};
     const output=window.APP_DEBUG_V120;
     const spec=output.graphSpecs(!state.metric||state.metric==='final'?'graphAD':'graphProtect',g)[0];
     const model=spec&&output.graphModel(sampleList,spec);

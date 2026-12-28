@@ -75,7 +75,8 @@ function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clea
 function ask(message,ok,cancelLabel='Отмена'){$('modal').hidden=false;$('modalTitle').textContent='Подтверждение';$('modalBody').textContent=message;$('modalConfirm').textContent='Продолжить';$('modalCancel').textContent=cancelLabel;modalOnDone=ok;}
 function editText(title,value,done){$('modal').hidden=false;$('modalTitle').textContent=title;$('modalBody').innerHTML='<label class="field">Введите название<input id="modalText" type="text" autocomplete="off"></label>';$('modalText').value=value||'';$('modalConfirm').textContent='Сохранить';modalOnDone=(value)=>{let v=(value||'').trim();if(v)done(v);};requestAnimationFrame(()=>{$('modalText')?.focus();$('modalText')?.select();});}
 function positionPopup(el,anchor){const r=anchor.getBoundingClientRect();el.style.visibility='hidden';el.hidden=false;let w=el.offsetWidth,h=el.offsetHeight;el.style.left=Math.max(8,Math.min(window.innerWidth-w-8,r.left))+'px';el.style.top=Math.max(8,Math.min(window.innerHeight-h-8,r.bottom+7))+'px';el.style.visibility='visible';}
-function contextMenu(x,y,items){let el=$('appContext');el.innerHTML='';for(let item of items){if(item===null){el.append(document.createElement('hr'));continue;}let btn=document.createElement('button');btn.type='button';btn.textContent=item[0];btn.onclick=()=>{el.hidden=true;item[1]()};el.append(btn);}el.style.visibility='hidden';el.hidden=false;el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x))+'px';el.style.top=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,y))+'px';el.style.visibility='visible';}
+let contextMenuAnchor=null;
+function contextMenu(x,y,items,anchor=null){let el=$('appContext');if(anchor&&!el.hidden&&contextMenuAnchor===anchor){el.hidden=true;contextMenuAnchor=null;return;}contextMenuAnchor=anchor;el.innerHTML='';for(let item of items){if(item===null){el.append(document.createElement('hr'));continue;}let btn=document.createElement('button');btn.type='button';btn.textContent=item[0];btn.onclick=()=>{el.hidden=true;item[1]()};el.append(btn);}el.style.visibility='hidden';el.hidden=false;el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x))+'px';el.style.top=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,y))+'px';el.style.visibility='visible';}
 
 function closeModal(){$('modal').hidden=true;modalOnDone=null;$('modalBody').textContent='';}
 $('modalCancel').onclick=closeModal;$('modalClose').onclick=closeModal;$('modalConfirm').onclick=()=>{let fn=modalOnDone,txt=$('modalText'),value=txt?.value;closeModal();if(fn)fn(value)};$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});$('modal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='modalText'){$('modalConfirm').click();e.preventDefault();}});
@@ -244,7 +245,7 @@ const help={
 };
 document.querySelectorAll('[data-help]').forEach(el=>el.onclick=e=>{if(el.hasAttribute('data-prep-help'))return;e.stopPropagation();let panel=$('helpPanel');if(!panel.hidden&&panel.dataset.owner===el.dataset.help){panel.hidden=true;return;}panel.dataset.owner=el.dataset.help;$('helpBody').innerHTML=help[el.dataset.help]||help.side;positionPopup(panel,el);});$('helpClose').onclick=()=>{$('helpPanel').hidden=true};
 $('aboutBtn').onclick=e=>{e.stopPropagation();$('helpBody').innerHTML='<h3>Анализ внешнего вида ЛКП · v39</h3><p>Локальная среда исследования поверхности. Модули: Подготовка, Анализ, База. Проект хранит фотографии, масштаб, разметку и результаты оценки.</p>';positionPopup($('helpPanel'),$('aboutBtn'))};
-document.addEventListener('pointerdown',e=>{if(!$('helpPanel').hidden&&!e.target.closest('#helpPanel')&&!e.target.closest('[data-help],[data-prep-help],.help')&&!e.target.closest('#aboutBtn'))$('helpPanel').hidden=true;if(!$('appContext').hidden&&!e.target.closest('#appContext'))$('appContext').hidden=true;});
+document.addEventListener('pointerdown',e=>{if(!$('helpPanel').hidden&&!e.target.closest('#helpPanel')&&!e.target.closest('[data-help],[data-prep-help],.help')&&!e.target.closest('#aboutBtn'))$('helpPanel').hidden=true;if(!$('appContext').hidden&&!e.target.closest('#appContext')&&!(e.button===0&&contextMenuAnchor?.contains(e.target)))$('appContext').hidden=true;});
 window.addEventListener('scroll',e=>{if(e.target instanceof Node && $('appContext').contains(e.target))return;$('appContext').hidden=true},true);
 document.addEventListener('contextmenu',e=>{e.preventDefault();let photo=e.target.closest('[data-photo]'),sample=e.target.closest('[data-sample]');if(photo){selectPhoto(photo.dataset.photo);contextMenu(e.clientX,e.clientY,[["Экспортировать фотографию",downloadSelectedPhoto],["Переименовать фотографию",renamePhoto],["Добавить макроснимки",()=>startImport('macro')],null,["Удалить фотографию",deleteSelectedPhoto]]);return;}if(sample){let id=sample.dataset.sample;contextMenu(e.clientX,e.clientY,[["Добавить фотографию к образцу",()=>{current=project.photos.find(z=>z.sampleId===id)?.id||null;pendingImportMode='into';pendingTargetSample=id;$('uploadPhotos').click()}],["Переименовать образец",()=>renameSample(id)],null,["Удалить образец",()=>deleteSample(id)]]);return;}let bp=e.target.closest('[data-bank-photo]'),bs=e.target.closest('[data-bank-sample]');if(bp){current=bp.dataset.bankPhoto;renderBank();contextMenu(e.clientX,e.clientY,[["Открыть в Подготовке",()=>setMode('prep')],["Открыть в Анализе",()=>setMode('analysis')],null,["Экспортировать фотографию",downloadSelectedPhoto],["Удалить фотографию",deleteSelectedPhoto]]);return;}if(bs){let id=bs.dataset.bankSample;contextMenu(e.clientX,e.clientY,[["Переименовать образец",()=>renameSample(id)],["Добавить фотографии",()=>{current=project.photos.find(z=>z.sampleId===id)?.id||null;pendingImportMode='into';pendingTargetSample=id;$('uploadPhotos').click()}],null,["Удалить образец",()=>deleteSample(id)]]);return;}if(e.target.closest('#surface')){contextMenu(e.clientX,e.clientY,[["Обрезка",()=>selectTool('crop')],["Калибровка масштаба",()=>selectTool('scale')],["Граница образца",()=>selectTool('surface-rect')]]);return;}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){draft=[];drawDrag=null;$('helpPanel').hidden=true;$('appContext').hidden=true;if(moduleName!=='bank')renderSide();renderCanvas();return}let el=document.activeElement,editable=el&&(/INPUT|TEXTAREA|SELECT/.test(el.tagName)||el.isContentEditable);if(editable)return;if(e.key==='Enter'&&draft.length&&['surface-poly','exclude-poly','defect-poly','bright-region-poly','macro-link-poly','perspective','measure-poly','measure-area'].includes(tool)){finishPolygon();e.preventDefault();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();doUndo(e.shiftKey)}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();doUndo(true)}});
@@ -533,8 +534,8 @@ function renderArrangement(){let box=$('arrangeView');let oldL=box.querySelector
  box.querySelectorAll('[data-desk-sample]').forEach(b=>b.onclick=e=>{e.stopPropagation();openMacroDesk(b.dataset.deskSample)});
  box.querySelectorAll('.batchSampleCheck').forEach(b=>b.onclick=e=>{e.stopPropagation();let ids=project.photos.filter(p=>p.sampleId===b.dataset.checkSample).map(p=>p.id);let all=ids.every(id=>librarySelection.has(id));ids.forEach(id=>all?librarySelection.delete(id):librarySelection.add(id));selectionUI()});
  const createDrop=box.querySelector('#batchCreateDrop');createDrop.onclick=()=>createSampleV07([...librarySelection]);createDrop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();createSampleV07([...librarySelection]);}};arrangeDropArea(createDrop,ids=>assignBatch(ids,null,true));
- box.querySelectorAll('[data-more-sample]').forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();let r=b.getBoundingClientRect();contextMenu(r.right,r.bottom,sampleContextItemsV10(b.dataset.moreSample));});
- box.querySelectorAll('[data-more-photo]').forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();let id=b.dataset.morePhoto,p=photoById(id);if(!p)return;let ids=selectedIdsFor(id),r=b.getBoundingClientRect();contextMenu(r.right,r.bottom,photoContextItems(p,ids,{x:r.right,y:r.bottom}));});
+ box.querySelectorAll('[data-more-sample]').forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();let r=b.getBoundingClientRect();contextMenu(r.right,r.bottom,sampleContextItemsV10(b.dataset.moreSample),b);});
+ box.querySelectorAll('[data-more-photo]').forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();let id=b.dataset.morePhoto,p=photoById(id);if(!p)return;let ids=selectedIdsFor(id),r=b.getBoundingClientRect();contextMenu(r.right,r.bottom,photoContextItems(p,ids,{x:r.right,y:r.bottom}),b);});
  box.querySelectorAll('.batchCheck').forEach(b=>b.onclick=e=>{e.stopPropagation();selectV05(b.dataset.checkPhoto,{target:e.target,fromCheck:true,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey});selectionUI()});
  box.querySelectorAll('.batchTile').forEach(el=>{
   el.onclick=e=>{if(e.target.closest('.batchCheck,.batchMore'))return;selectV05(el.dataset.photo,e);selectionUI();box.querySelectorAll('.batchTile').forEach(n=>n.classList.toggle('active',n.dataset.photo===current));};
@@ -886,8 +887,8 @@ function processPhotoContextItemsV10(p,ids,x,y){let s=sampleOf(p),count=ids.leng
  ['Убрать из образца',()=>assignBatch(ids,null)],['Удалить фотографию',()=>{current=p.id;deleteSelectedPhoto()}]];}
 // ⋯ photo and sample actions in both Preparation modes; identical to right-click menus.
 document.addEventListener('click',e=>{let b=e.target.closest('[data-v10-more-sample],[data-v10-more-photo]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();let r=b.getBoundingClientRect();
- if(b.dataset.v10MoreSample){contextMenu(r.right,r.bottom,sampleContextItemsV10(b.dataset.v10MoreSample));return;}
- let p=photoById(b.dataset.v10MorePhoto);if(p)contextMenu(r.right,r.bottom,b.closest('#photoList')?processPhotoContextItemsV10(p,selectedIdsFor(p.id),r.right,r.bottom):photoContextItems(p,selectedIdsFor(p.id),{x:r.right,y:r.bottom}));},true);
+ if(b.dataset.v10MoreSample){contextMenu(r.right,r.bottom,sampleContextItemsV10(b.dataset.v10MoreSample),b);return;}
+ let p=photoById(b.dataset.v10MorePhoto);if(p)contextMenu(r.right,r.bottom,b.closest('#photoList')?processPhotoContextItemsV10(p,selectedIdsFor(p.id),r.right,r.bottom):photoContextItems(p,selectedIdsFor(p.id),{x:r.right,y:r.bottom}),b);},true);
 // Same sample menu from right-click and the ellipsis in Processing.
 document.addEventListener('contextmenu',e=>{let head=e.target.closest('#photoList .sampleHeader[data-sample]');if(!head)return;e.preventDefault();e.stopImmediatePropagation();contextMenu(e.clientX,e.clientY,sampleContextItemsV10(head.dataset.sample));},true);
 // Refresh processing gallery with its own ⋯ menus and preserve selections without extra visible text.
@@ -6530,7 +6531,7 @@ async function v41CreateArchive(ids,size,quality,progress=()=>{}){
 // All photo-export entry points now open the same one-archive dialog.
 downloadSelectedPhoto=function(){v41OpenExport();};
 const v41PrevContextMenu=contextMenu;
-contextMenu=function(x,y,items){return v41PrevContextMenu(x,y,items?.map(item=>item&&Array.isArray(item)&&/^(?:Выгрузить|Скачать) (?:фотографию|фото|выбранные)/i.test(item[0])?['Выгрузить ZIP',v41OpenExport]:item));};
+contextMenu=function(x,y,items,anchor=null){return v41PrevContextMenu(x,y,items?.map(item=>item&&Array.isArray(item)&&/^(?:Выгрузить|Скачать) (?:фотографию|фото|выбранные)/i.test(item[0])?['Выгрузить ZIP',v41OpenExport]:item),anchor);};
 const v41PhotoExportButton=document.getElementById('exportPhoto');
 if(v41PhotoExportButton){v41PhotoExportButton.textContent='Выгрузить ZIP';v41PhotoExportButton.title='Сохранить фотографии одним архивом ZIP';v41PhotoExportButton.onclick=v41OpenExport;v41PhotoExportButton.disabled=project.photos.length===0;}
 const v41PrevRenderListForExport=renderList;
@@ -6677,9 +6678,9 @@ photoContextItems=function(...args){const items=v42BeforePhotoMenu(...args);
  return moduleName==='analysis'?items.filter(x=>!Array.isArray(x)||!/Выгруз|Скачать|Экспорт/i.test(String(x[0]))):items;
 };
 const v42BeforeContext=contextMenu;
-contextMenu=function(x,y,items){
+contextMenu=function(x,y,items,anchor=null){
  const filtered=moduleName==='analysis'&&Array.isArray(items)?items.filter(i=>!Array.isArray(i)||!/Выгруз|Скачать|Экспорт/i.test(String(i[0]))):items;
- return v42BeforeContext(x,y,filtered);
+ return v42BeforeContext(x,y,filtered,anchor);
 };
 const v42OldRenderList=renderList;
 renderList=function(...args){const out=v42OldRenderList(...args);v42SelectionText();v42AnalysisTree();
@@ -7518,7 +7519,7 @@ function v68TreeToggle(key){const state=v68TreeState();if(state.has(key))state.d
 function v68GroupRow(text,key,count,cls,children){const row=v68Node('div','v68TreeRow '+cls);const btn=v68Node('button','v68TreeToggle',v68TreeState().has(key)?'▾':'▸');btn.type='button';btn.setAttribute('aria-expanded',String(v68TreeState().has(key)));btn.title='Раскрыть или свернуть';btn.onclick=()=>v68TreeToggle(key);row.append(btn);const name=v68Node('button','v68TreeName',text);name.type='button';name.onclick=btn.onclick;row.append(name,v68Node('span','v68Count',String(count)));children.append(row);return row}
 function v68Photos(parent,photos){for(const p of photos){const row=v68Node('button','v68PhotoRow'+(p.id===current?' selected':''));row.type='button';row.dataset.bankPhoto=p.id;row.title=p.label||p.name||'';row.append(v68Node('span','v68PhotoType',p.type==='macro'?'Макро':'Обзор'),v68Node('span','v68PhotoName',p.label||p.name||'Фотография'));row.onclick=()=>v68Select(p.id);parent.append(row)}}
 function v68RemoveSource(id){const entry=(project.settings.v55Imports||[]).find(x=>x.id===id);if(!entry)return;ask('Удалить из базы сессию «'+v68SourceName(entry)+'» и её фотографии? Исходный файл не изменится.',()=>{pushStructure();project.photos=project.photos.filter(x=>x.v55Source!==id);project.samples=project.samples.filter(x=>x.v55Source!==id);for(const k of ['macroGroups','defectTypes'])project.settings[k]=(project.settings[k]||[]).filter(x=>x.v55Source!==id);project.settings.v55Imports=(project.settings.v55Imports||[]).filter(x=>x.id!==id);const colors={};for(const e of project.settings.v55Imports)Object.assign(colors,e.settings?.defectColors||{});project.settings.defectColors=colors;if(!project.photos.some(x=>x.id===current))current=project.photos[0]?.id||null;photoCache.clear();imageRasterCache.clear();v55Types();sync();toast('Сессия удалена из базы')})}
-function v68SourceMenu(e,id){const r=e.currentTarget.getBoundingClientRect();contextMenu(r.left,r.bottom+2,[['Удалить сессию из базы',()=>v68RemoveSource(id)]])}
+function v68SourceMenu(e,id){const r=e.currentTarget.getBoundingClientRect();contextMenu(r.left,r.bottom+2,[['Удалить сессию из базы',()=>v68RemoveSource(id)]],e.currentTarget)}
 function v68BankCatalogue(){
  const tree=$('bankTreeItems'),top=tree.scrollTop;tree.replaceChildren();const state=v68TreeState();const imports=project.settings?.v55Imports||[];
  const known=new Set(imports.map(x=>x.id));const orphan=project.photos.some(p=>!known.has(p.v55Source))||project.samples.some(s=>!known.has(s.v55Source));const sources=orphan?[...imports,{id:null,name:'Ранее сохранённые данные'}]:imports;
@@ -10934,6 +10935,14 @@ function ccRelabel(root) {
             .replace(/(?<![\p{L}])макро(?![\p{L}])/giu,value=>value[0]==='М'?'Надрез':'надрез');
     }
 }
+// Apply CrossCut terminology to the actual popup, not only the underlying rows.
+const ccPreviousContextMenu=contextMenu;
+contextMenu=function(...args){
+    const result=ccPreviousContextMenu(...args);
+    const menu=$('appContext');
+    if(!menu.hidden)ccRelabel(menu);
+    return result;
+};
 function ccDeletePhotos(ids) {
     const targets=new Set(ids);
     if (!targets.size) return;
@@ -11499,7 +11508,7 @@ v69Results=function(root,samples){
     const metric=ccSelect('Показатель',[['final','Итоговый балл'],['grade','Индивидуальные баллы'],[state.method==='x'?'width':'area',ccMetricLabel(state.method)]],state.metric||'final',v=>{state.metric=v;renderBank();});
     const chartTools=ccNode('div','cc-chart-tools');chartTools.append(metric,modes);chart.append(chartTools);
     const g={plot:state.plot||'bar',bySample:state.mode==='samples',ad:state.method==='x',az:state.method==='grid',
-        metrics:[state.metric||'grade'],legend:true,chartFont:10,values:true};
+        metrics:[state.metric||'grade'],legend:true,chartFont:12,values:true};
     const output=window.APP_DEBUG_V120;
     const spec=output.graphSpecs(!state.metric||state.metric==='final'?'graphAD':'graphProtect',g)[0];
     const model=spec&&output.graphModel(sampleList,spec);
