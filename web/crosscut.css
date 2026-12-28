@@ -518,3 +518,72 @@ header.top .v107FileWrap{flex-shrink:0}
 #arrangeView .batchActions>.help{align-self:center;margin-block:0!important}
 #workspace #sideContents .cc-method-head>.help{position:static!important;align-self:center!important;flex:0 0 24px;margin:0!important;padding:0!important;transform:none!important;vertical-align:middle;line-height:1!important}
 #workspace #sideContents .cc-method-head>strong{margin:0!important;align-self:center;line-height:1.4}
+
+/* Results: same semantic roles as Preparation and Analysis, including detached dialogs. */
+#bankView,.cc-sample-gallery,.cc-compare,.cc-final-editor{
+ font-family:var(--ui-font);font-size:var(--ui-size-body);color:var(--ui-color-body);line-height:1.4;
+}
+#bankView .v115BankTitle,#bankView .panelHead .heading strong,
+.cc-sample-gallery>.v69DialogHead>strong,.cc-compare>.v69DialogHead>strong,.cc-final-editor>.v69DialogHead>strong{
+ font-size:var(--ui-size-panel)!important;font-weight:var(--ui-weight-panel)!important;color:var(--ui-color-primary)!important;line-height:1.35;
+}
+#bankView .v115BankNav>.v71Tabs>button,#bankView .v71Tabs button,
+#bankView .v69Toolbar select,#bankView .cc-chart-tools select,#bankView .cc-rep-card-body select,
+.cc-compare .cc-compare-line select,.cc-final-editor select{
+ font-size:var(--ui-size-body)!important;font-weight:400!important;line-height:1.35;min-height:28px;
+}
+#bankView .v71Tabs button.active{font-weight:600!important}
+#bankView .v115BankNav .v98ExportButton,#bankView .treeToolsCompact #addNode,#bankView .v71CompareAction{
+ font-size:var(--ui-size-body)!important;font-weight:var(--ui-weight-label)!important;line-height:1.35;
+}
+#bankView .treeRow.groupRow .name,#bankView .treeRow.groupDepth0 .name,
+#bankView .treeRow.groupDepth1 .name,#bankView .treeRow.groupDepth2 .name,#bankView .treeRow.groupDepth3 .name{
+ font-size:var(--ui-size-section)!important;font-weight:var(--ui-weight-section)!important;color:var(--ui-color-primary);
+}
+#bankView .treeRow.sampleDepth .name,#bankView .treeRow.measureRow .name{
+ font-size:var(--ui-size-body)!important;font-weight:400!important;color:var(--ui-color-body);
+}
+#bankView .treeRow .meta,#bankView .treeRow.sampleDepth .meta,#bankView .v115Count,#bankView #bankCount{
+ font-size:var(--ui-size-meta)!important;font-weight:400!important;color:var(--ui-color-meta);line-height:1.35;
+}
+#bankView .v69Block h3,#bankView .cc-study-summary>.v72BlockHead h3,
+.cc-sample-gallery .v69Block h3,.cc-compare .v69Block h3{
+ font-size:var(--ui-size-section)!important;font-weight:var(--ui-weight-section)!important;color:var(--ui-color-primary)!important;line-height:1.4;
+}
+#bankView .cc-rep-group>h4,#bankView .cc-rep-item>h4,.cc-sample-gallery .cc-gallery-detail>strong{
+ font-size:var(--ui-size-body)!important;font-weight:var(--ui-weight-section)!important;color:var(--ui-color-primary);line-height:1.4;margin-bottom:6px;
+}
+#bankView .cc-chart-tools label,#bankView .cc-rep-card-body label,.cc-final-editor label,.cc-compare .cc-compare-caption>strong{
+ font-size:var(--ui-size-label)!important;font-weight:var(--ui-weight-label)!important;color:var(--ui-color-body);line-height:1.4;
+}
+#bankView .v69Table,.cc-sample-gallery .v69Table,.cc-compare .v69Table{
+ font-size:var(--ui-size-body)!important;line-height:1.4;font-variant-numeric:tabular-nums;
+}
+#bankView .v69Table th,.cc-sample-gallery .v69Table th,.cc-compare .v69Table th{
+ font-size:var(--ui-size-meta)!important;font-weight:var(--ui-weight-section)!important;line-height:1.35;
+}
+#bankView .v69Table td,.cc-sample-gallery .v69Table td,.cc-compare .v69Table td{
+ font-size:var(--ui-size-body)!important;line-height:1.4;
+}
+#bankView .cc-study-summary .cc-summary-table td:nth-child(2){font-size:var(--ui-size-body)!important;font-weight:600}
+#bankView .cc-study-summary summary,.cc-sample-gallery .v69Block summary{
+ font-size:var(--ui-size-label)!important;font-weight:var(--ui-weight-section)!important;line-height:1.4;
+}
+#bankView .cc-photo-caption,.cc-sample-gallery .cc-photo-caption,.cc-compare .cc-photo-caption{
+ font-size:var(--ui-size-meta)!important;line-height:1.45;color:var(--ui-color-meta);
+}
+#bankView .cc-photo-caption strong,.cc-sample-gallery .cc-photo-caption strong,.cc-compare .cc-photo-caption strong{
+ color:var(--ui-color-primary);font-weight:var(--ui-weight-section);
+}
+#bankView .cc-representative-card>strong,#bankView .cc-rep-card-body>.cc-controls>strong{
+ font-size:var(--ui-size-body)!important;font-weight:var(--ui-weight-label)!important;
+}
+#bankView .muted,.cc-sample-gallery .muted,.cc-compare .muted,.cc-final-editor .muted{
+ font-size:var(--ui-size-meta)!important;color:var(--ui-color-meta);line-height:1.45;
+}
+#bankView .cc-study-summary,#bankView .cc-representatives{
+ padding:12px;border-color:var(--ui-border);border-radius:var(--ui-radius);
+}
+#bankView .cc-study-filters{gap:6px}
+#bankView .cc-rep-item{padding:10px;border-color:var(--ui-border);border-radius:var(--ui-radius)}
+#bankView .cc-result-matrix td{font-variant-numeric:tabular-nums}
