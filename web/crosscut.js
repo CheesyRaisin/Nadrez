@@ -1,6 +1,7 @@
 'use strict';
 
 Object.assign(v107Glyphs,{ccGrid:'<rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',ccX:'<path d="M4 4l16 16M20 4L4 20"/>',ccStrip:'<path d="M4 20L20 4M3 16L16 3M8 21L21 8"/>',ccEdit:'<path d="M4 19l3-14 13 3-2 12z"/><circle cx="7" cy="5" r="2"/><circle cx="20" cy="8" r="2"/><circle cx="18" cy="20" r="2"/>',ccPipette:'<path d="M4 20l5-1 10-10 1-3-3-3-3 1L4 14zM12 6l6 6"/>'});
+v107Glyphs.ccPlacement='<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="17" r="1.7"/>';
 const ccMethodLabels = {grid: 'Решётчатый надрез', x: 'X-образный надрез'};
 const ccEmpty = () => ({method:'grid', grades:{}, polygons:[]});
 const ccMeasurement = photo => photo.crosscut || ccEmpty();
@@ -581,21 +582,23 @@ function ccAnalysisPanel(photo) {
     }
     const m = ccMeasurement(photo);
     const rating = ccSection('Экспертная оценка');
-    const methods=ccNode('div','cc-methods');
-    for (const [method,symbol] of [['grid','▦'],['x','╳']]) {
-        const button=ccSwitch('',()=>{
+    const methods=ccNode('div','cc-methods segSwitcher');
+    methods.setAttribute('role','group');
+    methods.setAttribute('aria-label','Метод испытания');
+    for (const [method,label] of [['grid','Решётки'],['x','X-надрезы']]) {
+        const button=ccSwitch(label,()=>{
             if (method===m.method) return;
             ccResetGesture(photo,'draw');ccUpdate(photo,{method});
         },m.method===method);
-        v107Icon(button,method==='grid'?'ccGrid':'ccX',ccMethodLabels[method]);
         button.title=ccMethodLabels[method];
         button.setAttribute('aria-label',ccMethodLabels[method]);
         methods.append(button);
     }
     const help=ccBtn('?',()=>{},'Справка по анализу');
-    help.classList.add('help','miniHelp');
+    help.classList.add('help','cc-round-help');
     v116BindHelp(help,'Анализ надрезов',()=>'<h4>Оценка</h4><p>Выберите метод и балл по эталону. Повторный клик снимает оценку. Для решётки площадь необязательна; для X-надреза измерьте ширину линейкой после калибровки.</p><h4>Разметка площади</h4><p>Отметьте вершины; повторный клик по последней завершает фигуру. ПКМ удаляет вершину при построении или готовую фигуру. Alt+ЛКМ на фигуре — её редактирование; клик вне фигуры возвращает разметку. Двойной клик по ребру добавляет вершину.</p><h4>Выделение по цвету</h4><p>Колесо мыши приближает и отдаляет диапазон относительно курсора. СКМ или полоса под увеличенной гистограммой перемещают видимый участок. Каналы переключаются без потери интервалов. Протяните интервал; его границы можно менять, середину — перемещать. ПКМ удаляет интервал. Цвета активного канала соответствуют разметке фото. При наложении более широкий интервал скрывает узкий, не удаляя его; при равной ширине приоритет у первого. В каждой паре пипетка 1 выбирает цвет покрытия, 2 — отслоения. Добавьте пары для отличающихся оттенков; их маски объединяются. Полосы прорезов исключают только цветовую маску. При близких цветах проверяйте маску вручную.</p>');
-    methods.prepend(ccNode('span','cc-tool-caption','Метод'));methods.append(help);rating.append(methods);
+    const methodHead=ccNode('div','cc-method-head');
+    methodHead.append(ccNode('strong','','Метод'),help);rating.append(methodHead,methods);
     const gradeRow=ccNode('div','cc-grade-row cc-reference-grades');
     const currentGrade=m.grades[m.method];
     for (let grade=0;grade<=5;grade++) {
@@ -611,7 +614,7 @@ function ccAnalysisPanel(photo) {
     ccSide.append(rating);
     const note=ccNode('label','cc-analysis-note','Примечание');
     const input=ccNode('textarea');input.rows=2;input.value=m.note||'';input.placeholder='Необязательно';
-    input.onchange=()=>ccUpdate(photo,{note:input.value.trim()});note.append(input);ccSide.append(note);
+    input.onchange=()=>ccUpdate(photo,{note:input.value.trim()});note.append(input);
     if(m.method==='x')ccSide.append(ccMeasurePanel(photo));
     const area = ccSection(m.method==='x'?'Вспомогательное выделение отслоений':'Оценка площади отслоения');
     const status=ccNode('p','cc-live-area',ccAreaStatus(photo));status.hidden=m.method==='x';
@@ -619,7 +622,7 @@ function ccAnalysisPanel(photo) {
     area.append(status);
     if (!ccValidRegion(photo)) {
         area.append(ccNode('p','muted','Задайте рабочую область при подготовке фотографии.'));
-        ccSide.append(area);
+        ccSide.append(area,note);
         return;
     }
     const polygonTools = ccNode('div','cc-grade-row');
@@ -686,7 +689,7 @@ function ccAnalysisPanel(photo) {
     settings.append(picker);
     styleControls.append(settings);area.append(styleControls);
 
-    ccSide.append(area);
+    ccSide.append(area,note);
 }
 
 const ccPreviousSide = renderSide;
@@ -708,6 +711,7 @@ renderSide = function(...args) {
         return;
     }
     const result = ccPreviousSide(...args);
+    if(moduleName==='prep'&&prepSubmode==='process'&&!photo)ccSide.replaceChildren(ccNode('div','sideInfo','Выберите фотографию слева. Обзорные фотографии и снимки надрезов можно обрабатывать независимо.'));
     if (moduleName==='prep' && prepSubmode==='process' && photo) {
         ccSide.querySelectorAll('.cc-controls').forEach(node=>node.remove());
         const bar=ccSide.querySelector('.v13PrepSwitch');
@@ -1165,6 +1169,7 @@ const ccPreviousList=renderList;
 let ccLastQueueSelection=null;
 renderList=function(...args) {
     const list=$('photoList');
+    $('emptyCanvas').textContent=moduleName==='prep'?'Нажмите «Загрузить фотографии» слева':'Выберите фотографию надреза слева';
     const top=list.scrollTop;
     const result=ccPreviousList(...args);
     if(moduleName==='analysis'){
@@ -1201,11 +1206,8 @@ renderList=function(...args) {
     const counts=$('processQuickActions')?.querySelector('.v107Counts');
     if (v107Processing() && counts) {
         counts.prepend(ccNode('span','cc-library-total','Фото: '+project.photos.length));
-        const selectBar=$('processQuickActions').querySelector('.v37Selection');
-        if(selectBar&&!selectBar.querySelector('.cc-quick-menu')){
-            const more=ccBtn('⋯',e=>{const p=librarySelection.has(current)?selected():photoById([...librarySelection][0])||selected();if(!p)return;const r=e.currentTarget.getBoundingClientRect();contextMenu(r.left,r.bottom,processPhotoContextItemsV10(p,selectedIdsFor(p.id),r.left,r.bottom))},'Действия с выбранными фотографиями');
-            more.classList.add('cc-quick-menu');selectBar.append(more);
-        }
+        // Context actions remain accessible through the photo cards and RMB.
+        $('processQuickActions').querySelector('.cc-quick-menu')?.remove();
     }
     return result;
 };
@@ -1218,42 +1220,60 @@ renderArrangement=function(...args) {
         const head=sample.querySelector('.batchSampleHead');
         if(!head)continue;
         head.querySelectorAll('button').forEach(b=>{if(/перемест|выше|ниже/i.test(b.title||'')&& !/надрез/i.test(b.title||''))b.remove()});
-        head.append(ccBtn('⌖',()=>ccPlacementOpen(sample.dataset.dropSample),'Расположение надрезов'));
+        // One visible placement command; the legacy macro magnifier opened this same dialog.
+        sample.querySelectorAll('.v34MacroAreasBtn,.v28MacroAction,[data-desk-sample],.batchDeskOpen').forEach(b=>b.remove());
+        const placement=ccBtn('',event=>{event.stopPropagation();ccPlacementOpen(sample.dataset.dropSample,event.currentTarget)},'Расположение надрезов');
+        placement.classList.add('cc-placement-action');
+        v107Icon(placement,'ccPlacement','Расположение надрезов');
+        head.append(placement);
+        const more=head.querySelector('.sampleMore,[data-more-sample]');
+        if(more)more.classList.add('cc-sample-action');
     }
     return result;
 };
 
-function ccPlacementOpen(initialSample) {
+function ccPlacementOpen(initialSample,opener=document.activeElement) {
     const dialog=ccNode('dialog','v69Compare cc-placement');
     const head=ccNode('div','v69DialogHead');
     const content=ccNode('div','cc-controls');
-    head.append(ccNode('strong','','Расположение надрезов'),ccBtn('×',()=>dialog.close(),'Закрыть'));
+    const close=v110Icon(ccBtn('',()=>dialog.close(),'Закрыть'),'close','Закрыть');
+    close.classList.add('v115CloseWindow');
+    head.append(ccNode('strong','','Расположение надрезов'),close);
+    content.classList.add('cc-placement-content');
     dialog.append(head,content);
-    dialog.onclose=()=>dialog.remove();
+    dialog.onclose=()=>{dialog.remove();if(opener?.isConnected)opener.focus();};
+    v115Backdrop(dialog);
     document.body.append(dialog);
     let sampleId=initialSample || project.samples.find(s=>s.id===selected()?.sampleId)?.id || project.samples[0]?.id;
-    const help=ccBtn('?',()=>{},'Справка о размещении');
+    const help=ccBtn('?',()=>{},'Справка о размещении');help.classList.add('cc-round-help');
     head.insertBefore(help,head.lastChild);
     v116BindHelp(help,'Расположение надрезов',()=>'<p>Выберите надрез и укажите место на общем виде или перетащите его из списка. После размещения выбирается следующий снимок. Перетащите точку для уточнения позиции. ПКМ удаляет только точку.</p>');
-    let cutId=null,overviewId=null;
-    function draw() {
+    let cutId=null,overviewId=null,scroll=0;
+    function draw(resetScroll=false) {
+        scroll=resetScroll?0:(content.querySelector('.cc-placement-list')?.scrollTop??scroll);
         const sample=project.samples.find(s=>s.id===sampleId);
         content.replaceChildren();
         if (!sample) {
             content.append(ccNode('p','muted','Сначала распределите фотографии по образцам.'));
             return;
         }
-        content.append(ccSelect('Образец',project.samples.map(s=>[s.id,s.name]),sample.id,id=>{
+        const layout=ccNode('div','cc-placement-layout');
+        const sidebar=ccNode('aside','cc-placement-sidebar');
+        const right=ccNode('section','cc-placement-image-panel');
+        layout.append(sidebar,right);content.append(layout);
+        sidebar.append(ccSelect('Образец',project.samples.map(s=>[s.id,s.name]),sample.id,id=>{
             sampleId=id;
             cutId=null;overviewId=null;
-            draw();
+            draw(true);
         }));
         const overviews=project.photos.filter(p=>p.sampleId===sample.id&&p.type==='overview');
         const overview=overviews.find(p=>p.id===overviewId)||overviews[0];
-        if(overviews.length>1)content.append(ccSelect('Общий вид',overviews.map(p=>[p.id,v69PhotoName(p)]),overview.id,id=>{overviewId=id;cutId=null;draw();}));
+        if(overviews.length>1)right.append(ccSelect('Общий вид',overviews.map(p=>[p.id,v69PhotoName(p)]),overview.id,id=>{overviewId=id;cutId=null;draw();}));
+        else right.append(ccNode('h3','','Общий вид'));
+        sidebar.append(ccNode('h3','','Надрезы'));
         const cuts=ccSampleCuts(sample.id);
         if (!overview || !cuts.length) {
-            content.append(ccNode('p','muted','Для размещения нужны общий вид и снимок надреза одного образца.'));
+            right.append(ccNode('p','sideInfo','Для размещения нужны общий вид и снимок надреза одного образца.'));
             return;
         }
         const placed = p => p.ccPlacement?.overviewId===overview.id && p.ccPlacement.raster===ccRaster(overview);
@@ -1268,6 +1288,7 @@ function ccPlacementOpen(initialSample) {
             if (advance) cutId=cuts.find(item=>!linkedAnywhere(item))?.id || p.id;
             draw();
         };
+        const viewport=ccNode('div','cc-placement-viewport');
         const frame=ccNode('div','cc-placement-view');
         const img=ccNode('img');
         img.alt='Общий вид';
@@ -1283,9 +1304,9 @@ function ccPlacementOpen(initialSample) {
         frame.append(img);
         const list=ccNode('div','cc-placement-list');
         for (const [index,p] of cuts.entries()) {
-            const name=p.originalName || p.name || 'Надрез '+(index+1);
+            const name=v69PhotoName(p)||p.originalName||p.name||'Надрез '+(index+1);
             const tile=ccSwitch((index+1)+'. '+name,()=>{cutId=p.id;draw();},cutId===p.id);
-            tile.draggable=true;
+            tile.title=p.originalName||name;tile.draggable=true;
             tile.ondragstart=event=>{
                 event.dataTransfer.setData('text/plain',p.id);
                 event.dataTransfer.effectAllowed='move';
@@ -1323,9 +1344,8 @@ function ccPlacementOpen(initialSample) {
                 frame.append(marker);
             }
         }
-        const layout=ccNode('div','cc-placement-layout');
-        layout.append(list,frame);
-        content.append(layout);
+        sidebar.append(list);list.scrollTop=scroll;
+        viewport.append(frame);right.append(viewport);
     }
     draw();
     dialog.showModal();
@@ -1342,6 +1362,13 @@ submodeUI=function(...args) {
     return result;
 };
 ccLayoutButton.addEventListener('click',event=>{ccIntercept(event);ccPlacementOpen();},true);
+const ccPreviousAnalysisLayout=v109Layout;
+v109Layout=function(...args){
+    const result=ccPreviousAnalysisLayout(...args);
+    const b=document.querySelector('#workspace .v109CloseLeft');
+    if(b&&!b.classList.contains('v110Icon'))v110Icon(b,'left','Свернуть образцы');
+    return result;
+};
 const ccPreviousMode=setMode;
 setMode=function(mode) {
     ccResetGesture(selected());
