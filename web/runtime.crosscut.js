@@ -9839,7 +9839,7 @@ function ccOpenReferences(method) {
 'use strict';
 
 Object.assign(v107Glyphs,{ccGrid:'<rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',ccX:'<path d="M4 4l16 16M20 4L4 20"/>',ccStrip:'<path d="M4 20L20 4M3 16L16 3M8 21L21 8"/>',ccEdit:'<path d="M4 19l3-14 13 3-2 12z"/><circle cx="7" cy="5" r="2"/><circle cx="20" cy="8" r="2"/><circle cx="18" cy="20" r="2"/>',ccPipette:'<path d="M4 20l5-1 10-10 1-3-3-3-3 1L4 14zM12 6l6 6"/>'});
-v107Glyphs.ccPlacement='<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="17" r="1.7"/>';
+v107Glyphs.ccPlacement='<path d="M4 18h16M7 14V8m9 10v-6"/><circle cx="7" cy="6" r="2"/><circle cx="16" cy="10" r="2"/>';
 const ccMethodLabels = {grid: 'Решётчатый надрез', x: 'X-образный надрез'};
 const ccEmpty = () => ({method:'grid', grades:{}, polygons:[]});
 const ccMeasurement = photo => photo.crosscut || ccEmpty();
@@ -9963,7 +9963,7 @@ function ccSwitch(label, cb, active) {
 }
 function ccSection(label) {
     const box = ccNode('section','sideGroup cc-controls');
-    box.append(ccNode('h3','',label));
+    box.append(ccNode('h3','ui-section-title',label));
     return box;
 }
 function ccSelect(label, entries, value, fn) {
@@ -10435,7 +10435,7 @@ function ccAnalysisPanel(photo) {
     const help=ccBtn('?',()=>{},'Справка по анализу');
     help.classList.add('help','cc-round-help');
     v116BindHelp(help,'Анализ надрезов',()=>'<h4>Оценка</h4><p>Выберите метод и балл по эталону. Повторный клик снимает оценку. Для решётки площадь необязательна; для X-надреза измерьте ширину линейкой после калибровки.</p><h4>Разметка площади</h4><p>Отметьте вершины; повторный клик по последней завершает фигуру. ПКМ удаляет вершину при построении или готовую фигуру. Alt+ЛКМ на фигуре — её редактирование; клик вне фигуры возвращает разметку. Двойной клик по ребру добавляет вершину.</p><h4>Выделение по цвету</h4><p>Колесо мыши приближает и отдаляет диапазон относительно курсора. СКМ или полоса под увеличенной гистограммой перемещают видимый участок. Каналы переключаются без потери интервалов. Протяните интервал; его границы можно менять, середину — перемещать. ПКМ удаляет интервал. Цвета активного канала соответствуют разметке фото. При наложении более широкий интервал скрывает узкий, не удаляя его; при равной ширине приоритет у первого. В каждой паре пипетка 1 выбирает цвет покрытия, 2 — отслоения. Добавьте пары для отличающихся оттенков; их маски объединяются. Полосы прорезов исключают только цветовую маску. При близких цветах проверяйте маску вручную.</p>');
-    const methodHead=ccNode('div','cc-method-head');
+    const methodHead=ccNode('div','cc-method-head ui-control-label');
     methodHead.append(ccNode('strong','','Метод'),help);rating.append(methodHead,methods);
     const gradeRow=ccNode('div','cc-grade-row cc-reference-grades');
     const currentGrade=m.grades[m.method];
@@ -10469,7 +10469,7 @@ function ccAnalysisPanel(photo) {
         v107Icon(b,mode==='draw'?'polygon':'ccEdit',label);
         b.title=label;b.setAttribute('aria-label',label);polygonTools.append(b);
     }
-    polygonTools.prepend(ccNode('span','cc-tool-caption','Инструменты'));polygonTools.append(ccHelp('Площадь отслоения','<p>Разметка: три и более вершины; двойной клик по последней завершает. ПКМ удаляет последнюю вершину или готовую фигуру. Редактирование: перетаскивайте вершины и фигуры; двойной клик на ребре добавляет вершину. Ручная и цветовая маски объединяются внутри рабочей области.</p>'));area.append(polygonTools);
+    polygonTools.prepend(ccNode('span','cc-tool-caption ui-control-label','Инструменты:'));polygonTools.append(ccHelp('Площадь отслоения','<p>Разметка: три и более вершины; двойной клик по последней завершает. ПКМ удаляет последнюю вершину или готовую фигуру. Редактирование: перетаскивайте вершины и фигуры; двойной клик на ребре добавляет вершину. Ручная и цветовая маски объединяются внутри рабочей области.</p>'));area.append(polygonTools);
     const stripBox=ccNode('details','cc-strip-box');stripBox.open=ccStripOpen.get(photo)??false;
     stripBox.ontoggle=()=>ccStripOpen.set(photo,stripBox.open);
     const strips=ccStrips(photo);
@@ -10556,7 +10556,7 @@ renderSide = function(...args) {
         if(bar){
             const crop=bar.querySelector('button.photo'),scale=bar.querySelector('button.scale');
             bar.querySelectorAll('button:not(.photo):not(.scale)').forEach(b=>b.remove());
-            bar.prepend(ccNode('span','cc-tool-caption','Инструменты'));
+            bar.prepend(ccNode('span','cc-tool-caption ui-control-label','Инструменты:'));
             if(crop){crop.onclick=()=>{ccResetGesture(photo);v13Stage='photo';tool='crop';draft=[];drawDrag=null;renderTools();renderSide();renderCanvas()};crop.setAttribute('aria-pressed',String(v13Stage==='photo'&&!ccGesture.mode.startsWith('roi')))}
             if(scale){scale.onclick=()=>{ccResetGesture(photo);v13Stage='scale';tool='scale';draft=[];drawDrag=null;renderTools();renderSide();renderCanvas()};scale.setAttribute('aria-pressed',String(v13Stage==='scale'));scale.hidden=!ccPhotoCut(photo)}
             if(ccPhotoCut(photo)){
@@ -11061,11 +11061,12 @@ renderArrangement=function(...args) {
         // One visible placement command; the legacy macro magnifier opened this same dialog.
         sample.querySelectorAll('.v34MacroAreasBtn,.v28MacroAction,[data-desk-sample],.batchDeskOpen').forEach(b=>b.remove());
         const placement=ccBtn('',event=>{event.stopPropagation();ccPlacementOpen(sample.dataset.dropSample,event.currentTarget)},'Расположение надрезов');
-        placement.classList.add('cc-placement-action');
+        placement.classList.add('cc-placement-action','ui-inline-action');
         v107Icon(placement,'ccPlacement','Расположение надрезов');
+        // Stable order: photo count, placement, context menu.
         head.append(placement);
         const more=head.querySelector('.sampleMore,[data-more-sample]');
-        if(more)more.classList.add('cc-sample-action');
+        if(more){more.classList.add('cc-sample-action','ui-inline-action');head.append(more);}
     }
     return result;
 };

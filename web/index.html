@@ -11,15 +11,14 @@
 
 <body>
     <header class="top">
-        <nav class="switch" aria-label="Модули"><button class="tab active" data-tab="prep">Подготовка</button><button
-                class="tab" data-tab="analysis">Анализ</button><button class="tab" data-tab="bank">Результаты</button>
+        <nav class="switch ui-module-nav" aria-label="Модули"><button class="tab active ui-module-tab" data-tab="prep">Подготовка</button><button
+                class="tab ui-module-tab" data-tab="analysis">Анализ</button><button class="tab ui-module-tab" data-tab="bank">Результаты</button>
         </nav>
-        <div class="sepline"></div><button id="newProject" title="Создать новый проект">Новый проект</button><button
+        <div class="sepline" aria-hidden="true"></div><span class="projectTitle ui-project-name" id="projectTitle">Проект без названия</span><button id="newProject" title="Создать новый проект">Новый проект</button><button
             id="openProject">Открыть проект</button><button id="saveProject">Сохранить как...</button><button
-            id="overwriteProject" hidden>Перезаписать</button><span class="grow"></span><span class="projectTitle"
-            id="projectTitle">Проект без названия</span><button id="aboutBtn" class="subtleBtn">О программе</button>
+            id="overwriteProject" hidden>Перезаписать</button><span class="grow"></span><button id="aboutBtn" class="subtleBtn">О программе</button>
     </header>
-    <div id="prepModeBar" class="prepModeBar"><span>Подготовка фотографий</span>
+    <div id="prepModeBar" class="prepModeBar"><span class="ui-context-title">Подготовка фотографий</span>
         <div class="segSwitcher"><button id="prepProcess" class="active">Обработка</button><button
                 id="prepArrange">Группировка</button><button id="prepMacrodesk" hidden>Расположение надрезов</button></div>
         <button id="prepToAnalysis" class="primary small">К анализу →</button>

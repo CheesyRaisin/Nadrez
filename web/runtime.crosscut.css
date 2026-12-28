@@ -3029,3 +3029,95 @@ body[data-cc-module=analysis] #removePhoto,body[data-cc-module=analysis] #v14Lis
 
 body[data-cc-module=analysis] #workspace .panel.side .panelHead .help{display:none!important}
 
+/* Semantic typography contract (28.12.2026). Depth is defined by role, not DOM order.
+   Modules 15/600, panels 14/650, sections 13/600, labels 13/500,
+   controls 13/400, metadata 12/400, status 11/400.
+   Use shared tokens rather than per-screen arbitrary font sizes. */
+:root{
+ --ui-font:"Segoe UI",Arial,sans-serif;
+ --ui-size-module:15px;--ui-size-panel:14px;--ui-size-section:13px;
+ --ui-size-label:13px;--ui-size-body:13px;--ui-size-meta:12px;--ui-size-status:11px;
+ --ui-weight-module:600;--ui-weight-panel:650;--ui-weight-section:600;
+ --ui-weight-label:500;--ui-color-primary:#202c38;--ui-color-body:#374151;
+ --ui-color-meta:#64748b;--ui-border:#cbd6df;--ui-radius:6px;
+}
+body{font-family:var(--ui-font);color:var(--ui-color-body)}
+/* First level: main navigation, more prominent than tool tabs. */
+header.top .ui-module-nav{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;padding:2px 3px;border-radius:7px;background:#edf2f6}
+header.top .ui-module-tab{box-sizing:border-box;min-height:33px;padding:6px 12px!important;font-size:var(--ui-size-module)!important;font-weight:var(--ui-weight-module)!important;line-height:1.2}
+header.top>.sepline{width:1px;flex:0 0 1px;height:26px;margin:0 5px}
+header.top>.ui-project-name{display:inline-block;min-width:0;max-width:min(34vw,370px)!important;flex:0 1 auto!important;overflow:hidden;text-overflow:ellipsis;font-size:var(--ui-size-body)!important;font-weight:500;color:#536879;margin-left:2px}
+header.top .v107FileWrap{flex-shrink:0}
+#prepModeBar>.ui-context-title{font-size:var(--ui-size-panel)!important;font-weight:var(--ui-weight-panel)!important;color:var(--ui-color-primary);white-space:nowrap;line-height:1.3}
+#prepModeBar .segSwitcher button{font-size:var(--ui-size-body)!important;font-weight:500!important}
+#prepModeBar .segSwitcher button.active{font-weight:600!important}
+/* Second level: panels. Third level: section blocks. */
+#workspace .panelHead .heading strong,#workspace .centerHead>strong,#bankView .panelHead .heading strong,
+#bankView .bankBottom>.panelHead>strong,.cc-placement>.v69DialogHead>strong{
+ font-size:var(--ui-size-panel)!important;font-weight:var(--ui-weight-panel)!important;color:var(--ui-color-primary)!important;line-height:1.35;
+}
+#workspace #sideContents .sideGroup>h3,#workspace #sideContents .ui-section-title,
+#workspace #sideContents .v13StageHeading,#workspace #sideContents .cc-controls>h3,
+#bankView .cc-study-summary>.v72BlockHead h3{
+ font-size:var(--ui-size-section)!important;font-weight:var(--ui-weight-section)!important;color:var(--ui-color-primary)!important;line-height:1.4;
+}
+/* Fourth level: the same treatment for "Вид снимка", "Метод" and "Инструменты:". */
+#workspace #sideContents .ui-control-label,#workspace #sideContents .ui-control-label>strong,
+#workspace #sideContents .cc-tool-caption,#workspace #sideContents .cc-method-head,
+#workspace.v107Processing #sideContents .v108TypeTop .field,
+#workspace.v107Processing #sideContents .v108TypeTop label,
+#workspace.v107Processing #sideContents .v108TypeTop .field>span,
+#workspace #sideContents .cc-controls>label{
+ font-size:var(--ui-size-label)!important;font-weight:var(--ui-weight-label)!important;color:var(--ui-color-body)!important;line-height:1.4;
+}
+#workspace.v107Processing #sideContents .v108TypeTop .photoKindRight button,
+#workspace #sideContents .cc-methods button{
+ font-size:var(--ui-size-body)!important;font-weight:400!important;line-height:1.3;
+}
+#workspace.v107Processing #sideContents .v108TypeTop .photoKindRight button.active,
+#workspace #sideContents .cc-methods button[aria-pressed=true]{font-weight:600!important}
+#workspace #sideContents .v36CropDims>label,
+#workspace #sideContents .v36CropDims label,
+#workspace #sideContents .v36CropDims input,
+#workspace #sideContents .v108CropKeep,
+#workspace #sideContents .cc-controls input,
+#workspace #sideContents .cc-controls select{
+ font-size:var(--ui-size-body)!important;line-height:1.4;
+}
+#workspace #sideContents .v36CropDims label{font-weight:400!important;color:var(--ui-color-body)!important}
+#workspace #sideContents .v36CropDims>label{white-space:normal!important;min-width:0}
+#workspace #sideContents .sideInfo{font-size:var(--ui-size-body)!important}
+#workspace #sideContents .cc-queue-desc strong{font-size:var(--ui-size-body)!important;font-weight:600!important}
+#workspace #sideContents .cc-queue-desc small{font-size:var(--ui-size-meta)!important;font-weight:400;color:var(--ui-color-meta)}
+#workspace .photoList .v107PhotoKind{font-size:var(--ui-size-meta)!important}
+#workspace.v107Processing .v107Counts .cc-library-total{font-weight:700!important;font-size:var(--ui-size-body)!important;color:var(--ui-color-primary)!important}
+#workspace.v107Processing .v107Counts span:not(.cc-library-total){font-size:var(--ui-size-meta)!important;font-weight:400;color:var(--ui-color-meta)!important}
+#workspace.v107Processing .v37Selection{font-size:var(--ui-size-body)!important}
+#arrangeView .batchSampleHead strong{font-size:var(--ui-size-body)!important;font-weight:600!important}
+#arrangeView .batchSampleHead .muted,#arrangeView .batchSampleHead small{font-size:var(--ui-size-meta)!important;color:var(--ui-color-meta)}
+#bankView .panelHead .subhead,#bankView .bankMain .subhead{font-size:var(--ui-size-meta)!important;color:var(--ui-color-meta);line-height:1.45}
+#bankView .tableWrap td{font-size:var(--ui-size-body);line-height:1.4}
+#bankView .tableWrap th{font-size:var(--ui-size-meta);font-weight:600}
+#bankView .tableWrap{overflow:auto}
+/* One border on the photo card: remove redundant border on its staging wrapper. */
+#workspace.v107Processing #sideContents .v15StageShell:has(.v13-photo){
+ box-sizing:border-box!important;border:0!important;outline:0!important;border-radius:0!important;
+ box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important;overflow:visible!important;
+}
+#workspace.v107Processing #sideContents .v15StageShell:has(.v13-photo)::before,
+#workspace.v107Processing #sideContents .v15StageShell:has(.v13-photo)::after{content:none!important}
+#workspace.v107Processing #sideContents .v15StageShell .sideGroup.v13-photo{
+ box-sizing:border-box!important;border:1px solid var(--ui-border)!important;
+ border-radius:var(--ui-radius)!important;outline:0!important;box-shadow:none!important;background:#f7fafc!important;
+}
+/* Helpers and secondary actions are visually identical, with preserved 26px hit targets. */
+#arrangeView .batchSampleHead .ui-inline-action{width:28px!important;min-width:28px!important;height:28px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#35546b!important;border-radius:5px!important}
+#arrangeView .batchSampleHead .ui-inline-action:hover,
+#arrangeView .batchSampleHead .ui-inline-action:focus-visible{background:#c9deed!important}
+#arrangeView .batchSampleHead .cc-placement-action svg{width:17px;height:17px}
+#sideContents button.help,#sideContents button.cc-round-help,#workspace button.help,#arrangeView button.help,.cc-placement button.help{
+ font-size:13px!important;line-height:1!important;font-weight:500!important;
+}
+#workspace .status{font-size:var(--ui-size-status)!important;font-weight:400;color:var(--ui-color-meta)}
+@media(max-width:850px){header.top>.ui-project-name{display:none!important}}
+
