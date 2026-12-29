@@ -1,64 +1,34 @@
-const ccReferenceSources={
-    grid:['/ref/cc-grid-source.png',584,479],
-    xA:['/ref/cc-x-source-a.png',835,645],
-    xB:['/ref/cc-x-source-b.png',838,345]
-};
-// Transcribed from the provided reference scans in web/ref, not inferred from area.
+// Transcribed from the provided original reference scans, not inferred from area.
 const ccReferenceData={
     grid:[
-        ['Края надрезов полностью гладкие; ни один из квадратов в решетке не отслоился','grid',[455,74,89,67]],
-        ['Отслоение мелких чешуек покрытия на пересечении надрезов. Площадь отслоений немного превышает 5 % площади решетки','grid',[457,146,85,66]],
-        ['Покрытие отслоилось вдоль краев и/или на пересечении надрезов. Площадь отслоений немного превышает 5 %, но не более 15 % площади решетки','grid',[454,218,87,72]],
-        ['Покрытие отслоилось вдоль краев надрезов частично или полностью широкими полосами и/или отслоилось частично или полностью на различных частях квадратов. Площадь отслоений превышает 15 %, но не более 35 % площади решетки','grid',[455,294,86,76]],
-        ['Покрытие отслоилось вдоль краев надрезов широкими полосами и/или некоторые квадраты отделились частично или полностью. Площадь отслоений превышает 35 %, но не более 65 % площади решетки','grid',[455,373,86,74]],
-        ['Любая степень отслаивания, которую нельзя классифицировать 4-ым баллом шкалы',null,null]
+        ['Края надрезов полностью гладкие; ни один из квадратов в решетке не отслоился',true],
+        ['Отслоение мелких чешуек покрытия на пересечении надрезов. Площадь отслоений немного превышает 5 % площади решетки',true],
+        ['Покрытие отслоилось вдоль краев и/или на пересечении надрезов. Площадь отслоений немного превышает 5 %, но не более 15 % площади решетки',true],
+        ['Покрытие отслоилось вдоль краев надрезов частично или полностью широкими полосами и/или отслоилось частично или полностью на различных частях квадратов. Площадь отслоений превышает 15 %, но не более 35 % площади решетки',true],
+        ['Покрытие отслоилось вдоль краев надрезов широкими полосами и/или некоторые квадраты отделились частично или полностью. Площадь отслоений превышает 35 %, но не более 65 % площади решетки',true],
+        ['Любая степень отслаивания, которую нельзя классифицировать 4-ым баллом шкалы',false]
     ],
     x:[
-        ['Отсутствие отслаивания или удаления покрытия','xA',[92,67,103,244]],
-        ['Следы отслаивания или удаления покрытия вдоль надрезов или в местах их пересечения','xA',[452,67,103,244]],
-        ['Выкрашивание покрытия вдоль любого из надрезов шириной до 1,5 мм','xA',[72,355,102,241]],
-        ['Выкрашивание покрытия на большом количестве надрезов шириной до 3,0 мм','xA',[440,355,108,241]],
-        ['Удаление покрытия с большей площади X-образного надреза','xB',[69,26,100,229]],
-        ['Удаление покрытия за пределами X-образного надреза','xB',[413,25,181,232]]
+        ['Отсутствие отслаивания или удаления покрытия',true],
+        ['Следы отслаивания или удаления покрытия вдоль надрезов или в местах их пересечения',true],
+        ['Выкрашивание покрытия вдоль любого из надрезов шириной до 1,5 мм',true],
+        ['Выкрашивание покрытия на большом количестве надрезов шириной до 3,0 мм',true],
+        ['Удаление покрытия с большей площади X-образного надреза',true],
+        ['Удаление покрытия за пределами X-образного надреза',true]
     ]
 };
 
-function ccReferenceLegacyImage(method,grade) {
-    const [,source,view]=ccReferenceData[method][grade];
-    if (!source) return ccNode('span','cc-reference-empty','Нет рисунка');
-    const ns='http://www.w3.org/2000/svg';
-    const svg=document.createElementNS(ns,'svg');
-    const image=document.createElementNS(ns,'image');
-    const [href,width,height]=ccReferenceSources[source];
-    const [, , cropWidth,cropHeight]=view;
-    svg.setAttribute('viewBox','0 0 '+cropWidth+' '+cropHeight);
-    const crop=document.createElementNS(ns,'svg');
-    crop.setAttribute('viewBox',view.join(' '));
-    crop.setAttribute('width',cropWidth);
-    crop.setAttribute('height',cropHeight);
-    crop.setAttribute('overflow','hidden');
-
-    svg.setAttribute('aria-hidden','true');
-    image.setAttribute('href',href);
-    image.setAttribute('width',width);
-    image.setAttribute('height',height);
-    crop.append(image);
-    svg.append(crop);
-    return svg;
-}
-
-// High-quality reconstructions supplied by the user. Original GIF-based reference scans
-// remain the fallback until the eleven SVG files have been added to web/ref.
+// The reference set is complete: grid 0-4, X 0-5. Grid 5 has a description only.
 function ccReferenceImage(method,grade) {
     const item=ccReferenceData[method]?.[grade];
-    if(!item || !item[1]) return ccReferenceLegacyImage(method,grade);
+    if(!item || !item[1]) return ccNode('span','cc-reference-empty','Нет рисунка');
     const image=document.createElement('img');
     image.className='cc-reference-art';
     image.alt='Эталон: '+ccMethodLabels[method]+', балл '+grade;
     image.loading='lazy';
     image.decoding='async';
     image.addEventListener('error',()=>{
-        if(image.isConnected)image.replaceWith(ccReferenceLegacyImage(method,grade));
+        if(image.isConnected)image.replaceWith(ccNode('span','cc-reference-empty','Эталон недоступен'));
     },{once:true});
     image.src='/ref/cc-'+method+'-'+grade+'.svg';
     return image;

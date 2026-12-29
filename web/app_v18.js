@@ -1,8 +1,8 @@
 'use strict';
 /* v18: spatial macro groups, original GOST examples, explicit and compact assessment.
  * The Bank workspace is deliberately not modified. Existing .ccproj values survive. */
-const v18RefBlister=Array.from({length:4},(_,i)=>i+2).flatMap(s=>Array.from({length:4},(_,j)=>({size:s,score:j+2,url:`/ref/blister_p${j+2}_s${s}.png`,label:`П${j+2} (S${s})`,page:33+s})));
-const v18RefRust=Array.from({length:5},(_,j)=>({score:j+1,url:`/ref/rust_k${j+1}.png`,label:`К${j+1} (Ri ${j+1})`,page:40+j}));
+// CrossCut has no appearance-reference images; retain legacy empty collections for shared callers.
+const v18RefBlister=[],v18RefRust=[];
 function v18GroupFor(p){return p?.macroGroupId?v16Groups().find(g=>g.id===p.macroGroupId&&g.sampleId===p.sampleId)||null:null}
 function v18Members(g){return project.photos.filter(p=>p.sampleId===g.sampleId&&p.type==='macro'&&p.macroGroupId===g.id)}
 function v18Leader(g){return v18Members(g)[0]||null}

@@ -116,13 +116,13 @@ renderCanvas=function(){v21OldCanvas();};
 let v21NormChoice=null;
 function v21References(type,size,dimension){if(type==='blister'){
  const s=Number(size)||4;
- return (dimension==='size'?[2,3,4,5].map(x=>({label:`S${x}`,url:`/ref/blister_p3_s${x}.png`,value:String(x)})):[2,3,4,5].map(x=>({label:`П${x} (S${s})`,url:`/ref/blister_p${x}_s${s}.png`,value:String(x)})));
+ return (dimension==='size'?[2,3,4,5].map(x=>({label:`S${x}`,value:String(x)})):[2,3,4,5].map(x=>({label:`П${x} (S${s})`,value:String(x)})));
  }
  if(dimension==='size'){
   const descriptions=['Невидимый при увеличении ×10','Видимый только при увеличении ×10','Едва видимый невооруженным глазом','Ясно видимый (до 0,5 мм)','От 0,5 до 5 мм','Более 5 мм'];
   return [0,1,2,3,4,5].map(x=>({label:`S${x} · ${descriptions[x]}`,details:`Приложение А, таблица А.2: ${descriptions[x]}`,value:String(x)}));
  }
- if(type==='corrosion')return [1,2,3,4,5].map(x=>({label:`К${x}`,url:`/ref/rust_k${x}.png`,value:String(x)}));
+ if(type==='corrosion')return [1,2,3,4,5].map(x=>({label:`К${x}`,value:String(x)}));
  return (v20Refs(type,size)||[]).map((r,i)=>({label:r.label,url:r.url,value:String(i+1)}));
 }
 function v21PreviewReference(ref,owner){if(!ref)return;let popup=$('v21NormPreview');if(!popup){popup=document.createElement('div');popup.id='v21NormPreview';document.body.append(popup)}

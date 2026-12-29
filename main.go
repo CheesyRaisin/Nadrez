@@ -16,13 +16,14 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
-	"path"
 	"runtime"
 	"strings"
 	"time"
 )
 
-//go:embed web/index.html web/runtime.crosscut.js web/runtime.crosscut.css web/ref web/favicon.png
+//go:embed web/index.html web/runtime.crosscut.js web/runtime.crosscut.css web/favicon.png
+//go:embed web/ref/cc-grid-0.svg web/ref/cc-grid-1.svg web/ref/cc-grid-2.svg web/ref/cc-grid-3.svg web/ref/cc-grid-4.svg
+//go:embed web/ref/cc-x-0.svg web/ref/cc-x-1.svg web/ref/cc-x-2.svg web/ref/cc-x-3.svg web/ref/cc-x-4.svg web/ref/cc-x-5.svg
 var site embed.FS
 
 const maxProjectBytes = 500 << 20
@@ -367,8 +368,8 @@ func server() http.Handler {
 		})
 	}
 	mux.HandleFunc("/ref/", func(w http.ResponseWriter, r *http.Request) {
-		name := path.Base(r.URL.Path)
-		if !strings.HasSuffix(name, ".png") && !strings.HasSuffix(name, ".svg") {
+		name := strings.TrimPrefix(r.URL.Path, "/ref/")
+		if strings.Contains(name, "/") || !strings.HasSuffix(name, ".svg") {
 			http.NotFound(w, r)
 			return
 		}
@@ -377,11 +378,7 @@ func server() http.Handler {
 			http.NotFound(w, r)
 			return
 		}
-		contentType := "image/png"
-		if strings.HasSuffix(name, ".svg") {
-			contentType = "image/svg+xml; charset=utf-8"
-		}
-		w.Header().Set("Content-Type", contentType)
+		w.Header().Set("Content-Type", "image/svg+xml; charset=utf-8")
 		w.Header().Set("Cache-Control", "private, max-age=86400")
 		_, _ = w.Write(b)
 	})

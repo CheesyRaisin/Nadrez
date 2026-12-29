@@ -4,11 +4,7 @@
 window.v20PaintMode=false;
 let v20GridAction='add',v20Brush='brush',v20Pointer=null,v20Hover=null,v20MeasureHover=null;
 let v20ReferenceHover=null,v20GridOutline=null;
-const v20RefImages={
- crack:[{url:'/ref/cracking_random.png',label:'Растрескивание: без предпочтительного направления',page:13},{url:'/ref/cracking_directional.png',label:'Растрескивание: направленное',page:14}],
- peeling:[{url:'/ref/flaking_random.png',label:'Отслаивание: без направления',page:16},{url:'/ref/flaking_directional.png',label:'Отслаивание: направленное',page:17}],
- corrosion:[1,2,3,4,5].map(i=>({url:'/ref/rust_k'+i+'.png',label:'Коррозия К'+i,page:39+i}))
-};
+const v20RefImages={}; // Appearance-reference assets are not part of CrossCut.
 function v20Refs(type,size){if(type==='blister')return v18StandardThumbs('blister',Number(size)||4);return v20RefImages[type]||[]}
 function v20SelectedType(){const name=v11DefectType||selected()?.normType||'corrosion';return name;}
 function v20GridColors(type){return typeof v13DefColor==='function'?v13DefColor(type):'#3e87af'}
