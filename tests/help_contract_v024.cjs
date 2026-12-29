@@ -99,6 +99,7 @@ for(const key of ['preparation','method','area','bankTree','exportDocument'])ass
 assert(vm.runInContext('ccHelpCatalog.area()',sandbox).includes('Двойной щелчок по последней'),'polygon completion gesture');
 assert(vm.runInContext('ccHelpCatalog.roi()',sandbox).includes('Границы снимка - рабочая область'),'actual ROI checkbox label');
 assert(vm.runInContext('ccHelpCatalog.results()',sandbox).includes('Репрезентативный снимок'),'representative selection help');
+assert(vm.runInContext('ccHelpCatalog.exportTables()',sandbox).includes('Результат испытания в таблице измерений'));
 const required=['Состав выгрузки','Состав результатов','Оформление фотографий','Снимки надрезов','Разметка защитных свойств','Архив изображений','Документ','Выборка результатов','Матрица испытаний','Управление фотографиями'];
 for(const name of required)assert(vm.runInContext('!!ccHelpCatalog[ccHelpTitleMap['+JSON.stringify(name)+']]',sandbox),'missing '+name);
 console.log('PASS CrossCut help: single owner, 31 cards, method, preparation, bank, export, icon, no legacy topics (simulated DOM)');
