@@ -191,6 +191,7 @@ const ccHelpTitleMap={
  'Рабочая область':'roi','Расположение надрезов':'placement',
  'Размер подписей и экспорт':'labels','Предпросмотр экспорта':'preview',
  'Состав экспорта':'exportComposition','Состав выгрузки':'exportComposition','Экспорт результатов':'export',
+ 'Снимки надрезов':'exportPhotos','Защитные свойства':'exportComposition','Декоративные свойства':'exportComposition',
  'Состав результатов':'exportComposition','Структура документа':'exportDocument','Организация таблиц':'exportTables',
  'Оформление фотографий':'exportPhotos','Макроснимки':'exportPhotos','Разметка защитных свойств':'exportPhotos',
  'Архив изображений':'exportArchive','Выборка результатов':'exportScope','Документ':'exportDocument',

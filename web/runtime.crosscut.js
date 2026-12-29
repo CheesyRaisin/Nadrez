@@ -11860,6 +11860,7 @@ function ccExportOverlay(item,o) {
     }
     return svg;
 }
+
 ;
 'use strict';
 /* CrossCut help audit. This is the final JS layer in BUILD_SOURCES.txt.
@@ -12054,6 +12055,7 @@ const ccHelpTitleMap={
  'Рабочая область':'roi','Расположение надрезов':'placement',
  'Размер подписей и экспорт':'labels','Предпросмотр экспорта':'preview',
  'Состав экспорта':'exportComposition','Состав выгрузки':'exportComposition','Экспорт результатов':'export',
+ 'Снимки надрезов':'exportPhotos','Защитные свойства':'exportComposition','Декоративные свойства':'exportComposition',
  'Состав результатов':'exportComposition','Структура документа':'exportDocument','Организация таблиц':'exportTables',
  'Оформление фотографий':'exportPhotos','Макроснимки':'exportPhotos','Разметка защитных свойств':'exportPhotos',
  'Архив изображений':'exportArchive','Выборка результатов':'exportScope','Документ':'exportDocument',
@@ -12156,3 +12158,4 @@ window.APP_DEBUG_CC_HELP={
  keys:()=>Object.keys(ccHelpCatalog),active:()=>[...document.querySelectorAll('button[data-cc-help]')].map(b=>({key:b.dataset.ccHelp,section:b.closest('.panel')?.className||b.closest('dialog')?.className||'',title:b.title})),
  refresh:ccHelpSync
 };
+
