@@ -1329,8 +1329,11 @@ function ccPlacementOpen(initialSample,opener=document.activeElement) {
             list.append(tile);
             if (placed(p)) {
                 const {x,y}=p.ccPlacement;
-                const marker=ccBtn(String(index+1),()=>{cutId=p.id;draw();},'Выбрать '+name);
+                const marker=ccBtn('',()=>{cutId=p.id;draw();},'Выбрать '+name);
                 marker.classList.add('cc-cut-marker');
+                // The glyph is a separate layout item so its visual centre can
+                // be aligned without shifting the marker/drag hit area.
+                marker.append(ccNode('span','cc-cut-marker-number',String(index+1)));
                 marker.setAttribute('aria-pressed',String(cutId===p.id));
                 Object.assign(marker.style,{left:(100*x)+'%',top:(100*y)+'%',borderColor:safePhotoColor(p)});
                 marker.oncontextmenu=event=>{event.preventDefault();pushStructure();delete p.ccPlacement;draw();};

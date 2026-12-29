@@ -9793,26 +9793,12 @@ function ccOpenReferences(method) {
         if(grade!=null){
             const back=ccBtn('‹ Все эталоны',()=>draw(),'Вернуться к списку');
             const detail=ccNode('div','cc-reference-detail');
-            const picture=ccNode('div','cc-reference-zoomviewport');
-            const canvas=ccNode('div','cc-reference-zoomcanvas');
-            canvas.append(ccReferenceImage(method,grade));
-            picture.append(canvas);
-            let scale=1;
-            const zoomLabel=ccNode('span','cc-reference-zoomlabel','100%');
-            const setScale=value=>{
-                scale=Math.max(1,Math.min(4,value));
-                canvas.style.width=Math.round(scale*100)+'%';
-                canvas.style.height=Math.round(scale*100)+'%';
-                zoomLabel.textContent=Math.round(scale*100)+'%';
-                zoomOut.disabled=scale<=1;
-                zoomIn.disabled=scale>=4;
-            };
-            const zoomOut=ccBtn('−',()=>setScale(scale-0.5),'Уменьшить эталон');
-            const zoomIn=ccBtn('+',()=>setScale(scale+0.5),'Увеличить эталон');
-            const zoomControls=ccNode('div','cc-reference-zoomcontrols');
-            zoomControls.append(zoomOut,zoomLabel,zoomIn);
-            detail.append(back,ccNode('strong','','Балл '+grade),zoomControls,picture,ccNode('p','',ccReferenceData[method][grade][0]));
-            setScale(1);
+            // The original vector stays sharp. Its viewport expands/shrinks
+            // with the floating dialog and preserves the SVG aspect ratio.
+            // Description is a non-shrinking grid row: never trade text for zoom.
+            const picture=ccNode('div','cc-reference-fit');
+            picture.append(ccReferenceImage(method,grade));
+            detail.append(back,ccNode('strong','','Балл '+grade),picture,ccNode('p','',ccReferenceData[method][grade][0]));
             body.append(detail);return;
         }
         const grid=ccNode('div','cc-reference-grid');
@@ -11170,8 +11156,11 @@ function ccPlacementOpen(initialSample,opener=document.activeElement) {
             list.append(tile);
             if (placed(p)) {
                 const {x,y}=p.ccPlacement;
-                const marker=ccBtn(String(index+1),()=>{cutId=p.id;draw();},'Выбрать '+name);
+                const marker=ccBtn('',()=>{cutId=p.id;draw();},'Выбрать '+name);
                 marker.classList.add('cc-cut-marker');
+                // The glyph is a separate layout item so its visual centre can
+                // be aligned without shifting the marker/drag hit area.
+                marker.append(ccNode('span','cc-cut-marker-number',String(index+1)));
                 marker.setAttribute('aria-pressed',String(cutId===p.id));
                 Object.assign(marker.style,{left:(100*x)+'%',top:(100*y)+'%',borderColor:safePhotoColor(p)});
                 marker.oncontextmenu=event=>{event.preventDefault();pushStructure();delete p.ccPlacement;draw();};

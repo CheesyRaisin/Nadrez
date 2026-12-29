@@ -5,10 +5,18 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const src=read('web/crosscut_references.js'),runtime=read('web/runtime.crosscut.js');
 const css=read('web/runtime.crosscut.css'),server=read('main.go');
+const placement=read('web/crosscut.js');
 assert(runtime.includes(src),'runtime must include current reference source');
 assert(server.includes('image/svg+xml'));
 assert(!/ccReferenceLegacyImage|ccReferenceSources|\/ref\/[^\s'"`]*\.png/.test(runtime),'obsolete reference paths exist');
 assert(css.includes('.cc-reference-grades .cc-reference-art{')&&css.includes('object-fit:contain'));
+assert(src.includes("ccNode('div','cc-reference-fit')"),'detail must use fitted image');
+assert(!/cc-reference-zoom/.test(src),'no zoom control/viewport code');
+assert(!/cc-reference-zoom/.test(css),'no manual zoom styles');
+assert(css.includes('overflow:hidden!important')&&css.includes('grid-template-rows:auto auto minmax(0,1fr) auto'),'image yields to text without scrollbar');
+assert(placement.includes("ccNode('span','cc-cut-marker-number',String(index+1))"),'placement numbers use centred spans');
+assert(css.includes('.cc-placement-view .cc-cut-marker-number'),'centred marker style required');
+assert(css.includes('.panelHead .heading:has(>button.help)'),'two-line heading help alignment required');
 const assets=path.join(root,'web/ref');
 const expected=[...Array(5)].map((_,i)=>'cc-grid-'+i+'.svg').concat([...Array(6)].map((_,i)=>'cc-x-'+i+'.svg'));
 assert.deepEqual(fs.readdirSync(assets).sort(),expected.sort(),'require exactly 11 SVG assets');
@@ -57,17 +65,14 @@ for(const method of ['grid','x']){
  assert.equal(grid.children.length,6);
  for(let grade=0;grade<6;grade++){
   dialog.querySelector('.cc-reference-grid').children[grade].onclick();
-  const detail=dialog.querySelector('.cc-reference-detail'),canvas=detail.querySelector('.cc-reference-zoomcanvas');
+  const detail=dialog.querySelector('.cc-reference-detail'),fit=detail.querySelector('.cc-reference-fit');
+  assert.equal(detail.children.length,4,'detail has back, grade, fitted image, description');
   assert.equal(detail.children[1].textContent,'Балл '+grade);
-  assert.equal(canvas.children[0].tag,method==='grid'&&grade===5?'span':'img');
-  const controls=detail.querySelector('.cc-reference-zoomcontrols'),[minus,label,plus]=controls.children;
-  assert.equal(label.textContent,'100%');assert(minus.disabled);
-  for(let i=0;i<8;i++)plus.onclick();
-  assert.equal(label.textContent,'400%');assert.equal(canvas.style.width,'400%');assert(plus.disabled);
-  for(let i=0;i<8;i++)minus.onclick();
-  assert.equal(label.textContent,'100%');assert(minus.disabled);
+  assert.equal(fit.children[0].tag,method==='grid'&&grade===5?'span':'img');
+  assert.equal(detail.children[3].textContent,context.ccReferenceData[method][grade][0]);
+  assert.equal(detail.querySelector('.cc-reference-zoomcontrols'),null,'manual zoom removed');
   detail.children[0].onclick();
  }
 }
 assert.deepEqual(urls.sort(),expected);
-console.log('PASS 11 SVG routes, embed manifest, error/no-picture cases, both lists, all detail views, zoom 100-400%, no old raster URLs (simulated DOM)');
+console.log('PASS 11 SVG routes, embed manifest, error/no-picture cases, both lists, fitted detail images and descriptions, no scroll/zoom, marker/help layout contracts, no old raster URLs (simulated DOM)');

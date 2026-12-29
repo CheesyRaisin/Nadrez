@@ -587,23 +587,100 @@ header.top .v107FileWrap{flex-shrink:0}
 #bankView .cc-result-matrix td{font-variant-numeric:tabular-nums}
 
 
-/* User-provided reconstructed SVG references, separately zoomable without raster scaling. */
-.cc-references .cc-reference-card .cc-reference-art{
-    display:block;width:100%;height:min(19vh,138px);object-fit:contain;background:#fff;
+/* Vector photo standards: the image fits the resizable window without scroll or manual zoom. */
+.cc-references.v44Floating{
+    min-height:min(360px,calc(100dvh - 16px));
 }
-.cc-references .cc-reference-zoomviewport{
-    width:100%;height:min(52vh,440px);min-height:180px;overflow:auto;overscroll-behavior:contain;
-    border:1px solid #d5e0e9;background:#fff;box-sizing:border-box;
+.cc-references .cc-reference-body{
+    overflow:hidden!important;
+    scrollbar-gutter:auto!important;
+    min-height:0;
+    margin:0;
 }
-.cc-references .cc-reference-zoomcanvas{width:100%;height:100%;min-width:100%;min-height:100%}
-.cc-references .cc-reference-zoomcanvas>.cc-reference-art{
-    width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;background:#fff;
+.cc-references .cc-reference-detail{
+    display:grid!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto!important;
+    min-height:0;
+    overflow:hidden;
+    align-items:stretch;
+    justify-items:stretch;
+}
+.cc-references .cc-reference-fit{
+    display:grid;
+    place-items:center;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    border:1px solid #d5e0e9;
+    border-radius:4px;
+    background:#fff;
+}
+.cc-references .cc-reference-fit>.cc-reference-art{
     display:block;
+    width:100%;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    background:#fff;
 }
-.cc-references .cc-reference-zoomcontrols{
-    display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
+.cc-references .cc-reference-detail>p{
+    min-width:0;
+    margin:0;
+    flex-shrink:0;
+    line-height:1.4;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
 }
-.cc-references .cc-reference-zoomcontrols button{
-    min-width:36px;min-height:30px;display:grid;place-items:center;
+.cc-references .cc-reference-detail .cc-reference-empty{
+    height:auto;
+    min-height:0;
 }
-.cc-references .cc-reference-zoomlabel{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+/* Numbered placement markers: centre the glyph, do not move the clickable point. */
+.cc-placement-view .cc-cut-marker{
+    box-sizing:border-box!important;
+    display:grid!important;
+    place-items:center!important;
+    padding:0!important;
+    line-height:1!important;
+}
+.cc-placement-view .cc-cut-marker-number{
+    display:block;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    transform:translateY(1px);
+    pointer-events:none;
+}
+/* Help alongside two-line headings: align to the full heading, never its first line. */
+#workspace .panelHead .heading:has(>button.help),
+#bankView .panelHead .heading:has(>button.help){
+    display:flex!important;
+    align-items:center!important;
+    min-height:26px;
+    gap:6px;
+}
+#workspace .panelHead .heading:has(>button.help)>strong,
+#bankView .panelHead .heading:has(>button.help)>strong{
+    min-width:0;
+    flex:1 1 auto;
+    white-space:normal;
+    line-height:1.35;
+    align-self:center;
+}
+#workspace .panelHead .heading>button.help,
+#bankView .panelHead .heading>button.help,
+#sideContents .sideGroup h3>button.help{
+    position:static!important;
+    flex:0 0 24px;
+    align-self:center!important;
+    margin-block:0!important;
+    transform:none!important;
+    vertical-align:middle;
+}
+#sideContents .sideGroup h3:has(>button.help){
+    display:flex;
+    align-items:center;
+    gap:6px;
+    line-height:1.35;
+}
