@@ -3352,3 +3352,23 @@ button.help svg.cc-help-glyph{
 #workspace .panel.side .panelHead .heading>button.help[data-cc-help="preparation"] ~ button.help{
   display:none!important;
 }
+
+/* Context help: shared typography for both inherited popup implementations. */
+#helpPanel .prepHelpRows,#helpPanel.v15Help .prepHelpRows,.v116HelpPanel .prepHelpRows{
+  grid-template-columns:minmax(90px,28%) minmax(0,1fr)!important;
+  gap:8px 12px!important;align-items:center!important;text-align:left!important;
+}
+#helpPanel .prepHelpRows>b,#helpPanel.v15Help .prepHelpRows>b,.v116HelpPanel .prepHelpRows>b{
+  justify-self:start!important;text-align:left!important;white-space:normal!important;
+  width:fit-content!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;
+  font:500 11px/1.35 'Segoe UI',Arial,sans-serif;
+}
+#helpPanel .prepHelpRows>span,#helpPanel.v15Help .prepHelpRows>span,.v116HelpPanel .prepHelpRows>span,
+#helpPanel p,#helpPanel .v37HelpKey p,.v116HelpPanel p{
+  text-align:left!important;text-align-last:auto!important;min-width:0;overflow-wrap:anywhere;
+}
+@media(max-width:480px){
+  #helpPanel .prepHelpRows,#helpPanel.v15Help .prepHelpRows,.v116HelpPanel .prepHelpRows{
+    grid-template-columns:minmax(78px,102px) minmax(0,1fr)!important;column-gap:8px!important;
+  }
+}

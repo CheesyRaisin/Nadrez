@@ -18,6 +18,8 @@ assert.match(prep,/header\.querySelectorAll\('\[data-prep-help="v108Preparation"
 assert.match(crosscut,/ctx\.fillText\(String\(ccCutNumber\(cut\)\),x,y\+1\.5\/mapping\.scale\)/);
 assert(css.includes('button.help svg.cc-help-glyph'),'shared help glyph CSS');
 assert(css.includes('#sideContents .cc-method-head>button.help'),'method alignment');
+assert(css.includes('.v116HelpPanel .prepHelpRows>span'),'both popup variants styled');
+assert(css.includes('text-align:left!important;text-align-last:auto!important'),'left-aligned help descriptions');
 class Element {
  constructor(tag='button'){
   this.tag=tag;this.title='';this.dataset={};this.attrs={};this.children=[];this.removed=false;
