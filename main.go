@@ -22,7 +22,7 @@ import (
 	"time"
 )
 
-//go:embed web/index.html web/runtime.crosscut.js web/runtime.crosscut.css web/ref/*.png web/favicon.png
+//go:embed web/index.html web/runtime.crosscut.js web/runtime.crosscut.css web/ref web/favicon.png
 var site embed.FS
 
 const maxProjectBytes = 500 << 20
@@ -368,7 +368,7 @@ func server() http.Handler {
 	}
 	mux.HandleFunc("/ref/", func(w http.ResponseWriter, r *http.Request) {
 		name := path.Base(r.URL.Path)
-		if !strings.HasSuffix(name, ".png") {
+		if !strings.HasSuffix(name, ".png") && !strings.HasSuffix(name, ".svg") {
 			http.NotFound(w, r)
 			return
 		}
@@ -377,7 +377,11 @@ func server() http.Handler {
 			http.NotFound(w, r)
 			return
 		}
-		w.Header().Set("Content-Type", "image/png")
+		contentType := "image/png"
+		if strings.HasSuffix(name, ".svg") {
+			contentType = "image/svg+xml; charset=utf-8"
+		}
+		w.Header().Set("Content-Type", contentType)
 		w.Header().Set("Cache-Control", "private, max-age=86400")
 		_, _ = w.Write(b)
 	})
