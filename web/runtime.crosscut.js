@@ -9410,7 +9410,7 @@ function v108Toolbar(){const head=$('imagePanel').querySelector('.centerHead');i
 const v108RenderTools=renderTools;renderTools=function(...a){const r=v108RenderTools(...a);v108Toolbar();return r};
 const v108RenderSide=renderSide;renderSide=function(...a){const r=v108RenderSide(...a);if(!v108Processing()){document.querySelector('.panel.side .panelHead [data-prep-help="v108Preparation"]')?.remove();return r}v108CropScope();const side=$('sideContents'),meta=side.querySelector('.v42PhotoMeta'),stages=side.querySelector('.v13PrepSwitch');if(meta&&stages){const type=meta.querySelector('.photoKindRight')||side.querySelector('.photoKindRight');if(type){const field=type.closest('.field')||type;meta.replaceChildren(field);meta.classList.add('v108TypeTop');stages.before(meta)}else meta.remove()}
  for(const b of side.querySelectorAll('button')){if(!b.classList.contains('v13PrepTab')){const txt=b.textContent.trim();if(txt==='Прямоугольник')v107Icon(b,'rect','Прямоугольный контур');else if(txt==='Многоугольник')v107Icon(b,'polygon','Многоугольный контур')}}
- const header=$('workspace').querySelector('.panel.side .panelHead .heading');if(header){const old=header.querySelector('[data-help="side"]');if(old)old.style.removeProperty('display');if(!header.querySelector('[data-prep-help="v108Preparation"]'))header.append(v108Question('v108Preparation','Подготовка фотографии'))}
+ const header=$('workspace').querySelector('.panel.side .panelHead .heading');if(header){header.querySelectorAll('[data-prep-help="v108Preparation"]').forEach(button=>button.remove());const old=header.querySelector('button.help');if(old)old.style.removeProperty('display')}
  const crop=side.querySelector('.v36CropDims');if(crop&&!crop.querySelector('#v108CropKeep')){const label=v107El('label','v108CropKeep');const cb=document.createElement('input');cb.type='checkbox';cb.id='v108CropKeep';cb.checked=v108TemplateEnabled;label.append(cb,document.createTextNode('Сохранять размер'));cb.onchange=()=>{v108TemplateEnabled=cb.checked;if(cb.checked)v108RememberCrop();else v108CropTemplate=null};crop.querySelector('#v36ApplyCrop')?.before(label)}
  const sidehelp=document.querySelector('#workspace .panel.left .heading [data-help="photos"]');if(sidehelp){sidehelp.onclick=e=>{e.stopPropagation();const p=$('helpPanel');if(!p.hidden&&p.dataset.owner==='photos'){p.hidden=true;return}p.dataset.owner='photos';$('helpBody').innerHTML=v108PhotoHelp;positionPopup(p,sidehelp)}}
  v108Toolbar();return r};
@@ -10583,7 +10583,7 @@ renderCanvas = function(...args) {
     ctx.translate(mapping.x,mapping.y);
     ctx.scale(mapping.scale,mapping.scale);
     ctx.lineWidth = 2/mapping.scale;
-    if(photo.type==='overview')for(const cut of ccSampleCuts(photo.sampleId)){const pos=cut.ccPlacement;if(pos?.overviewId!==photo.id||pos.raster!==ccRaster(photo))continue;const x=pos.x*photo.w,y=pos.y*photo.h,r=11/mapping.scale;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=safePhotoColor(cut);ctx.stroke();ctx.font=(12/mapping.scale)+'px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#16466b';ctx.fillText(String(ccCutNumber(cut)),x,y);}
+    if(photo.type==='overview')for(const cut of ccSampleCuts(photo.sampleId)){const pos=cut.ccPlacement;if(pos?.overviewId!==photo.id||pos.raster!==ccRaster(photo))continue;const x=pos.x*photo.w,y=pos.y*photo.h,r=11/mapping.scale;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=safePhotoColor(cut);ctx.stroke();ctx.font=(12/mapping.scale)+'px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#16466b';ctx.fillText(String(ccCutNumber(cut)),x,y+1.5/mapping.scale);}
     const cached=moduleName==='analysis'?ccColorResult(photo):null;
     const previewColor=ccMaskCache.get(photo);
     const currentColor=ccColorSettings(photo);
@@ -12023,6 +12023,9 @@ const ccHelpTitleMap={
  'Рабочая область':'roi','Расположение надрезов':'placement',
  'Размер подписей и экспорт':'labels','Предпросмотр экспорта':'preview',
  'Состав экспорта':'export','Состав выгрузки':'export','Экспорт результатов':'export',
+ 'Состав результатов':'export','Структура документа':'export','Организация таблиц':'export',
+ 'Оформление фотографий':'export','Макроснимки':'export','Разметка защитных свойств':'export',
+ 'Архив изображений':'export','Выборка результатов':'export','Документ':'export',
  'Параметры документа':'export','Настройка выгрузки':'export',
  'Результаты исследования адгезии':'results'
 };
@@ -12033,6 +12036,7 @@ const ccPrepHelpKeys={
  appearance:'preparation',v108Preparation:'preparation',v108Modes:'module'
 };
 const ccHelpApplied=new WeakMap();
+const ccHelpUiVersion='help-audit-1';
 const ccBaseHelpBinder=typeof v117BaseBindHelp==='function'?v117BaseBindHelp:v116BindHelp;
 const ccPreviousHelpBinder=v116BindHelp;
 function ccHelpIcon(button){

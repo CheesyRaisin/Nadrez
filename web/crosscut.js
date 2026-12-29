@@ -755,7 +755,7 @@ renderCanvas = function(...args) {
     ctx.translate(mapping.x,mapping.y);
     ctx.scale(mapping.scale,mapping.scale);
     ctx.lineWidth = 2/mapping.scale;
-    if(photo.type==='overview')for(const cut of ccSampleCuts(photo.sampleId)){const pos=cut.ccPlacement;if(pos?.overviewId!==photo.id||pos.raster!==ccRaster(photo))continue;const x=pos.x*photo.w,y=pos.y*photo.h,r=11/mapping.scale;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=safePhotoColor(cut);ctx.stroke();ctx.font=(12/mapping.scale)+'px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#16466b';ctx.fillText(String(ccCutNumber(cut)),x,y);}
+    if(photo.type==='overview')for(const cut of ccSampleCuts(photo.sampleId)){const pos=cut.ccPlacement;if(pos?.overviewId!==photo.id||pos.raster!==ccRaster(photo))continue;const x=pos.x*photo.w,y=pos.y*photo.h,r=11/mapping.scale;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=safePhotoColor(cut);ctx.stroke();ctx.font=(12/mapping.scale)+'px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#16466b';ctx.fillText(String(ccCutNumber(cut)),x,y+1.5/mapping.scale);}
     const cached=moduleName==='analysis'?ccColorResult(photo):null;
     const previewColor=ccMaskCache.get(photo);
     const currentColor=ccColorSettings(photo);

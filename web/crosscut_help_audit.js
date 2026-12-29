@@ -160,6 +160,9 @@ const ccHelpTitleMap={
  'Рабочая область':'roi','Расположение надрезов':'placement',
  'Размер подписей и экспорт':'labels','Предпросмотр экспорта':'preview',
  'Состав экспорта':'export','Состав выгрузки':'export','Экспорт результатов':'export',
+ 'Состав результатов':'export','Структура документа':'export','Организация таблиц':'export',
+ 'Оформление фотографий':'export','Макроснимки':'export','Разметка защитных свойств':'export',
+ 'Архив изображений':'export','Выборка результатов':'export','Документ':'export',
  'Параметры документа':'export','Настройка выгрузки':'export',
  'Результаты исследования адгезии':'results'
 };
@@ -170,6 +173,7 @@ const ccPrepHelpKeys={
  appearance:'preparation',v108Preparation:'preparation',v108Modes:'module'
 };
 const ccHelpApplied=new WeakMap();
+const ccHelpUiVersion='help-audit-1';
 const ccBaseHelpBinder=typeof v117BaseBindHelp==='function'?v117BaseBindHelp:v116BindHelp;
 const ccPreviousHelpBinder=v116BindHelp;
 function ccHelpIcon(button){
