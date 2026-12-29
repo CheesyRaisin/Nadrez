@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const src=fs.readFileSync(path.join(root,'web/crosscut_references.js'),'utf8');
+const runtime=fs.readFileSync(path.join(root,'web/runtime.crosscut.js'),'utf8');
+const server=fs.readFileSync(path.join(root,'main.go'),'utf8');
+assert(runtime.includes(src),'runtime must include current reference source');
+assert(server.includes('//go:embed web/index.html web/runtime.crosscut.js web/runtime.crosscut.css web/ref web/favicon.png'));
+assert(server.includes('image/svg+xml'));
+assert(src.includes("image.src='/ref/cc-'+method+'-'+grade+'.svg'"));
+assert(src.includes('ccReferenceLegacyImage(method,grade)'));
+assert(src.includes('cc-reference-zoomviewport') && src.includes('Math.min(4,value)'));
+const assets=path.join(root,'web/ref');
+const expected=[...Array(5)].map((_,i)=>'cc-grid-'+i+'.svg').concat([...Array(6)].map((_,i)=>'cc-x-'+i+'.svg'));
+const present=expected.filter(x=>fs.existsSync(path.join(assets,x)));
+if(present.length) assert.equal(present.length,11,'partial restoration is not allowed');
+console.log('PASS reference routes, map, zoom and bundle; SVG assets present:',present.length);
