@@ -106,6 +106,7 @@ crosscut_references.js
 crosscut.js
 crosscut_bank.js
 crosscut_export_data.js
+crosscut_help_audit.js
 
 CSS (in concatenation order):
 app.css
