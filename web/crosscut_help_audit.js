@@ -2,7 +2,7 @@
 /* CrossCut help audit. This is the final JS layer in BUILD_SOURCES.txt.
    All visible help has one subject-specific owner, irrespective of inherited VneVid handlers.
    Never change measurement, selection, serialization or export state here. */
-const ccHelpRows=(_title,rows,note='')=>'<div class="prepHelpRows">'+rows.map(([k,v])=>'<b>'+h(k)+'</b><span>'+h(v)+'</span>').join('')+'</div>'+(note?'<p>'+h(note)+'</p>':'');
+const ccHelpRows=(_title,rows,note='')=>'<div class="prepHelpRows">'+rows.map(([k,v])=>'<b>'+h(k)+'</b><span>'+h(v)+'</span>').join('')+'</div>'+(note?'<h4 class="v62MethodTitle">Рекомендации</h4><p>'+h(note)+'</p>':'');
 const ccHelpCatalog={
  module:()=>ccHelpRows('Подготовка фотографий',[
   ['Обработка','Загрузите обзорные фотографии и снимки надрезов, задайте вид снимка, выполните обрезку и поворот. Для снимка надреза доступны масштаб и рабочая область.'],
