@@ -168,6 +168,7 @@ v69Results=function(root,samples){
         views.append(button);
     }
     const filters=ccNode('div','cc-study-filters');filters.append(tabBar,views);head.append(ccNode('h3','','Итоги исследования'),filters);
+    const summaryHelp=ccNode('button','help','?');summaryHelp.type='button';head.append(summaryHelp);v116BindHelp(summaryHelp,'Итоги исследования',()=>ccHelpCatalog.studySummary());
     top.append(head);
     if (!sampleList.length) {
         top.append(ccNode('p','muted','В выбранных образцах нет надрезов этого метода.'));
@@ -221,7 +222,9 @@ v69Results=function(root,samples){
     top.append(layout,graph);
     root.append(top);
     const details=ccNode('section','v69Block cc-representatives');
-    details.append(ccNode('h3','','Репрезентативные снимки'));
+    const repHead=ccNode('div','cc-rep-help-head');
+    const repHelp=ccNode('button','help','?');repHelp.type='button';
+    repHead.append(ccNode('h3','','Репрезентативные снимки'),repHelp);details.append(repHead);v116BindHelp(repHelp,'Репрезентативные снимки',()=>ccHelpCatalog.representatives());
     for(const [group,items] of Map.groupBy(records,item=>v69Parent(item.sample))){
         const section=ccNode('section','cc-rep-group');
         section.append(ccNode('h4','',v69Path(items[0].sample)));

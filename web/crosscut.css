@@ -762,3 +762,9 @@ button.help svg.cc-help-glyph{
     grid-template-columns:minmax(78px,102px) minmax(0,1fr)!important;column-gap:8px!important;
   }
 }
+
+/* Compact grouping actions and local results help. */
+#arrangeView .batchActions button.primary{height:28px!important;min-height:28px!important;font-size:12px!important;padding:4px 8px!important;width:auto!important;min-width:0!important;border-radius:4px!important;}
+#bankView .cc-rep-help-head{display:flex;align-items:center;gap:8px;justify-content:space-between;}
+#bankView .cc-rep-help-head h3{margin:0!important;}
+#bankView .cc-study-summary>.v72BlockHead>button.help{margin-left:auto!important;flex:none;}

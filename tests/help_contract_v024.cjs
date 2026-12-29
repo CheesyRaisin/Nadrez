@@ -98,7 +98,12 @@ for(const key of ['viewer','comparison','preview','exportScope','exportArchive',
 for(const key of ['preparation','method','area','bankTree','exportDocument'])assert(vm.runInContext('ccHelpCatalog['+JSON.stringify(key)+']()',sandbox).includes('<h4 class="v62MethodTitle">Рекомендации</h4>'),key+' missing recommendations');
 assert(vm.runInContext('ccHelpCatalog.area()',sandbox).includes('Двойной щелчок по последней'),'polygon completion gesture');
 assert(vm.runInContext('ccHelpCatalog.roi()',sandbox).includes('Границы снимка - рабочая область'),'actual ROI checkbox label');
-assert(vm.runInContext('ccHelpCatalog.results()',sandbox).includes('Репрезентативный снимок'),'representative selection help');
+assert(!vm.runInContext('ccHelpCatalog.results()',sandbox).includes('Репрезентативный снимок'),'general help must not duplicate local help');
+assert(vm.runInContext('ccHelpCatalog.representatives()',sandbox).includes('Автоматический выбор') || vm.runInContext('ccHelpCatalog.representatives()',sandbox).includes('автоматический выбор'));
+assert(vm.runInContext('ccHelpCatalog.studySummary()',sandbox).includes('0 означает назначенный балл'));
+assert(vm.runInContext('ccHelpCatalog.grouping()',sandbox).includes('Рекомендации'));
+assert(read('web/crosscut_bank.js').includes("v116BindHelp(repHelp,'Репрезентативные снимки'"));
+assert(read('web/crosscut_bank.js').includes("v116BindHelp(summaryHelp,'Итоги исследования'"));
 assert(vm.runInContext('ccHelpCatalog.exportTables()',sandbox).includes('Результат испытания в таблице измерений'));
 const required=['Состав выгрузки','Состав результатов','Оформление фотографий','Снимки надрезов','Разметка защитных свойств','Архив изображений','Документ','Выборка результатов','Матрица испытаний','Управление фотографиями'];
 for(const name of required)assert(vm.runInContext('!!ccHelpCatalog[ccHelpTitleMap['+JSON.stringify(name)+']]',sandbox),'missing '+name);
