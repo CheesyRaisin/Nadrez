@@ -92,6 +92,8 @@ for(const key of allKeys){
  assert(!content.includes('<h3>'),key+' adds a duplicate heading');
  assert(!/защитных свойств|декоративных свойств|изменения цвета|меление|АО20|АЗ и АД|макрофотографии/i.test(content),key+' inherited appearance instructions');
 }
+for(const key of ['viewer','comparison','preview','exportScope','exportArchive','labels','exportPhotos','gallery'])assert(!vm.runInContext('ccHelpCatalog['+JSON.stringify(key)+']()',sandbox).includes('Рекомендации'),key+' unnecessary recommendations');
+for(const key of ['preparation','method','area','bankTree','exportDocument'])assert(vm.runInContext('ccHelpCatalog['+JSON.stringify(key)+']()',sandbox).includes('<h4 class="v62MethodTitle">Рекомендации</h4>'),key+' missing recommendations');
 const required=['Состав выгрузки','Состав результатов','Оформление фотографий','Снимки надрезов','Разметка защитных свойств','Архив изображений','Документ','Выборка результатов','Матрица испытаний','Управление фотографиями'];
 for(const name of required)assert(vm.runInContext('!!ccHelpCatalog[ccHelpTitleMap['+JSON.stringify(name)+']]',sandbox),'missing '+name);
 console.log('PASS CrossCut help: single owner, 31 cards, method, preparation, bank, export, icon, no legacy topics (simulated DOM)');
