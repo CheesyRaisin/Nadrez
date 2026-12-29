@@ -70,8 +70,9 @@ function ccOpenReferences(method) {
     dialog._ccSetMethod(method);
     dialog.append(header,body);
     document.body.append(dialog);
-    const width=Math.min(612,innerWidth-24),height=Math.min(704,innerHeight-30);
-    v44Bounds(dialog,24,(innerHeight-height)/2,width,height);
+    const area=document.querySelector('#viewport')?.getBoundingClientRect();
+    const width=Math.min(612,Math.max(1,(area?.width||innerWidth)-16)),height=Math.min(704,Math.max(1,(area?.height||innerHeight)-16));
+    v44Bounds(dialog,(area?.left||0)+8,(area?.top||0)+Math.max(8,((area?.height||innerHeight)-height)/2),width,height);
     v44Floating(dialog,header);
     dialog.addEventListener('keydown',event=>{if(event.key==='Escape')dialog.remove();});
     const fit=()=>{if(!dialog.isConnected){window.removeEventListener('resize',fit);return;}const r=dialog.getBoundingClientRect();v44Bounds(dialog,r.left,r.top,r.width,r.height);};
