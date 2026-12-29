@@ -226,9 +226,12 @@ function ccHelpIcon(button){
 }
 function ccBindHelp(button,key){
  if(!button||!ccHelpCatalog[key])return;
- if(ccHelpApplied.get(button)===key)return;
+ if(ccHelpApplied.get(button)===key && button.onclick===button._ccHelpHandler)return;
  const title=key==='bankTree'?'Структура проекта':key==='preparation'?'Подготовка':key==='method'?'Метод и экспертная оценка':key==='roi'?'Рабочая область':key==='module'?'Подготовка фотографий':key==='library'?'Фототека':key==='canvasPrep'?'Управление фотографией':key==='canvasAnalysis'?'Просмотр снимка':key==='photosAnalysis'?'Образцы и фотографии':key==='selection'?'Выбранные фотографии':key==='grouping'?'Группировка фотографий':key==='placement'?'Расположение надрезов':key==='area'?'Оценка площади отслоения':key==='strips'?'Исключение прорезов':key==='linear'?'Линейка и ломаная':key==='matrix'?'Матрица испытаний':key==='results'?'Результаты исследования':key==='gallery'?'Фотографии результатов':key==='viewer'?'Просмотр фотографии':key==='comparison'?'Сравнение фотографий':key==='export'?'Экспорт результатов':key==='preview'?'Предпросмотр экспорта':key==='labels'?'Подписи и экспорт':key==='exportScope'?'Выборка экспорта':key==='exportComposition'?'Состав результатов':key==='exportDocument'?'Документ и структура':key==='exportTables'?'Таблицы результатов':key==='exportPhotos'?'Фотографии для экспорта':key==='exportArchive'?'Архив фотографий':key==='crop'?'Обрезка':'Калибровка масштаба';
  ccBaseHelpBinder(button,title,()=>ccHelpCatalog[key]());
+ // Previous renderers can replace onclick on the same persistent element.
+ // Reapply our handler only when it was overwritten, not on every refresh.
+ button._ccHelpHandler=button.onclick;
  button.dataset.ccHelp=key;
  // Inherited capture handlers target data-help; remove this obsolete route only
  // after replacing it with the canonical owner, or they override our content.

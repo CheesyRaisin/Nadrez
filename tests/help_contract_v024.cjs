@@ -13,7 +13,7 @@ const manifest=read('BUILD_SOURCES.txt'),runtime=read('web/runtime.crosscut.js')
 const prep=read('web/v119_prep.js'),crosscut=read('web/crosscut.js'),css=read('web/crosscut.css');
 assert.match(manifest,/crosscut_export_data\.js\ncrosscut_help_audit\.js\n/);
 assert.equal(runtime.split(src).length-1,1,'active help source must be in runtime once');
-assert(!prep.includes("header.append(v108Question('v108Preparation'")),'no second side help');
+assert(!prep.includes("header.append(v108Question('v108Preparation'"),'no second side help');
 assert.match(prep,/header\.querySelectorAll\('\[data-prep-help="v108Preparation"\]'\)/);
 assert.match(crosscut,/ctx\.fillText\(String\(ccCutNumber\(cut\)\),x,y\+1\.5\/mapping\.scale\)/);
 assert(css.includes('button.help svg.cc-help-glyph'),'shared help glyph CSS');
@@ -55,7 +55,7 @@ const document={
  createElementNS:(_ns,tag)=>new Element(tag)
 };
 let bindCount=0;
-const bind=(el,title,body)=>{bindCount++;el.title=title;el._body=body;el.textContent='?'};
+const bind=(el,title,body)=>{bindCount++;el.title=title;el._body=body;el.textContent='?';el.onclick=()=>body()};
 const identity=v=>String(v),noop=()=>{};
 const sandbox={document,h:identity,v117BaseBindHelp:bind,v116BindHelp:bind,moduleName:'prep',
  renderSide:noop,renderList:noop,renderTools:noop,renderArrangement:noop,renderBank:noop,renderMacroDesk:noop,window:{}};
@@ -72,6 +72,12 @@ assert.equal(bank.dataset.ccHelp,'bankTree');
 assert(permanent.children.some(x=>x.tag==='svg'),'visible question glyph missing');
 assert(!permanent._body().includes('<h3>'),'heading must not duplicate popup title');
 const count=bindCount;api.refresh();assert.equal(bindCount,count,'repeated render must not duplicate listeners');
+// A prior renderer may overwrite onclick on a retained button after we bind it.
+left.onclick=()=>'<p>Устаревшая справка.</p>';
+api.refresh();
+assert(left._body().includes('Фотографии / Образцы'),'canonical library content must be restored');
+assert.equal(left.onclick,left._ccHelpHandler,'canonical handler must be restored');
+assert.equal(bindCount,count+1,'rebind only the overridden owner');
 sandbox.moduleName='analysis';api.refresh();
 assert.equal(left.dataset.ccHelp,'photosAnalysis');
 assert.equal(canvas.dataset.ccHelp,'canvasAnalysis');
