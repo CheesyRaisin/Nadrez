@@ -69,7 +69,7 @@ for(const method of ['grid','x']){
   assert.equal(detail.children.length,4,'detail has back, grade, fitted image, description');
   assert.equal(detail.children[1].textContent,'Балл '+grade);
   assert.equal(fit.children[0].tag,method==='grid'&&grade===5?'span':'img');
-  assert.equal(detail.children[3].textContent,context.ccReferenceData[method][grade][0]);
+  assert.equal(detail.children[3].textContent,vm.runInContext('ccReferenceData['+JSON.stringify(method)+']['+grade+'][0]',context));
   assert.equal(detail.querySelector('.cc-reference-zoomcontrols'),null,'manual zoom removed');
   detail.children[0].onclick();
  }
